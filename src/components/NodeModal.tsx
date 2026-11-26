@@ -10,12 +10,14 @@ const boxOf = (id: string) => document.querySelector(`[data-id="${CSS.escape(id)
 
 interface Props {
   node?: MindNode;
+  /** The topics above this one ("Authorization › Discretionary"), so a short title like "Rule" says what it belongs to. */
+  context?: string;
   /** Branch colour of the picked card; the pop-up takes the same colour. */
   hue?: string;
   onClose: () => void;
 }
 
-export default function NodeModal({ node, hue, onClose }: Props) {
+export default function NodeModal({ node, context, hue, onClose }: Props) {
   const isOpen = node !== undefined;
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -59,6 +61,7 @@ export default function NodeModal({ node, hue, onClose }: Props) {
             <button ref={closeRef} type="button" className="modal-close" onClick={onClose} aria-label="Close">
               ×
             </button>
+            {context && <p className="modal-context">{context}</p>}
             <h2 className="modal-title">{node.title}</h2>
             {node.highlight === 'exam-key' && <span className="tag">★ Exam key</span>}
             <Description text={node.description} />

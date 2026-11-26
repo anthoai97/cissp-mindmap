@@ -93,7 +93,12 @@ export default function MindMapPage() {
         </FitToWidth>
       </div>
 
-      <NodeModal node={selected} hue={selected && hues.get(selected.id)} onClose={close} />
+      <NodeModal
+        node={selected}
+        context={path?.slice(0, -1).map((n) => n.title).join(' › ')}
+        hue={selected && hues.get(selected.id)}
+        onClose={close}
+      />
     </Page>
   );
 }
