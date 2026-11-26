@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run check && tsc --noEmit && vite build",
     "preview": "vite preview",
+    "check": "node scripts/check-data.mjs",
     "typecheck": "tsc --noEmit",
-    "deploy": "tsc --noEmit && cf deploy"
+    "deploy": "npm run check && tsc --noEmit && cf deploy"
   },
   "dependencies": {
     "framer-motion": "11.11.17",

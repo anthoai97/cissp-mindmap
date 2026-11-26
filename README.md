@@ -32,7 +32,7 @@ npm run dev
 
 Then open http://localhost:5173.
 
-To check the types and build the site, run `npm run build`. The build goes to `.cloudflare/output/v0/workers/default/assets/`. The site uses relative paths and hash URLs such as `#/map/risk-management`, so that folder works on any static host.
+To check the map data and types and build the site, run `npm run build`. The build goes to `.cloudflare/output/v0/workers/default/assets/`. The site uses relative paths and hash URLs such as `#/map/risk-management`, so that folder works on any static host.
 
 ## Deploy to Cloudflare
 
@@ -41,7 +41,7 @@ The live site is a static-assets Worker on Cloudflare at https://cissp.andyq.dev
 Deploying uses the `cf` CLI, which supports Node.js 22.23+, 24.22+, or 26.12+.
 
 1. Sign in once with `npx cf auth login`.
-2. Run `npm run deploy`. It checks the types, builds with Vite, and deploys with the `cf` CLI.
+2. Run `npm run deploy`. It checks the map data and types, builds with Vite, and deploys with the `cf` CLI.
 
 The home page footer shows the build date, so you can confirm which version is live.
 
@@ -64,7 +64,9 @@ Each node has `id`, `title`, `description`, and `children`. A node can also have
 - `highlight`: `"own-mindmap"` for a topic with its own mind map, or `"exam-key"` for a key exam topic.
 - `mindmap`: the `id` of the map that covers the topic in detail.
 
-Node `id` values must be unique within a file. In a `description`, a line that starts with `- ` shows as a bullet, and a line that starts with `1. ` shows as a numbered item.
+Node `id` values must be unique within a file. In a `description`, a line that starts with `- ` shows as a bullet, and a line that starts with `1. ` shows as a numbered item. Other markdown does not render.
+
+Run `npm run check` after editing a map. It reports invalid fields, duplicate ids, formatting the pop-up cannot show, and two topics in one map with the same description, which practice cannot tell apart. The build runs the same check.
 
 ## Source and credit
 
