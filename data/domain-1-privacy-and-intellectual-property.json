@@ -20,7 +20,7 @@
             {
               "id": "standards-procedures-baselines-guidelines",
               "title": "Standards / Procedures / Baselines / Guidelines",
-              "description": "The documents below the privacy policy. They should be well defined and based on it:\n- mandatory hardware or software mechanisms\n- mandatory step-by-step instructions\n- minimum security levels and mandatory configurations\n- recommendations that are not mandatory",
+              "description": "The documents below the privacy policy. They should be well defined and based on it:\n- Standards: mandatory hardware or software mechanisms.\n- Procedures: mandatory step-by-step instructions.\n- Baselines: minimum security levels and mandatory configurations.\n- Guidelines: recommendations that are not mandatory.",
               "children": []
             }
           ]
@@ -33,7 +33,7 @@
             {
               "id": "pii-spi-phi-pi",
               "title": "PII / SPI / PHI / PI",
-              "description": "Abbreviations that different laws use for personal data:\n- information that can identify a person\n- sensitive information about a person\n- information about a person's health\n- information about a person, in general\nFull names: Personally Identifiable Information; Sensitive Personal Information; Personal Health Information.",
+              "description": "Abbreviations that different laws use for personal data:\n- PII: information that can identify a person.\n- SPI: sensitive information about a person, such as religion or sexual orientation.\n- PHI: information about a person's health. The US health privacy law HIPAA calls it Protected Health Information.\n- PI: information about a person, in general.\nFull names: Personally Identifiable Information; Sensitive Personal Information; Personal Health Information; Personal Information.",
               "children": []
             },
             {
@@ -64,19 +64,19 @@
             {
               "id": "creation-update",
               "title": "Creation / Update",
-              "description": "New data is generated, or existing data is changed.",
+              "description": "The first stage of the data lifecycle: new data is generated, or existing data is changed.\nThis is when data should be classified, because the classification sets the controls for every later stage.",
               "children": []
             },
             {
               "id": "store",
               "title": "Store",
-              "description": "Data is written to a location, such as memory or a hard drive, as soon as it is generated or changed.",
+              "description": "The stage where data is written to a location, such as memory or a hard drive, as soon as it is generated or changed.\nProtect it at rest with encryption, access controls and backups.",
               "children": []
             },
             {
               "id": "use",
               "title": "Use",
-              "description": "People or processes view or process the data, without changing it.",
+              "description": "The stage where people or processes view or process the data, without changing it. Changing data belongs to Creation / Update.\nData must usually be decrypted to be processed, so rely on access controls and monitoring.",
               "children": []
             },
             {
@@ -88,13 +88,13 @@
             {
               "id": "archive",
               "title": "Archive",
-              "description": "Data that is no longer used actively is moved to long-term storage, to free space and reduce cost.\nKeep it for as long as the data retention policy requires.",
+              "description": "Data that is no longer used actively is moved to long-term storage, to free space and reduce cost.\nKeep it for as long as the data retention policy requires, protected and retrievable when needed.",
               "children": []
             },
             {
               "id": "destroy",
               "title": "Destroy",
-              "description": "Data that is no longer needed is permanently destroyed, by physical or logical means.\nSome data must be defensibly destroyed, depending on the requirements.",
+              "description": "The last stage: data that is no longer needed is permanently destroyed, by physical means (such as shredding a drive) or logical means (such as overwriting it).\nSome data, especially personal data, must be defensibly destroyed: in a way you can prove, with records, that it cannot be recovered.",
               "children": []
             }
           ]
@@ -102,12 +102,12 @@
         {
           "id": "oecd-guidelines",
           "title": "OECD Guidelines",
-          "description": "Privacy guidelines from an intergovernmental organization of mostly developed economies.\nThey are guidelines, not mandatory rules: best practice.\nThe most internationally recognized privacy framework, and the basis for leading privacy programs. They help an organization decide what its privacy program should cover.\nThey define eight principles.",
+          "description": "Privacy guidelines from the OECD, an intergovernmental organization of mostly developed economies.\nThey are guidelines, not mandatory rules: best practice.\nThe most internationally recognized privacy framework, and the basis for leading privacy programs. They help an organization decide what its privacy program should cover.\nThey define eight principles.\nFull name: Organisation for Economic Co-operation and Development.",
           "children": [
             {
               "id": "collection-limitation",
               "title": "Collection Limitation",
-              "description": "Gather only the PII that is needed. Obtain it lawfully and, where appropriate, with the knowledge or consent of the data subject (the person the data is about).",
+              "description": "Gather only the PII (personally identifiable information) that is needed. Obtain it lawfully and, where appropriate, with the knowledge or consent of the data subject (the person the data is about).",
               "children": []
             },
             {
@@ -119,13 +119,13 @@
             {
               "id": "purpose-specification",
               "title": "Purpose Specification",
-              "description": "State why PII is being collected at the time it is collected, and be clear about how it will be used.",
+              "description": "State why PII is being collected at the time it is collected, and be clear about how it will be used.\nExample: a sign-up form explains that the email address is used only for order updates.",
               "children": []
             },
             {
               "id": "use-limitation",
               "title": "Use Limitation",
-              "description": "Do not disclose or process PII for purposes other than those stated when it was collected, unless the data subject consents or the law allows it.",
+              "description": "Do not disclose or process PII for purposes other than those stated when it was collected, unless the data subject consents or the law allows it.\nPurpose specification states the purpose up front; use limitation keeps you to it.",
               "children": []
             },
             {
@@ -137,7 +137,7 @@
             {
               "id": "openness",
               "title": "Openness",
-              "description": "About the organization's culture: be transparent about developments, practices and policies on PII.\nDo not hide or be vague about what PII is collected and how it is used.",
+              "description": "Be transparent about the organization's developments, practices and policies on PII: what is collected, why, how it is used, and who is in charge of it.\nDo not hide or be vague about it. Example: a clear, public privacy notice.",
               "children": []
             },
             {
@@ -157,7 +157,7 @@
         {
           "id": "gdpr",
           "title": "GDPR",
-          "description": "The EU regulation at the core of EU digital privacy law, and one of the strictest privacy laws in the world.\nMany countries model their privacy laws on it.\nYou do not need to be an expert on every privacy law for the exam.\nFull name: General Data Protection Regulation.",
+          "description": "The EU regulation at the core of EU digital privacy law, and one of the strictest privacy laws in the world.\nIt also applies to organizations outside the EU that offer goods or services to, or monitor, people in the EU.\nMany countries model their privacy laws on it.\nYou do not need to be an expert on every privacy law for the exam.\nFull name: General Data Protection Regulation.",
           "children": [
             {
               "id": "supervisory-authority",
@@ -167,16 +167,16 @@
             },
             {
               "id": "breaches-72-hours",
-              "title": "Breaches reported within 72 hours",
-              "description": "The GDPR deadline for notifying the regulator of a personal data breach, counted from when the organization becomes aware of it.",
+              "title": "Breach Notification (72 hours)",
+              "description": "Under GDPR, a personal data breach must be reported to the supervisory authority (the regulator) within 72 hours of the organization becoming aware of it.\nRemember the 72-hour deadline for the exam.",
               "children": []
             }
           ]
         },
         {
           "id": "privacy-requires-security",
-          "title": "Cannot Achieve Privacy without Security",
-          "description": "Privacy depends on security controls that protect the confidentiality, integrity and availability of personal data.",
+          "title": "Privacy Requires Security",
+          "description": "Privacy depends on security controls that protect the confidentiality, integrity and availability of personal data.\nExample: a strong privacy policy means nothing if attackers can steal the customer database.\nThe reverse is not true: data can be well secured and still be collected or used in ways that break privacy.",
           "children": []
         }
       ]
@@ -189,25 +189,25 @@
         {
           "id": "trade-secret",
           "title": "Trade Secret",
-          "description": "Confidential information that gives a business a competitive advantage.\nExample: the Coca-Cola formula.\nA company can take legal action against anyone who steals or discloses its trade secrets without permission.",
+          "description": "Confidential information that gives a business a competitive advantage.\nExample: the Coca-Cola formula.\nIt is protected only while it stays secret, so there is no registration and no time limit. Companies protect it with controls such as NDAs (non-disclosure agreements).\nA company can take legal action against anyone who steals or discloses its trade secrets without permission.",
           "children": []
         },
         {
           "id": "patent",
           "title": "Patent",
-          "description": "Gives an inventor exclusive ownership of an invention for a set period, so the inventor can profit from it. This encourages innovation.\nHow long a patent lasts varies widely by country. You do not need to memorize it.",
+          "description": "Gives an inventor exclusive rights to a new invention for a set period, so the inventor can profit from it. This encourages innovation.\nIn return, the inventor must publish how the invention works, and anyone can use it once the patent expires. This is the opposite of a trade secret.\nIn most countries a patent lasts 20 years from filing. You do not need to memorize it.",
           "children": []
         },
         {
           "id": "copyright",
           "title": "Copyright",
-          "description": "Protects the expression of an idea, not the idea itself, once it is fixed in a medium such as a book, movie or song, for a set period.\nIt stops others from reproducing and selling the work.\nRemember: copyright protects expression.",
+          "description": "Protects the expression of an idea, not the idea itself, once it is fixed in a medium such as a book, movie, song or software code, for a set period.\nIt stops others from reproducing and selling the work.\nRemember: copyright protects expression; a patent protects the invention itself.",
           "children": []
         },
         {
           "id": "trademark",
           "title": "Trademark",
-          "description": "Symbols, words, phrases or designs that identify a brand or product and set it apart from others.\nExamples: the Nike swoosh and the McDonald's arches.\nIt stops others from using the same logo and confusing customers.",
+          "description": "Symbols, words, phrases or designs that identify a brand or product and set it apart from others.\nExamples: the Nike swoosh and the McDonald's arches.\nIt stops others from using the same or a similar mark and confusing customers. It can last indefinitely while it stays in use and is renewed.",
           "children": []
         }
       ]

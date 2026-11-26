@@ -10,24 +10,24 @@
     {
       "id": "digital-signatures",
       "title": "Digital Signatures",
-      "description": "Digital signatures provide three major services: integrity, authenticity and non-repudiation.\nThey are used in many places:\n- Email: verify the integrity, authenticity and non-repudiation of a message.\n- Code signing: verify that an update you downloaded (for example, for an iPhone) really came from the vendor (Apple) and was not modified in transit.\n- Legal documents such as PDFs: let others verify exactly who signed the document.",
+      "description": "Digital signatures provide three major services: integrity, authenticity and non-repudiation. They do not provide confidentiality: the message itself is not encrypted.\nHow they work: the sender hashes the message and encrypts the hash with their private key; that is the signature. The receiver decrypts it with the sender's public key and compares it with their own hash of the message. A match proves who signed it and that nothing changed.\nUsed in email, code signing (proving a software update really came from the vendor, unmodified) and legal documents such as signed PDFs.",
       "children": [
         {
           "id": "integrity",
           "title": "Integrity",
-          "description": "You can tell whether a message or file has been changed or modified in any way.",
+          "description": "You can tell whether a message or file has been changed or modified in any way.\nThe signature contains a hash of the original message. If even one bit has changed, the receiver's hash of the message will not match it.",
           "children": []
         },
         {
           "id": "authenticity",
           "title": "Authenticity",
-          "description": "You know who the message came from: who the sender is.",
+          "description": "You know who the message came from: who the sender is.\nOnly the sender holds their private key, so a signature that verifies with their public key must have come from them. A digital certificate proves whose public key it is.",
           "children": []
         },
         {
           "id": "non-repudiation",
           "title": "Non-repudiation",
-          "description": "Someone cannot deny the validity of something.\nDigital signatures give non-repudiation in two scenarios: origin and delivery.",
+          "description": "The signer cannot later deny having signed, because only they hold the private key that created the signature.\nThis needs asymmetric keys: with a shared symmetric key, either party could have created the message.\nDigital signatures give non-repudiation in two scenarios: origin and delivery.",
           "children": [
             {
               "id": "origin",
@@ -58,13 +58,13 @@
             {
               "id": "x-509",
               "title": "X.509",
-              "description": "Many different organizations can create digital certificates:\n- A big Certificate Authority, such as Comodo, Symantec, DigiCert or Entrust: everyone in the world trusts the certificate.\n- Your company: the certificate is trusted only within the company.\n- You, with a self-signed certificate: no one but you trusts it.\nBecause certificates come from so many sources, a standard is needed to make them interoperable. That standard is X.509.",
+              "description": "The international standard that defines the format of digital certificates, so a certificate from any issuer works in any software.\nAn X.509 certificate holds, among other fields: the owner's name (subject), the owner's public key, the issuer, a serial number, the validity dates, and the issuer's digital signature.\nIssuers include big public Certificate Authorities such as DigiCert or Let's Encrypt (trusted by everyone), your company (trusted only inside it), or you, with a self-signed certificate (trusted by no one but you).",
               "children": []
             },
             {
               "id": "replacement",
               "title": "Replacement",
-              "description": "CAs issue each certificate for a limited period, often one year or less for public web certificates. The expiry date is written in the certificate itself.\nWhen the expiry date is reached, or just before, a new certificate must be created. Replacement is this regular replacement of expired certificates, and the expiry date shows when it is due.",
+              "description": "CAs issue each certificate for a limited period, often one year or less for public web certificates. The expiry date is written in the certificate itself.\nWhen the expiry date is reached, or just before, a new certificate must be created. Replacement is this regular replacement of expired certificates, and the expiry date shows when it is due.\nContrast with revocation: replacement is planned and happens at expiry, while revocation cancels a certificate early because something went wrong.",
               "children": []
             },
             {
@@ -75,13 +75,13 @@
                 {
                   "id": "crl",
                   "title": "CRL",
-                  "description": "The older, less efficient way to check whether a certificate is revoked.\nThe client asks the CA whether a certificate is revoked. The CA sends a large file listing every certificate it has ever revoked, and the client searches the whole list for the certificate. Lots of overhead.\nFull name: Certificate Revocation List.",
+                  "description": "The older, less efficient way to check whether a certificate is revoked.\nThe CA regularly publishes a signed list of the certificates it has revoked. The client downloads the whole list and searches it for the certificate. Lots of overhead, and the list can be out of date between publications.\nFull name: Certificate Revocation List.",
                   "children": []
                 },
                 {
                   "id": "ocsp",
                   "title": "OCSP",
-                  "description": "The much newer and more efficient way to check whether a certificate is revoked.\nThe client asks the CA for the revocation status of one specific certificate, and the CA replies with that status: revoked, or good.\nFull name: Online Certificate Status Protocol.",
+                  "description": "The much newer and more efficient way to check whether a certificate is revoked.\nThe client asks the CA for the revocation status of one specific certificate, and the CA replies with just that status: good, revoked or unknown.\nFull name: Online Certificate Status Protocol.",
                   "children": []
                 }
               ]
@@ -89,7 +89,7 @@
             {
               "id": "pinning",
               "title": "Pinning",
-              "description": "Certificate pinning. When you download a certificate from a server, there is a very small but non-zero chance that an attacker intercepts it and forwards a spoofed certificate. DigiNotar is a real-world example.\nInstead, trust a local certificate pinned on your system. Less secure: pin the first certificate you receive from the server. More secure: use software that comes with pre-installed pinned certificates.\nSignificant issues have been found with pinning, and Certificate Transparency has superseded it. Know it in case it is on the exam.",
+              "description": "Certificate pinning: your software remembers (pins) the certificate or public key it expects from a server, and rejects any other, even one signed by a trusted CA.\nWhy: an attacker could intercept the connection and present a spoofed certificate. In 2011 hackers broke into the DigiNotar CA and issued a fake Google certificate; Chrome, which had pinned the keys it expected for Google's sites, detected it.\nLess secure: pin the first certificate you receive from the server. More secure: use software that comes with pinned certificates pre-installed.\nSignificant issues have been found with pinning, and Certificate Transparency has superseded it. Know it in case it is on the exam.",
               "children": []
             }
           ]
@@ -116,13 +116,13 @@
         {
           "id": "intermediate-issuing-ca",
           "title": "Intermediate / Issuing CA",
-          "description": "If the CA signed new certificates directly with its root private key, that key would have to sit on a system connected to the internet. If the root private key is ever compromised, no certificate the CA has ever issued can be trusted.\nSo the root private key is kept offline and air-gapped, in a highly secure location.\nThe root key signs only the certificates of the CAs one level below it. Those CAs sign the next level down, and the lowest level signs the entity certificates customers pay a CA for. This is the chain of trust. You can follow it back up to verify that the CA's private key signed the first certificate in the chain.\nExam tip: the role in the CA that actually hands out certificates to customers is this one, not the root.",
+          "description": "A CA below the root that signs the certificates customers receive, so the root private key never has to be online.\nIf the root private key were compromised, no certificate the CA ever issued could be trusted. So it is kept offline and air-gapped in a highly secure location, and signs only the certificates of the CAs one level below it.\nThose CAs sign the next level down, and the issuing CA at the bottom signs the entity certificates customers pay for. This is the chain of trust: you can follow it back up to the root.\nExam tip: the role in the CA that actually hands out certificates to customers is this one, not the root.",
           "children": []
         },
         {
           "id": "certificate-db",
           "title": "Certificate DB (Revocation List)",
-          "description": "Each CA keeps its own Certificate DB: a list of every certificate it has ever issued, and which of them have been revoked.",
+          "description": "Each CA keeps its own Certificate DB: a list of every certificate it has ever issued, and which of them have been revoked.\nRevocation checks, through a CRL or OCSP, are answered from this list.",
           "children": []
         },
         {
@@ -147,13 +147,13 @@
         {
           "id": "generation",
           "title": "Generation",
-          "description": "Creating new symmetric keys or asymmetric key pairs.\nCritical: each new key must be selected randomly from the entire keyspace, to avoid the plague of cryptography: patterns.",
+          "description": "Creating new symmetric keys or asymmetric key pairs.\nCritical: each new key must be selected randomly from the entire keyspace (every possible key of that length), to avoid the plague of cryptography: patterns.\nExample: a 128-bit key should be any one of the 2^128 possible values, picked by a strong random number generator. A predictable key is easy to guess.",
           "children": []
         },
         {
           "id": "distribution",
           "title": "Distribution",
-          "description": "Securely sending new keys to whoever needs them, and no one else.",
+          "description": "Securely getting new keys to whoever needs them, and no one else.\nThe hard case is a symmetric key: both parties need the same secret key, and if it is intercepted on the way, all data encrypted with it is exposed. Public keys can be shared openly, but you need a certificate to prove whose key it is.\nThree options: Diffie-Hellman, out-of-band and hybrid.",
           "children": [
             {
               "id": "key-distribution-methods",
@@ -166,7 +166,7 @@
         {
           "id": "storage",
           "title": "Storage",
-          "description": "Created or received keys must be stored in an extremely secure location.\nTwo pieces of hardware are purpose-built to store encryption keys securely.",
+          "description": "Created or received keys must be stored in an extremely secure location: anyone who steals a key can decrypt or sign everything it protects.\nNever keep a key in plaintext next to the data it encrypts.\nTwo pieces of hardware are purpose-built to store encryption keys securely: the TPM and the HSM.",
           "children": [
             {
               "id": "tpm-hsm",
@@ -179,18 +179,18 @@
         {
           "id": "rotation",
           "title": "Rotation",
-          "description": "Change encryption keys periodically: rotate to a new symmetric key or asymmetric key pair.\nHow often depends on the value of the data being protected and the risk of the keys being compromised, among other factors.",
+          "description": "Change encryption keys periodically: rotate to a new symmetric key or asymmetric key pair.\nWhy: it limits the damage if a key is compromised, because each key protects only the data from its own period. It also limits how much ciphertext an attacker can collect under one key.\nHow often depends on the value of the data being protected and the risk of the keys being compromised, among other factors.",
           "children": []
         },
         {
           "id": "disposition",
           "title": "Disposition",
-          "description": "Sometimes every single copy of a key must be securely and defensibly destroyed.",
+          "description": "Securely destroying keys at the end of their life: every single copy, including backups and escrowed copies.\nWhy: while any copy survives, everything encrypted with that key can still be decrypted. Defensibly means you can prove the destruction happened, for example with a documented, auditable process.\nDestroying keys on purpose is also a way to destroy data: crypto-shredding.",
           "children": [
             {
               "id": "crypto-shredding-key-destruction",
               "title": "Crypto-shredding, Key Destruction",
-              "description": "Destroy encrypted data by destroying every copy of the keys used to encrypt it. Both names describe the same technique, and it is one reason to destroy every copy of a key.\nIf the data was encrypted with an excellent algorithm such as AES and every copy of the key is destroyed, the data is unrecoverable, and so effectively destroyed.",
+              "description": "Destroy encrypted data by destroying every copy of the keys used to encrypt it. Both names describe the same technique, and it is one reason to destroy every copy of a key.\nIf the data was encrypted with an excellent algorithm such as AES and every copy of the key is destroyed, the data is unrecoverable, and so effectively destroyed.\nEspecially useful in the cloud, where you cannot physically destroy the provider's drives.",
               "children": []
             }
           ]
@@ -198,7 +198,7 @@
         {
           "id": "recovery",
           "title": "Recovery",
-          "description": "Sometimes a lost key must be recovered. There are a few ways to do it.",
+          "description": "Getting back a key that has been lost, for example when the only person who knew it leaves the company. Without the key, everything it encrypted is lost for good.\nThe recovery process must not let any one person get the key on their own, so it uses controls such as split knowledge, dual control and key escrow.",
           "children": [
             {
               "id": "key-recovery-methods",

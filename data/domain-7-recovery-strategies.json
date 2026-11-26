@@ -14,19 +14,19 @@
         {
           "id": "fail-soft",
           "title": "Fail-Soft",
-          "description": "The system fails to a less secure state. Also called fail-open.\nExample: a firewall that lets all traffic through when it fails.",
+          "description": "NIST definition: when a failure occurs or is detected, the system stops the affected, non-essential functions so the critical ones keep running (graceful degradation).\nIn this map, it stands for the opposite of fail-secure: the system fails to a less secure state and keeps working rather than blocking everything. Also called fail-open.\nExample: a firewall that lets all traffic through when it fails.",
           "children": []
         },
         {
           "id": "fail-secure",
           "title": "Fail-Secure",
-          "description": "The opposite of fail-open: the system fails to a more restrictive state. Also called fail-closed.\nExample: a firewall that blocks all traffic when it fails.",
+          "description": "The system fails to a more restrictive state, blocking access rather than allowing it. Also called fail-closed: the opposite of fail-open.\nExample: a firewall that blocks all traffic when it fails, or a vault door that stays locked when the power fails.",
           "children": []
         },
         {
           "id": "fail-safe",
           "title": "Fail-Safe",
-          "description": "Unlike the other failure modes, it is about physical security mechanisms designed to protect human life above everything else when there is a failure.\nExample: doors in a building unlock when the fire alarm goes off.",
+          "description": "Unlike the other failure modes, it is about physical security mechanisms designed to protect human life above everything else when there is a failure.\nExample: doors in a building unlock when the fire alarm goes off.\nOn the exam, when people's lives are at stake, fail-safe wins over fail-secure.",
           "children": []
         }
       ]
@@ -39,7 +39,7 @@
         {
           "id": "archive-bit",
           "title": "Archive Bit",
-          "description": "Metadata (data about data). Every file on a computer has an archive bit.\n- 0: no changes to the file, no backup required.\n- 1: the file was created or modified, backup required.\nThe operating system automatically sets the bit to 1 whenever a file is created or modified.",
+          "description": "Metadata (data about data). Every file on a computer has an archive bit.\n- 0: no changes to the file, no backup required.\n- 1: the file was created or modified, backup required.\nThe operating system automatically sets the bit to 1 whenever a file is created or modified. Backup software reads it to decide what to copy: full and incremental backups reset it to 0, differential backups leave it at 1.",
           "children": []
         },
         {
@@ -56,7 +56,7 @@
             {
               "id": "full",
               "title": "Full",
-              "description": "Backs up every file, whatever its archive bit is set to.\nUses compression, so it is slower than a mirror backup.\nBackup time: slowest. Restore time: fast. Storage: high.",
+              "description": "Backs up every file, whatever its archive bit is set to, and resets every archive bit to 0, so later incremental or differential backups start from here.\nUses compression, so it is slower than a mirror backup.\nBackup time: slowest. Restore time: fast. Storage: high.",
               "children": []
             },
             {
@@ -76,7 +76,7 @@
         {
           "id": "validation",
           "title": "Validation",
-          "description": "Check that backups are being made correctly.",
+          "description": "Check that backups are being made correctly and can actually be restored.\nA backup that cannot be restored is worthless, and without checks you may only find out during a disaster. Methods include checksums, comparisons with the original, spot checks and test restores.",
           "children": [
             {
               "id": "checksums-crc",
@@ -100,7 +100,7 @@
             {
               "id": "tape-rotation",
               "title": "Tape Rotation",
-              "description": "Schemes for keeping backup media for a period of time and then reusing them, overwriting the old data with new data.\nThe scheme should follow the retention policy. The retention policy is driven by regulatory and contractual requirements, restoration needs and costs.",
+              "description": "Schemes for keeping backup media for a period of time and then reusing them, overwriting the old data with new data.\nA common scheme is Grandfather-Father-Son: daily, weekly and monthly sets of tapes, each kept for a different length of time.\nThe scheme should follow the retention policy. The retention policy is driven by regulatory and contractual requirements, restoration needs and costs.",
               "children": []
             }
           ]
@@ -158,7 +158,7 @@
         {
           "id": "raid-5",
           "title": "RAID 5 (Parity)",
-          "description": "The happy medium: nearly the speed of RAID 0, the redundancy of RAID 1, and fewer drives than RAID 10.\nThe controller splits each file in half, like RAID 0, then calculates parity data with exclusive OR (XOR) math. With the parity data, either half of the file can be rebuilt from the other half.\nThe two halves and the parity data are written across the three drives.\nRead/write performance: high. Minimum drives: 3.",
+          "description": "The happy medium: nearly the speed of RAID 0, the redundancy of RAID 1, and fewer drives than RAID 10.\nThe controller splits each file in half, like RAID 0, then calculates parity data with exclusive OR (XOR) math. With the parity data, either half of the file can be rebuilt from the other half.\nThe two halves and the parity data are written across the three drives, so the array survives the failure of any one drive.\nRead/write performance: high. Minimum drives: 3.",
           "children": []
         },
         {
@@ -177,13 +177,13 @@
         {
           "id": "clustering",
           "title": "Clustering",
-          "description": "Several systems work together at the same time to support a workload.\nExample: a pool of web servers behind a load balancer.\nIf one member fails, the rest keep running at reduced capacity.",
+          "description": "Several systems work together at the same time to support a workload (active-active).\nExample: a pool of web servers behind a load balancer.\nIf one member fails, the rest keep running at reduced capacity.",
           "children": []
         },
         {
           "id": "redundancy",
           "title": "Redundancy",
-          "description": "A primary system and one or more secondary systems that do not work together.\nThe primary does all the work. If it fails, a secondary takes over and supports the full workload.",
+          "description": "A primary system and one or more secondary systems that do not work together (active-passive, also called failover).\nThe primary does all the work. If it fails, a secondary takes over and supports the full workload.",
           "children": []
         }
       ]
@@ -201,19 +201,19 @@
             {
               "id": "types-of-sites-cold",
               "title": "Cold",
-              "description": "Just the shell of a building.\nNo cabling, no server racks, no expensive equipment such as servers, no data and no people.\nCheap, but it can take weeks to get running.",
+              "description": "The cheapest kind of recovery site: just the shell of a building, with power and air conditioning (HVAC).\nNo cabling, no server racks, no expensive equipment such as servers, no data and no people.\nCheap, but it can take weeks to get running.",
               "children": []
             },
             {
               "id": "types-of-sites-warm",
               "title": "Warm",
-              "description": "The building shell plus the cheap equipment, such as cabling and racks.\nNo expensive equipment such as servers, no data and no people.\nA little more expensive. Recovery takes days.",
+              "description": "A middle-cost recovery site: the building shell plus the cheap equipment, such as cabling and racks.\nNo expensive equipment such as servers, no data and no people.\nA little more expensive than a cold site. Recovery takes days.",
               "children": []
             },
             {
               "id": "types-of-sites-hot",
               "title": "Hot",
-              "description": "The building, the cheap equipment and the expensive equipment, all set up and ready to go: a fully equipped data center.\nOnly the data and the people to run it are missing.\nMuch more expensive. Recovery takes hours, maybe even seconds.\nIt has two subtypes: one on wheels, and one fully staffed and running in parallel with the primary site.",
+              "description": "A fully equipped recovery site: the building, the cheap equipment and the expensive equipment, all set up and ready to go.\nOnly the data and the people to run it are missing.\nMuch more expensive. Recovery takes hours, maybe even seconds.\nIt has two subtypes: the mobile site (on wheels) and the mirror or redundant site (fully staffed and running in parallel with the primary site).",
               "children": []
             },
             {

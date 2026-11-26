@@ -14,13 +14,13 @@
         {
           "id": "gre",
           "title": "GRE",
-          "description": "A simple tunneling protocol that can encapsulate a wide variety of network protocols and create point-to-point connections.\nIt lets you easily connect two networks and pass traffic between them across a third network, typically the internet.\nFull name: Generic Routing Encapsulation.",
+          "description": "A simple tunneling protocol that can encapsulate a wide variety of network protocols and create point-to-point connections.\nIt lets you easily connect two networks and pass traffic between them across a third network, typically the internet.\nOn its own it provides no encryption, so it is often combined with IPSec.\nFull name: Generic Routing Encapsulation.",
           "children": []
         },
         {
           "id": "pptp",
           "title": "PPTP",
-          "description": "An obsolete tunneling protocol, built on PPP, with many well-known security vulnerabilities.\nOn its own, it provides no encryption or authentication. It must be combined with other protocols to create VPNs.\nFull name: Point-to-Point Tunneling Protocol.",
+          "description": "An obsolete tunneling protocol, built on the older Point-to-Point Protocol (PPP) used for dial-up connections, with many well-known security vulnerabilities.\nOn its own, it provides no encryption or authentication. It must be combined with other protocols to create VPNs.\nFull name: Point-to-Point Tunneling Protocol.",
           "children": []
         },
         {
@@ -48,36 +48,36 @@
                 {
                   "id": "ipsec",
                   "title": "IPSec",
-                  "description": "A standardized suite of protocols that work together. The VPN protocol you need to know the most about.\nIt allows a massive degree of flexibility in how it is configured to create a VPN. Setting up a connection involves two choices:\n- Authentication Header (AH) or Encapsulating Security Payload (ESP).\n- Transport mode or Tunnel mode.\nHow the four combinations fit together:\n- AH, transport mode: original header, AH, data. Nothing is encrypted.\n- AH, tunnel mode: new header, AH, original header, data. Nothing is encrypted.\n- ESP, transport mode: original header, ESP header, data, ESP trailer. The data is encrypted.\n- ESP, tunnel mode: new header, ESP header, original header, data, ESP trailer. The original header and the data are encrypted.",
+                  "description": "A standardized suite of protocols that work together. The VPN protocol you need to know the most about.\nIt allows a massive degree of flexibility in how it is configured to create a VPN. Setting up a connection involves two choices:\n- Authentication Header (AH) or Encapsulating Security Payload (ESP).\n- Transport mode or Tunnel mode.\nHow the four combinations fit together:\n- AH, transport mode: original header, AH, data. Nothing is encrypted.\n- AH, tunnel mode: new header, AH, original header, data. Nothing is encrypted.\n- ESP, transport mode: original header, ESP header, data, ESP trailer. The data is encrypted.\n- ESP, tunnel mode: new header, ESP header, original header, data, ESP trailer. The original header and the data are encrypted.\nFull name: IP Security.",
                   "children": [
                     {
                       "id": "authentication-header",
                       "title": "Authentication Header",
-                      "description": "Provides only integrity, data-origin authentication and replay protection. No confidentiality.\nTechnically, IPSec using only this is just a tunnel, not a VPN.",
+                      "description": "The IPSec protocol that provides only integrity, data-origin authentication and replay protection. No confidentiality: nothing is encrypted.\nTechnically, IPSec using only this protocol is just a tunnel, not a VPN. For encryption, use the Encapsulating Security Payload (ESP) instead.",
                       "children": []
                     },
                     {
                       "id": "encapsulating-security-payload",
                       "title": "Encapsulating Security Payload",
-                      "description": "Provides everything AH does (integrity, data-origin authentication and replay protection) plus confidentiality, by encrypting the data portion of the payload.\nIPSec using this is a VPN, because it provides an encrypted tunnel.",
+                      "description": "The IPSec protocol that provides everything the Authentication Header (AH) does (integrity, data-origin authentication and replay protection) plus confidentiality, by encrypting the data portion of the payload.\nIPSec using this protocol is a VPN, because it provides an encrypted tunnel.",
                       "children": []
                     },
                     {
                       "id": "transport-mode",
                       "title": "Transport mode",
-                      "description": "The original packet header is reused.",
+                      "description": "The IPSec mode that protects only the payload (the data) of each packet. The original packet header is reused and stays visible, so anyone can see the real source and destination addresses.\nTypically used between two hosts that talk to each other directly (host-to-host).\nContrast with tunnel mode, which wraps the entire original packet inside a new one.",
                       "children": []
                     },
                     {
                       "id": "tunnel-mode",
                       "title": "Tunnel Mode",
-                      "description": "A new header is created, which encapsulates the original packet header and payload.",
+                      "description": "The IPSec mode that protects the entire original packet: a new header is created, which encapsulates the original packet header and payload.\nTypically used between gateways, such as the VPN devices of two sites (site-to-site), or between a remote laptop and a corporate VPN gateway. With ESP, the original header is encrypted too, which hides internal IP addresses.\nContrast with transport mode, which reuses the original header.",
                       "children": []
                     },
                     {
                       "id": "ike",
                       "title": "IKE",
-                      "description": "The part of IPSec used to establish Security Associations: the peers authenticate each other and agree on the keys to use.\nFull name: Internet Key Exchange.",
+                      "description": "The part of IPSec used to establish Security Associations: the peers authenticate each other and agree on the keys to use, typically with a Diffie-Hellman key exchange.\nFull name: Internet Key Exchange.",
                       "children": []
                     },
                     {
@@ -91,12 +91,12 @@
                 {
                   "id": "ssl-tls",
                   "title": "SSL/TLS",
-                  "description": "Another protocol commonly used to establish VPNs.\nSSL was the name for the first three major versions. It was then renamed TLS to better reflect that it operates at layer 4, the transport layer. They are the same protocol; TLS is the name of the most recent versions.\nCreated mainly to authenticate and encrypt the connection between a web browser and a web server, but it can secure other connections too, for example a VPN.\nUnderstand the steps to establish a connection:\n1. The client sends a client hello: which versions and encryption algorithms it supports.\n2. The server replies with a server hello, which includes a copy of the server's digital certificate.\n3. The client checks the server's digital certificate, which authenticates the server: it really is Amazon.com, not sketchyhacker.com. The client then generates a new symmetric key (the session key) and encrypts it with the server's public key, taken from the certificate.\n4. The client sends the encrypted session key to the server, which decrypts it with its private key. Both now have the same symmetric session key, and can efficiently encrypt all data they send back and forth.\nFull names: Secure Sockets Layer; Transport Layer Security.",
+                  "description": "Another protocol commonly used to establish VPNs.\nSSL was the name for the first three major versions. It was renamed TLS when the IETF made it an internet standard; TLS is the successor and the name of all current versions. Often placed at layer 4, the transport layer.\nCreated mainly to authenticate and encrypt the connection between a web browser and a web server, but it can secure other connections too, for example a VPN.\nUnderstand the steps to establish a connection:\n1. The client sends a client hello: which versions and encryption algorithms it supports.\n2. The server replies with a server hello, which includes a copy of the server's digital certificate.\n3. The client checks the server's digital certificate, which authenticates the server: it really is Amazon.com, not sketchyhacker.com. The client then generates a new symmetric key (the session key) and encrypts it with the server's public key, taken from the certificate.\n4. The client sends the encrypted session key to the server, which decrypts it with its private key. Both now have the same symmetric session key, and can efficiently encrypt all data they send back and forth.\nFull names: Secure Sockets Layer; Transport Layer Security.",
                   "children": [
                     {
                       "id": "mutual-authentication",
                       "title": "Mutual Authentication",
-                      "description": "During the handshake, the server can ask the client for its own certificate, so the server can authenticate the client as well. The client and server then authenticate each other.\nSSL/TLS can even run in a mode called unencrypted SSL, where authentication is required but an encrypted connection is not.",
+                      "description": "Both sides prove their identity with certificates, not just the server.\nIn a normal handshake only the server sends a certificate. With mutual authentication, the server also asks the client for its certificate and checks it. Used where the server must know exactly which device or user is connecting, such as a VPN.\nSSL/TLS can even run with authentication but no encryption by choosing a cipher suite that skips encryption, sometimes called unencrypted SSL.",
                       "children": []
                     }
                   ]
@@ -104,13 +104,13 @@
                 {
                   "id": "socks",
                   "title": "SOCKS",
-                  "description": "A proxy protocol that relays traffic between a client and a server. Recognize it as a VPN protocol.\nOperates at layer 5, the session layer.",
+                  "description": "A proxy protocol: the client sends its traffic to a SOCKS proxy server, which relays it to the destination server on the client's behalf. Recognize it as a VPN protocol.\nOperates at layer 5, the session layer.\nOn its own it does not encrypt traffic; version 5 adds authentication.\nFull name: Socket Secure.",
                   "children": []
                 },
                 {
                   "id": "ssh",
                   "title": "SSH",
-                  "description": "Gives encrypted remote command-line access to a system, and can tunnel other traffic. Recognize it as a VPN protocol.\nOperates at layer 7, the application layer.",
+                  "description": "Gives encrypted remote command-line access to a system, and can tunnel other traffic (port forwarding). Recognize it as a VPN protocol.\nThe secure replacement for Telnet. Uses TCP port 22.\nOperates at layer 7, the application layer.\nFull name: Secure Shell.",
                   "children": []
                 }
               ]
@@ -127,19 +127,19 @@
         {
           "id": "radius",
           "title": "RADIUS",
-          "description": "A protocol originally designed for dial-up services that needed to verify, authorize and account for their users.\nIt lets a user connect to and access network resources, and provides Authentication, Authorization and Accounting (AAA, triple A).\nFull name: Remote Authentication Dial-In User Service.",
+          "description": "A protocol originally designed for dial-up services that needed to verify, authorize and account for their users.\nIt lets a user connect to and access network resources, and provides Authentication, Authorization and Accounting (AAA, triple A).\nStill widely used, for example for enterprise Wi-Fi and VPN logins. It runs over UDP and only obfuscates the user's password instead of encrypting the whole packet.\nFull name: Remote Authentication Dial-In User Service.",
           "children": []
         },
         {
           "id": "diameter",
           "title": "Diameter",
-          "description": "The successor to RADIUS.\nAdds good security features, such as EAP (Extensible Authentication Protocol) for much more secure and robust authentication of users.",
+          "description": "The successor to RADIUS. The name is a pun: a diameter is twice a radius.\nAdds good security features, such as EAP (Extensible Authentication Protocol) for much more secure and robust authentication of users, and runs over reliable transport (TCP or SCTP) instead of UDP.",
           "children": []
         },
         {
           "id": "tacacs-plus",
           "title": "TACACS+",
-          "description": "A Cisco protocol that does the same job as RADIUS.\nThe improvement: it encrypts the full contents of the packets it sends, while RADIUS only poorly obfuscates the user's password.\nFull name: Terminal Access Controller Access Control System.",
+          "description": "A Cisco protocol that does the same job as RADIUS.\nThe improvement: it encrypts the full contents of the packets it sends, while RADIUS only poorly obfuscates the user's password. It also runs over TCP and handles authentication, authorization and accounting separately.\nFull name: Terminal Access Controller Access Control System Plus.",
           "children": []
         }
       ]
@@ -152,13 +152,13 @@
         {
           "id": "snmp",
           "title": "SNMP",
-          "description": "Collects all sorts of information from network devices in real time, including performance metrics, alerts and device configuration. Beyond monitoring, it can send commands to reconfigure a device. A powerful protocol.\nThe first versions are terrible for security:\n- Version 1 sends passwords in clear text.\n- Version 2 is a slight improvement: it allows password hashing, but not by default.\n- Version 3 is a huge security improvement. If you use it, use version 3.\nFull name: Simple Network Management Protocol.",
+          "description": "Collects all sorts of information from network devices in real time, including performance metrics, alerts and device configuration. Beyond monitoring, it can send commands to reconfigure a device. A powerful protocol.\nMemory aid: Security's Not My Problem, because the first versions are terrible for security:\n- Version 1 sends its passwords (called community strings) in clear text.\n- Version 2 (v2c, the version actually deployed) adds features but keeps the same clear-text community strings.\n- Version 3 adds real authentication and encryption: a huge security improvement. If you use it, use version 3.\nFull name: Simple Network Management Protocol.",
           "children": []
         },
         {
           "id": "telnet",
           "title": "Telnet",
-          "description": "A protocol to connect remotely to a network device, such as a server, and get command-line interface access.\nEverything, including the password, is sent in plaintext, so use SSH instead.",
+          "description": "A protocol to connect remotely to a network device, such as a server, and get command-line interface access. Uses TCP port 23.\nEverything, including the password, is sent in plaintext, so use SSH instead.",
           "children": []
         }
       ]

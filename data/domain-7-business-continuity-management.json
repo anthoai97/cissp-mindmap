@@ -20,68 +20,68 @@
             {
               "id": "safety-of-people",
               "title": "1. Safety of people",
-              "description": "The number one, most important goal: protect human life.\nStaff are the most valuable asset of an organization. Without them there is no organization.",
+              "description": "The first and most important goal of BCM: protect human life.\nStaff are the most valuable asset of an organization. Without them there is no organization.\nOn the exam, an answer that keeps people safe beats any answer that protects data, systems or money.",
               "children": []
             },
             {
               "id": "minimize-damage",
               "title": "2. Minimize damage",
-              "description": "The second goal: reduce, as far as possible, the impact and harm the disaster causes.",
+              "description": "The second goal of BCM, once people are safe: reduce, as far as possible, the impact and harm the disaster causes.\nThat covers damage to facilities, equipment, data, operations and reputation. Example: shut down equipment in a flooding server room before the water reaches it.",
               "children": []
             },
             {
               "id": "survival-of-business",
               "title": "3. Survival of business",
-              "description": "The third goal: make sure the organization lives through the disaster and continues to operate.",
+              "description": "The third goal of BCM: make sure the organization lives through the disaster and continues to operate.\nThis is what the BCP and DRP aim at: keep the critical functions running, or restore them before the outage lasts longer than the business can bear (the Maximum Tolerable Downtime, MTD).",
               "children": []
             }
           ]
         },
         {
           "id": "business-impact-assessment",
-          "title": "Business Impact Assessment",
-          "description": "The first major process in BCM.\nIt identifies the critical processes and systems, gets the owners to approve the numbers, and produces the measurements of time (RPO, RTO, WRT and MTD) that drive the BCP and DRP.\nIt also decides the restoration order.",
+          "title": "Business Impact Analysis",
+          "description": "The first major process in BCM.\nIt works out how badly the business would be hurt if each process or system were disrupted, and for how long it could cope.\nIt identifies the critical processes and systems, gets the owners to approve the numbers, and produces the measurements of time (RPO, RTO, WRT and MTD) that drive the BCP and DRP.\nIt also decides the restoration order.",
           "children": [
             {
               "id": "identify-critical-processes-and-systems",
               "title": "Identify Critical Processes & Systems",
-              "description": "The first part of the BIA: consult stakeholders from across the organization to find out which business activities, and the technology supporting them, matter most.",
+              "description": "The first part of the Business Impact Analysis (BIA): consult stakeholders from across the organization to find out which business activities, and the technology supporting them, matter most.\nOnly these critical ones get time values, plans and a place in the restoration order. Example: payroll and order processing usually make the list; the staff newsletter does not.",
               "children": []
             },
             {
               "id": "measurements-of-time",
               "title": "Measurements of Time",
-              "description": "The major output of the BIA: four values, approved by the process or system owner.\nEach one is expressed as a duration: seconds, minutes, hours, days.\nOn a timeline:\n- RPO: the period before the disaster, from business as usual up to the disaster.\n- RTO: from the disaster to recovery.\n- WRT: from recovery back to business as usual.\n- MTD: covers RTO plus WRT.",
+              "description": "The major output of the Business Impact Analysis (BIA): four time values, approved by the process or system owner, that drive the BCP and DRP. Each is a duration: seconds, minutes, hours or days.\nOn a timeline around the disaster:\n- RPO (Recovery Point Objective): looks back from the disaster to the last good copy of data, so it measures data loss.\n- RTO (Recovery Time Objective): from the disaster until systems are recovered.\n- WRT (Work Recovery Time): from recovery until data is verified and business is back to normal.\n- MTD (Maximum Tolerable Downtime): the total outage the business can survive. RTO + WRT must fit within it.",
               "children": [
                 {
                   "id": "rpo",
                   "title": "RPO",
-                  "description": "How much data the organization is willing to lose in a disaster.\nThe maximum tolerable data loss, measured as time. If the server explodes, how much data can you lose? Examples: 5 seconds, 10 minutes, 3 hours or 2 days worth of data.\nFull name: Recovery Point Objective.",
+                  "description": "How much data the organization is willing to lose in a disaster.\nThe maximum tolerable data loss, measured as time. If the server explodes, how much data can you lose? Examples: 5 seconds, 10 minutes, 3 hours or 2 days worth of data.\nIt sets how often you must back up: with an RPO of 1 hour, back up at least every hour.\nFull name: Recovery Point Objective.",
                   "children": []
                 },
                 {
                   "id": "rto",
                   "title": "RTO",
-                  "description": "The maximum tolerable time to recover systems to a defined service level.\nUsually, how long it takes to bring the backup systems online.\nFull name: Recovery Time Objective.",
+                  "description": "The maximum tolerable time to recover systems to a defined service level, counted from the moment of the disaster.\nUsually, how long it takes to bring the backup systems online. A shorter RTO needs more expensive recovery options, such as a hot site (a fully equipped standby data center).\nFull name: Recovery Time Objective.",
                   "children": []
                 },
                 {
                   "id": "wrt",
                   "title": "WRT",
-                  "description": "The maximum tolerable time to verify system and/or data integrity, as part of returning systems to normal operations.\nFull name: Work Recovery Time.",
+                  "description": "The maximum tolerable time to verify system and/or data integrity, as part of returning systems to normal operations.\nIt starts when the RTO ends: the systems are back, but before users rely on them you check that the restored data is complete and correct, and catch up on lost work.\nRTO + WRT must fit within the MTD.\nFull name: Work Recovery Time.",
                   "children": []
                 },
                 {
                   "id": "mtd",
                   "title": "MTD",
-                  "description": "Also called MAD.\nThe maximum time a critical process or system can be disrupted before the consequences for the business become unacceptable.\nThe MTD is always greater than or equal to RTO + WRT.\nFull name: Maximum Tolerable Downtime.",
+                  "description": "The maximum time a critical process or system can be disrupted before the consequences for the business become unacceptable.\nAlso called MAD (Maximum Allowable Downtime).\nThe MTD is always greater than or equal to RTO + WRT. Example: if payroll can be down for at most 3 days, recovery plus verification must take no more than 3 days.\nFull name: Maximum Tolerable Downtime.",
                   "children": []
                 }
               ]
             },
             {
               "id": "owner-approval-of-numbers-and-costs",
-              "title": "Owner approval of #s and associated costs",
+              "title": "Owner approval of time values and costs",
               "description": "The process or system owner must sign off on the RPO, RTO, WRT and MTD values, and on what it will cost to meet them.\nThe reason: the owner pays for the recovery strategies needed to achieve those values.",
               "children": []
             }
@@ -95,7 +95,7 @@
             {
               "id": "bcp",
               "title": "Business Continuity Plan (BCP)",
-              "description": "Focuses on critical business processes, and on the survival of the business.\nExample: paying employees is usually a critical business process. If the automated payroll system blows up, the BCP covers how to keep paying employees.",
+              "description": "The plan for keeping critical business processes running during and after a disaster, often by other means while systems are down. Focuses on the survival of the business.\nExample: paying employees is usually a critical business process. If the automated payroll system blows up, the BCP covers how to keep paying employees.",
               "children": []
             },
             {
@@ -132,13 +132,13 @@
             {
               "id": "parallel",
               "title": "Parallel",
-              "description": "The first test that actually touches systems: only backup systems, NOT production systems.\nScenario-based: people react to an invented scenario using the plan, for example by bringing backup systems online.",
+              "description": "The first test that actually touches systems: only backup systems, NOT production systems.\nScenario-based: people react to an invented scenario using the plan, for example by bringing backup systems online at the recovery site.\nProduction keeps running normally alongside, so the business is not put at risk.",
               "children": []
             },
             {
               "id": "full-interruption-full-scale",
               "title": "Full-interruption / Full-scale",
-              "description": "The final and most important test: you actually cause a disaster.\nExample: to find out if the backup power system works when the power is cut, cut the power.\nOnly do it after every other test has passed, and with management's approval.",
+              "description": "The final and most important test: you actually cause a disaster by shutting down production, and the plan must recover from it.\nExample: to find out if the backup power system works when the power is cut, cut the power.\nThe most realistic test, but also the riskiest: if the plan fails, the outage is real. Only do it after every other test has passed, and with management's approval.",
               "children": []
             }
           ]
@@ -157,7 +157,7 @@
             {
               "id": "dependency-charts",
               "title": "Dependency charts",
-              "description": "A system usually cannot be brought up on its own. You must consider which other systems it needs, and bring those up first, in the right sequence.\nDependency charts map this out.",
+              "description": "A system usually cannot be brought up on its own. You must consider which other systems it needs, and bring those up first, in the right sequence.\nDependency charts map this out.\nExample: an online store's web server is useless without its database, and the database needs the network and authentication servers, so those come back first.",
               "children": []
             }
           ]

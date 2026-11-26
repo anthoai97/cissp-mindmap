@@ -24,13 +24,13 @@
                 {
                   "id": "enable-business",
                   "title": "Enable Business",
-                  "description": "Security should help the business do what it needs to do, not stand in its way.",
+                  "description": "Security should help the business do what it needs to do, not stand in its way.\nExample: instead of banning a new cloud app the business needs, security finds a safe way to use it.\nOn the exam, prefer the answer that supports the business goals while managing the risk.",
                   "children": []
                 },
                 {
                   "id": "increase-value",
                   "title": "Increase Value",
-                  "description": "Security should make the organization worth more, not be seen only as a cost center.",
+                  "description": "Security should make the organization worth more, not be seen only as a cost center (a department that only spends money).\nGood security protects the assets that give the business its value, and builds the trust of customers, partners and regulators.",
                   "children": []
                 }
               ]
@@ -38,7 +38,7 @@
             {
               "id": "roles-and-responsibilities",
               "title": "Clearly Defined Roles & Responsibilities",
-              "description": "People must know exactly what they own and must answer for, and which tasks they must carry out.",
+              "description": "People must know exactly what they own and must answer for (accountability), and which tasks they must carry out (responsibility).\nWithout clear roles, security tasks fall through the gaps and nobody answers for failures.",
               "children": [
                 {
                   "id": "accountability",
@@ -49,19 +49,19 @@
                 {
                   "id": "responsibility",
                   "title": "Responsibility",
-                  "description": "Can be delegated. The party doing the work implements and enforces controls as directed by the accountable party.\nExample: a cloud provider stores, processes and secures customer data, but the customer stays accountable for it.",
+                  "description": "The duty to do the work: implement and enforce controls as directed by the accountable party.\nCan be delegated, and many people can share it. Accountability cannot be delegated.\nExample: a cloud provider stores, processes and secures customer data, but the customer stays accountable for it.",
                   "children": []
                 },
                 {
                   "id": "due-care",
                   "title": "Due Care",
-                  "description": "Protecting assets responsibly, based on the organization's goals and objectives: doing what a reasonable, prudent person would do in the same situation.",
+                  "description": "Protecting assets responsibly, based on the organization's goals and objectives: doing what a reasonable, prudent person would do in the same situation.\nDue care is doing the right thing; due diligence is proving it is being done.\nExample: keeping servers patched is due care.",
                   "children": []
                 },
                 {
                   "id": "due-diligence",
                   "title": "Due Diligence",
-                  "description": "Being able to prove to stakeholders that assets are being protected responsibly.\nStakeholders include management, regulators, customers and shareholders.",
+                  "description": "Being able to prove to stakeholders that assets are being protected responsibly, which is due care.\nStakeholders include management, regulators, customers and shareholders.\nExample: audits and reports that show the servers are kept patched.",
                   "children": []
                 }
               ]
@@ -69,18 +69,18 @@
             {
               "id": "import-export-controls",
               "title": "Import/export controls",
-              "description": "Laws that restrict selling or shipping certain technologies to other countries, including some cryptographic algorithms and systems.\nThese laws followed advances in cryptography in the 1970s and 1980s, such as DES and asymmetric cryptography.\nViolations can carry serious penalties, including federal prison.",
+              "description": "Laws that restrict selling or shipping certain technologies to other countries, including some cryptographic algorithms and systems.\nThese laws followed advances in cryptography in the 1970s and 1980s, such as DES (the Data Encryption Standard) and asymmetric (public-key) cryptography.\nViolations can carry serious penalties, including prison.",
               "children": [
                 {
                   "id": "itar-ear",
                   "title": "ITAR & EAR",
-                  "description": "Two US regulations that restrict the manufacture, sale and distribution of specific technologies, including some cryptography:\n- the first covers military items: defense articles, technical data and defense services\n- the second covers dual-use items not covered by the first, and some defense-related items\nFull names: International Traffic in Arms Regulations; Export Administration Regulations.",
+                  "description": "Two US regulations that restrict the manufacture, sale and export of specific technologies, including some cryptography:\n- ITAR covers military items: defense articles, technical data and defense services.\n- EAR covers dual-use items (mainly civilian items that could also have a military use) not covered by ITAR, and some defense-related items.\nFull names: International Traffic in Arms Regulations; Export Administration Regulations.",
                   "children": []
                 },
                 {
                   "id": "wassenaar-arrangement",
                   "title": "Wassenaar Arrangement",
-                  "description": "A voluntary, multinational export control regime, not a strict law.\n42 participating countries.\nMembers exchange information on transfers of conventional weapons and dual-use goods and technologies.",
+                  "description": "A voluntary, multinational agreement on export controls, not a strict law.\n42 participating countries.\nMembers agree on lists of conventional weapons and dual-use goods and technologies (civilian items that could have a military use), control their export, and share information about transfers.\nEncryption is on the dual-use list, which is why it matters for security.",
                   "children": []
                 }
               ]
@@ -88,7 +88,7 @@
             {
               "id": "transborder-data-flow",
               "title": "Transborder data flow",
-              "description": "Data residency (data localization) laws that restrict data from leaving a country.\nExample: a law that requires citizens' personal data to be stored inside the country.",
+              "description": "Moving data across national borders, for example storing customer data in a cloud data center in another country.\nData residency (data localization) laws can restrict it.\nExample: a law that requires citizens' personal data to be stored inside the country.\nCheck these laws before deciding where data is stored or processed.",
               "children": []
             },
             {
@@ -102,12 +102,12 @@
             {
               "id": "ethics",
               "title": "Ethics",
-              "description": "Organizations should write their ethics into policy.\nEthics is based on doing nothing that harms anyone else.",
+              "description": "Principles of right and wrong that guide how people behave.\nOrganizations should write their ethics into policy, so everyone knows what is expected.\nEthics is based on doing nothing that harms anyone else.",
               "children": [
                 {
                   "id": "isc2-code-of-ethics",
                   "title": "(ISC)² Code of Professional Ethics",
-                  "description": "Every CISSP must agree to this code. Expect it on the exam.\nThe four canons are applied in order: when they conflict, the earlier canon wins.\n1. Protect society, the common good, necessary public trust and confidence, and the infrastructure.\n2. Act honorably, honestly, justly, responsibly, and legally.\n3. Provide diligent and competent service to principals.\n4. Advance and protect the profession.",
+                  "description": "The code of conduct from (ISC)², the organization that issues the CISSP certification. Every CISSP must agree to it. Expect it on the exam.\nThe four canons are applied in order: when they conflict, the earlier canon wins.\n1. Protect society, the common good, necessary public trust and confidence, and the infrastructure.\n2. Act honorably, honestly, justly, responsibly, and legally.\n3. Provide diligent and competent service to principals.\n4. Advance and protect the profession.",
                   "highlight": "exam-key",
                   "children": []
                 }
@@ -115,8 +115,8 @@
             },
             {
               "id": "corporate-laws",
-              "title": "Corporate Laws",
-              "description": "Policies act as the organization's internal rules: they tell people what they must do.\nThey range from the overarching security policy down to standards, procedures, baselines and guidelines.",
+              "title": "Corporate Policies",
+              "description": "Policies act as the organization's own laws: internal rules that tell people what they must do.\nThey range from the overarching security policy down to standards, procedures, baselines and guidelines.",
               "children": [
                 {
                   "id": "overarching-security-policy",
@@ -149,7 +149,7 @@
                         {
                           "id": "guidelines",
                           "title": "Guidelines",
-                          "description": "Recommendations, not mandatory.\nExample: use MFA for admin accounts, while some systems cannot support it yet.",
+                          "description": "Recommendations, not mandatory.\nExample: use MFA (multi-factor authentication) for admin accounts, while some systems cannot support it yet.",
                           "children": []
                         }
                       ]
@@ -169,12 +169,12 @@
             {
               "id": "procurement",
               "title": "Procurement",
-              "description": "Involve security from the start of buying anything.\nValidate the business requirements first.\nFor services, document the security requirements in the SLR (Service Level Requirements) and use it to evaluate providers.",
+              "description": "The process of buying products and services. Involve security from the start of it.\nValidate the business requirements first.\nFor services, document the security requirements in the SLR (Service Level Requirements) and use it to evaluate providers.",
               "children": [
                 {
                   "id": "contracts-and-slas",
                   "title": "Contracts & SLAs",
-                  "description": "After a provider is chosen, the SLR is turned into the provider's formal service commitments, added as an addendum to the legally binding agreement with the provider.\nTogether they describe the service, its targets and each party's responsibilities.\nResponsibility can be outsourced. Accountability cannot.\nFull name: Service Level Agreement.",
+                  "description": "The legally binding agreements with the chosen provider.\nAfter a provider is chosen, the SLR becomes the SLA: the provider's documented commitments, such as availability targets, added as an addendum to the main contract.\nTogether they describe the service, its targets and each party's responsibilities.\nResponsibility can be outsourced. Accountability cannot.\nFull name: Service Level Agreement.",
                   "children": []
                 }
               ]
@@ -182,7 +182,7 @@
             {
               "id": "awareness-training-education",
               "title": "Awareness, Training & Education",
-              "description": "Everyone is responsible for security, but people need to know what that means for them. Three levels, from least to most formal:\n- informal communication, such as emails and posters, to change culture. Example: posters that warn staff about phishing.\n- semi-formal teaching of specific skills. Example: how to deploy a particular firewall.\n- teaching fundamental concepts. Example: a CISSP course.",
+              "description": "Everyone is responsible for security, but people need to know what that means for them. Three levels, from least to most formal:\n- Awareness: informal communication, such as emails and posters, to change culture. Example: posters that warn staff about phishing.\n- Training: semi-formal teaching of specific skills. Example: how to deploy a particular firewall.\n- Education: teaching fundamental concepts. Example: a CISSP course.",
               "children": []
             }
           ]

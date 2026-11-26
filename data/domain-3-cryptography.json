@@ -15,17 +15,17 @@
         {
           "id": "confidentiality",
           "title": "Confidentiality",
-          "description": "Make data available only to those authorized to view it.\nHelps prevent unauthorized disclosure of information.",
+          "description": "Make data available only to those authorized to view it. Helps prevent unauthorized disclosure of information.\nCryptography provides it through encryption: anyone may see the ciphertext, but only someone with the right key can turn it back into readable plaintext.\nExample: card details sent to an online store are encrypted, so an eavesdropper sees only scrambled data.",
           "children": []
         },
         {
           "id": "integrity",
           "title": "Integrity",
-          "description": "Ensures information has not been changed by unauthorized people.\nHelps prevent unauthorized or unexpected changes to data.",
+          "description": "Ensures information has not been changed by unauthorized people. Helps prevent unauthorized or unexpected changes to data.\nCryptography cannot stop a change, but it can detect one, through hashing: if even one bit of the data changes, its hash no longer matches.\nExample: compare the hash of a downloaded software update with the hash the vendor published.",
           "children": [
             {
               "id": "integrity-hashing",
-              "title": "= Hashing",
+              "title": "Hashing",
               "description": "How integrity is achieved: run data through a one-way function to get a fixed-length message digest, then compare digests to detect any change.\nEquate the two in your mind: integrity = hashing.",
               "children": []
             }
@@ -34,13 +34,13 @@
         {
           "id": "authenticity",
           "title": "Authenticity",
-          "description": "Confirm who something came from. For example, verify that a message came from a particular sender.",
+          "description": "Confirm who something came from. For example, verify that a message came from a particular sender.\nCryptography provides it with digital signatures: the sender signs with their private key, and anyone can check the signature with the sender's public key. Only the holder of that private key could have produced it.\nDiffers from integrity, which proves the data was not changed, not who sent it.",
           "children": []
         },
         {
           "id": "non-repudiation",
           "title": "Non-Repudiation",
-          "description": "Prevents someone from denying their prior actions.\nThere are two kinds: non-repudiation of origin and of delivery.",
+          "description": "Prevents someone from denying their prior actions.\nCryptography provides it with digital signatures: only the signer holds their private key, so they cannot credibly claim someone else signed. A shared symmetric key cannot give this, because either party could have created the message.\nThere are two kinds: non-repudiation of origin and of delivery.",
           "children": [
             {
               "id": "origin",
@@ -51,7 +51,7 @@
             {
               "id": "delivery",
               "title": "Delivery",
-              "description": "Non-repudiation of delivery: the receiver cannot deny that they received a specific message.",
+              "description": "Non-repudiation of delivery: the receiver cannot deny that they received a specific message.\nFor example, the receiver sends back a receipt signed with their own private key, which only they could have produced.",
               "children": []
             }
           ]
@@ -72,7 +72,7 @@
         {
           "id": "plaintext",
           "title": "Plaintext",
-          "description": "Data that anyone can read: the readable form before it is encrypted, or after it is decrypted.",
+          "description": "Data that anyone can read: the readable form before it is encrypted, or after it is decrypted. Also called clear text.",
           "children": []
         },
         {
@@ -90,7 +90,7 @@
         {
           "id": "decrypt",
           "title": "Decrypt",
-          "description": "Turn ciphertext back into plaintext using a cryptographic algorithm and a key.",
+          "description": "Turn ciphertext back into plaintext using a cryptographic algorithm and a key.\nSymmetric: the same key that encrypted the data decrypts it. Asymmetric: the other key of the pair decrypts it.\nWithout the right key, decrypting should be infeasible. That is what keeps encrypted data confidential.",
           "children": []
         },
         {
@@ -102,13 +102,13 @@
         {
           "id": "work-factor",
           "title": "Work factor",
-          "description": "The estimated time or effort an attacker needs to break a cryptosystem.\nThe higher the work factor, the more secure the cryptosystem.",
+          "description": "The estimated time or effort an attacker needs to break a cryptosystem.\nThe higher the work factor, the more secure the cryptosystem.\nExample: each extra bit of key length doubles the number of keys a brute force attack must try, which raises the work factor.",
           "children": []
         },
         {
           "id": "initialization-vector-nonce",
           "title": "Initialization vector/Nonce",
-          "description": "A random number fed into the algorithm together with the key when encrypting plaintext.\nUse each value only once in any session. It prevents patterns in the ciphertext: the same plaintext encrypted with the same key gives different ciphertext as long as this value is different.",
+          "description": "A random number fed into the algorithm together with the key when encrypting plaintext. A nonce is a number used only once.\nUse each value only once in any session. It prevents patterns in the ciphertext: the same plaintext encrypted with the same key gives different ciphertext as long as this value is different.\nIt does not need to be secret; only the key does.",
           "children": []
         },
         {
@@ -139,7 +139,7 @@
         {
           "id": "hidden",
           "title": "Hidden",
-          "description": "Hide plaintext so that it cannot easily be seen or recognized, and so cannot easily be read.",
+          "description": "Hide plaintext so that it cannot easily be seen or recognized, and so cannot easily be read.\nThe message itself is not encrypted: its only protection is that no one notices it. Once found, it can be read.\nTwo methods: steganography and null ciphers. Contrast with scrambled (cryptography), where anyone can see the ciphertext but cannot read it without the key.",
           "children": [
             {
               "id": "steganography",
@@ -173,7 +173,7 @@
                     {
                       "id": "hashing-algorithms",
                       "title": "MD5, SHA-1, SHA-2, SHA-3",
-                      "description": "Recognize these as hashing algorithms:\n- MD5\n- SHA-1\n- SHA-2\n- SHA-3",
+                      "description": "Recognize these as hashing algorithms:\n- MD5: 128-bit digest. Broken: attackers can create collisions (two different inputs with the same digest), so do not use it for security.\n- SHA-1: 160-bit digest. Also broken by collisions; avoid it.\n- SHA-2: a family with digests from 224 to 512 bits. Secure and widely used.\n- SHA-3: the newest standard, built on a different design (Keccak) as an alternative to SHA-2, not a replacement.\nFull names: Message Digest 5; Secure Hash Algorithm.",
                       "children": []
                     }
                   ]
@@ -193,12 +193,12 @@
                     {
                       "id": "block",
                       "title": "Block",
-                      "description": "Block ciphers encrypt or decrypt a block of data at a time: for example 16, 32, 64 or 128-bit blocks.",
+                      "description": "Block ciphers encrypt or decrypt a fixed-size block of data at a time: for example 64-bit blocks in DES or 128-bit blocks in AES. A last block that is not full is usually padded.\nDES, 3DES and AES are all block ciphers. How one block relates to the next is set by the block mode, such as ECB, CBC or CTR.\nContrast with stream ciphers, which encrypt a bit or byte at a time.",
                       "children": [
                         {
                           "id": "block-cipher-algorithms",
                           "title": "DES, 3DES, AES (Rijndael), CAST-128, SAFER, Blowfish, Twofish, RC5/RC6",
-                          "description": "The major symmetric block ciphers. Know specifics for the top three:\n- DES: 56-bit keys, 64-bit blocks, 16 rounds of substitution and transposition. A 56-bit key can easily be brute forced, so DES should not be used.\n- 3DES: runs DES three times with three 56-bit keys, for a key length of 168 bits (3 x 56). Because of the meet-in-the-middle attack, its effective key length is only 112 bits. The various ways to configure 3DES are beyond the exam.\n- The cipher that won the US government's competition to replace DES, and was renamed when it became the new standard. Excellent and used everywhere. Variable key length of 128, 192 or 256 bits, and 128-bit blocks.\n- Just recognize these as symmetric block ciphers: CAST-128, SAFER, Blowfish, Twofish, RC5 and RC6.\nFull names: Data Encryption Standard; Advanced Encryption Standard.",
+                          "description": "The major symmetric block ciphers. Know specifics for the top three:\n- DES: 56-bit keys, 64-bit blocks, 16 rounds of substitution and transposition. A 56-bit key can easily be brute forced, so DES should not be used.\n- 3DES: runs DES three times with three 56-bit keys, for a key length of 168 bits (3 x 56). Because of the meet-in-the-middle attack, its effective key length is only 112 bits. The various ways to configure 3DES are beyond the exam.\n- AES: the US government ran a competition to replace DES, and the winner, Rijndael, was renamed AES. Excellent and used everywhere. Variable key length of 128, 192 or 256 bits, and 128-bit blocks.\n- Just recognize these as symmetric block ciphers: CAST-128, SAFER, Blowfish, Twofish, RC5 and RC6.\nFull names: Data Encryption Standard; Advanced Encryption Standard.",
                           "children": []
                         },
                         {
@@ -212,12 +212,12 @@
                     {
                       "id": "stream",
                       "title": "Stream",
-                      "description": "Each bit of plaintext is combined with one bit of a pseudorandom keystream, using XOR (exclusive OR), to produce one bit of ciphertext.",
+                      "description": "A symmetric cipher that encrypts a bit (or byte) at a time: each bit of plaintext is combined with one bit of a pseudorandom keystream generated from the key, using XOR (exclusive OR), to produce one bit of ciphertext.\nFast and simple, so it suits continuous data such as real-time audio or video.\nNever reuse a keystream: two messages encrypted with the same one can be combined to cancel it out.\nContrast with block ciphers, which encrypt a fixed-size block at a time.",
                       "children": [
                         {
                           "id": "rc4",
                           "title": "RC4",
-                          "description": "The only major stream cipher you need to know. For any question about symmetric stream ciphers, think RC4.",
+                          "description": "The only major stream cipher you need to know. For any question about symmetric stream ciphers, think RC4.\nIt was once very widely used, for example in WEP Wi-Fi encryption and older versions of SSL/TLS. Serious weaknesses have since been found, so it is no longer considered secure.\nFull name: Rivest Cipher 4.",
                           "children": []
                         }
                       ]
@@ -237,7 +237,7 @@
                         {
                           "id": "rsa",
                           "title": "RSA",
-                          "description": "The one asymmetric algorithm you need to know that relies on factoring as its hard math problem.",
+                          "description": "The best-known asymmetric algorithm, and the one you need to know that relies on factoring as its hard math problem.\nUsed to create digital signatures and to encrypt small items, such as a symmetric key being sent to someone.\nNamed after its three inventors: Rivest, Shamir and Adleman.",
                           "children": []
                         }
                       ]
@@ -245,12 +245,12 @@
                     {
                       "id": "discrete-log",
                       "title": "Discrete Log",
-                      "description": "A hard math problem: it is easy to exponentiate, and much harder to go backwards and find the original integers.",
+                      "description": "A hard math problem: in modular arithmetic it is easy to raise a number to a power (exponentiate), but very hard to go backwards from the result and find the exponent that was used.\nDiffie-Hellman, ECC, El Gamal and DSA rely on it. Compare factoring, the hard problem RSA relies on.",
                       "children": [
                         {
                           "id": "discrete-log-algorithms",
                           "title": "Diffie-Hellman (key exchange), Elliptic Curve (ECC), El Gamal, DSA",
-                          "description": "Asymmetric algorithms that rely on discrete logs:\n- A protocol used to securely exchange symmetric keys over an insecure channel, such as the internet.\n- An algorithm with the same strength as RSA but a much shorter key, so it is very efficient for an asymmetric algorithm. That is the main thing to remember.\n- An algorithm to just recognize as asymmetric and based on discrete logs.\n- The standard algorithm used to create digital signatures.\nFull name: Digital Signature Algorithm.",
+                          "description": "Asymmetric algorithms that rely on discrete logs:\n- Diffie-Hellman: a key exchange protocol, used to securely agree on a symmetric key over an insecure channel such as the internet. It does not encrypt data itself.\n- Elliptic Curve (ECC): comparable strength to RSA with a much shorter key, so it is very efficient for an asymmetric algorithm. That is the main thing to remember.\n- El Gamal: just recognize it as an asymmetric algorithm based on discrete logs.\n- DSA: as the name says, used to create digital signatures.\nFull name: Digital Signature Algorithm.",
                           "children": []
                         }
                       ]
@@ -266,7 +266,7 @@
                     {
                       "id": "digital-signatures",
                       "title": "Digital Signatures",
-                      "description": "Enabled by asymmetric cryptography. Digital signatures provide integrity, authenticity, and non-repudiation of both origin and delivery.\nCovered in detail in its own mind map.",
+                      "description": "Enabled by asymmetric cryptography. Digital signatures provide integrity, authenticity, and non-repudiation of both origin and delivery.\nThe sender hashes the message and encrypts the hash with their own private key. The receiver decrypts it with the sender's public key and compares it with their own hash of the message.\nCovered in detail in its own mind map.",
                       "highlight": "own-mindmap",
                       "mindmap": "digital-certificates-signatures-pki",
                       "children": []
@@ -282,8 +282,8 @@
               "children": [
                 {
                   "id": "substitution-ciphers",
-                  "title": "Caesar Cypher, Monoalphabetic, Polyalphabetic, Running, One-time Pads",
-                  "description": "- Caesar Cypher: one of the earliest known substitution ciphers, named after the Roman leader who used it. Each letter is replaced by the letter three places to the right in the alphabet: G becomes J, U becomes X, and so on.\n- Monoalphabetic: uses just one substitution alphabet. The structure is fixed: if B is replaced with X, it is always replaced with X. This creates patterns, and patterns must always be avoided in cryptography. The shift-by-three cipher above is monoalphabetic.\n- Polyalphabetic: uses multiple substitution alphabets to reduce patterns. Example with the key 4312: the two Bs in the plaintext become two different letters, A and Z, in the ciphertext.\n- Running: a running key cipher uses text, typically from a book, to provide a very long keystream to draw the substituted letters from.\n- One-time Pads: need a pre-shared, one-time key: a long string of truly random characters at least as long as the text to encrypt. Each plaintext character is combined with the matching pad character using modular addition. Done properly, with a truly random pad that is never reused, it is unbreakable.",
+                  "title": "Caesar Cipher, Monoalphabetic, Polyalphabetic, Running, One-time Pads",
+                  "description": "- Caesar Cipher: one of the earliest known substitution ciphers, named after Julius Caesar, who used it. Each letter is replaced by the letter three places to the right in the alphabet: G becomes J, U becomes X, and so on.\n- Monoalphabetic: uses just one substitution alphabet. The structure is fixed: if B is replaced with X, it is always replaced with X. This creates patterns, and patterns must always be avoided in cryptography. The shift-by-three cipher above is monoalphabetic.\n- Polyalphabetic: uses multiple substitution alphabets to reduce patterns. Example: shift letters alternately by 3 and by 1, and BB becomes EC, so the same plaintext letter gives two different ciphertext letters. The Vigenere cipher works this way.\n- Running: a running key cipher uses text, typically from a book, to provide a very long keystream to draw the substituted letters from.\n- One-time Pads: need a pre-shared, one-time key: a long string of truly random characters at least as long as the text to encrypt. Each plaintext character is combined with the matching pad character using modular addition. Done properly, with a truly random pad that is never reused, it is unbreakable.",
                   "children": []
                 }
               ]
@@ -291,7 +291,7 @@
             {
               "id": "transposition",
               "title": "Transposition",
-              "description": "A simple method to turn plaintext into ciphertext: keep the same letters, but rearrange their order.",
+              "description": "A simple method to turn plaintext into ciphertext: keep the same letters, but rearrange their order.\nExample: cat becomes tac.\nModern block ciphers such as DES combine transposition with substitution over many rounds.",
               "children": [
                 {
                   "id": "transposition-ciphers",

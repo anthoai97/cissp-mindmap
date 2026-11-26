@@ -14,7 +14,7 @@
         {
           "id": "tcsec",
           "title": "TCSEC (Orange Book)",
-          "description": "One of the oldest evaluation criteria, from the US Department of Defense. Known as the _____ because of the color of its cover.\nIt evaluates confidentiality only, for stand-alone systems only, and rates products on seven functional levels.\nFull name: Trusted Computer System Evaluation Criteria.",
+          "description": "One of the oldest evaluation criteria, from the US Department of Defense. Known as the Orange Book because of the color of its cover.\nIt evaluates confidentiality only, for stand-alone systems only, and rates products on seven functional levels.\nFollowed by ITSEC in Europe; both were later replaced by Common Criteria.\nFull name: Trusted Computer System Evaluation Criteria.",
           "children": [
             {
               "id": "confidentiality-only",
@@ -25,48 +25,48 @@
             {
               "id": "single-box-only",
               "title": "Single Box only",
-              "description": "TCSEC was designed to evaluate only products that are not connected to a network: stand-alone systems.",
+              "description": "TCSEC was designed to evaluate only one stand-alone computer system at a time: a system that is not connected to a network.\nThis is one of TCSEC's main limitations. ITSEC later fixed it by also evaluating networked devices.",
               "children": []
             },
             {
               "id": "functional-levels",
               "title": "Functional Levels",
-              "description": "TCSEC defines seven functional levels that a product can be rated at. Each level builds on the previous one.\nFrom lowest to highest: D1, C1, C2, B1, B2, B3, A1.",
+              "description": "TCSEC rates a product at one of seven functional levels. Each level builds on the one below it.\nFrom lowest to highest: D, C1, C2, B1, B2, B3, A1.\nThe letters are divisions: D minimal protection, C discretionary protection, B mandatory protection, A verified protection.\nKnow the levels and their order.",
               "children": [
                 {
                   "id": "d1",
-                  "title": "D1 – failed or not tested",
-                  "description": "The lowest possible rating: the product earned no protection rating at all, either because it did not meet the requirements of any higher level or because it was never evaluated.",
+                  "title": "D – Minimal protection",
+                  "description": "The lowest TCSEC rating, minimal protection: the product earned no real protection rating.\nOfficially, TCSEC reserves this level (just called D) for products that were evaluated but failed to meet the requirements of any higher level. A product that was never evaluated has no better rating either, which is why it is often summed up as 'failed or not tested'.",
                   "children": []
                 },
                 {
                   "id": "c1",
                   "title": "C1 – Weak protection mechanisms",
-                  "description": "The first passing rating. The product has some basic, discretionary protection, but its mechanisms are not strong.",
+                  "description": "The first passing TCSEC rating, called discretionary security protection.\nUsers must log in, and the owner of data decides who else may access it (discretionary access control). But the mechanisms are weak: there is no individual accountability or audit trail yet. Those come at the next level up.",
                   "children": []
                 },
                 {
                   "id": "c2",
                   "title": "C2 – Strict login procedures",
-                  "description": "Builds on the level below: each user must be individually identified and authenticated before getting controlled access, so their actions can be audited.\nThe most common rating for products.",
+                  "description": "Builds on the level below: each user must be individually identified and authenticated before getting controlled access, so their actions can be recorded in audit trails and traced back to them.\nThe most common rating for products.",
                   "children": []
                 },
                 {
                   "id": "b1",
-                  "title": "B1 - Security labels",
-                  "description": "The first level where every subject and object must carry a marking of its classification, the basis of mandatory access control.\nNo check for covert channels yet.",
+                  "title": "B1 – Security labels",
+                  "description": "The first TCSEC level with mandatory access control: every subject and object carries a security label with its classification (such as Secret), and the system, not the data owner, decides access by comparing labels.\nNo check for covert channels yet: that starts at the next level up.",
                   "children": []
                 },
                 {
                   "id": "b2",
-                  "title": "B2 - Security labels and verification of no covert channels",
-                  "description": "Builds on the level below: subjects and objects still carry classification markings, and the evaluation must also confirm there are no hidden, unintended paths that could leak information.\nStaying protected during start-up is not yet required.",
+                  "title": "B2 – Security labels and covert channel analysis",
+                  "description": "Builds on the level below: subjects and objects still carry classification labels, and the developer must also search for covert channels, hidden, unintended paths that could leak information between levels, and measure how much they could leak.\nStaying protected during start-up and recovery is not yet required: that comes at the next level up.",
                   "children": []
                 },
                 {
                   "id": "b3",
-                  "title": "B3 - Security labels, verification of no covert channels, and must stay secure during start-up",
-                  "description": "The highest B level. Classification markings and confirmed absence of hidden information paths, as at the level below, plus the system must remain protected while it boots.",
+                  "title": "B3 – Security labels, covert channel analysis and trusted recovery",
+                  "description": "The highest B level. Classification labels, and covert channel analysis widened from storage channels to timing channels too, plus the system must remain protected while it starts up or recovers from a failure (trusted recovery).",
                   "children": []
                 },
                 {
@@ -82,7 +82,7 @@
         {
           "id": "itsec",
           "title": "ITSEC",
-          "description": "The European successor to the older TCSEC, and a big improvement on it.\nIt evaluates confidentiality and integrity, works for networked devices, uses the same functional levels as TCSEC, and adds assurance levels.\nFull name: Information Technology Security Evaluation Criteria.",
+          "description": "The European successor to TCSEC, and a big improvement on it.\nIt evaluates confidentiality and integrity, works for networked devices, reuses TCSEC-style functional levels, and adds separate assurance levels (E0 to E6).\nFull name: Information Technology Security Evaluation Criteria.",
           "children": [
             {
               "id": "confidentiality-integrity",
@@ -98,55 +98,55 @@
             },
             {
               "id": "same-functional-levels-as-tcsec",
-              "title": "Same Functional levels as TCSEC",
-              "description": "ITSEC uses exactly the same functional levels as TCSEC: D1, C1, C2, B1 and so on.",
+              "title": "Functional levels mirror TCSEC",
+              "description": "ITSEC rates functionality on levels that mirror TCSEC's: its example functionality classes F-C1, F-C2, F-B1, F-B2 and F-B3 correspond closely to TCSEC's C1 to B3. There is no F-A1, because A1 needs the same functions as B3.\nSo a product's ITSEC rating has two parts: a functional level like TCSEC's, plus a separate assurance (E) level.",
               "children": []
             },
             {
               "id": "assurance-levels",
               "title": "Assurance Levels",
-              "description": "The last major improvement: ITSEC evaluates assurance as well as functionality.\n- Functionality: what a system should do.\n- Assurance: how you verify and test that it is working correctly.\nThe assurance levels are called evaluation levels, or E levels. There are seven of them, E0 to E6.\nYou do not need to memorize the specifics of each E level.",
+              "description": "A major improvement over TCSEC: it rates assurance separately from functionality.\n- Functionality: what a system should do.\n- Assurance: how you verify and test that it is working correctly.\nThe assurance levels are called evaluation levels, or E levels. There are seven, E0 (inadequate assurance) to E6 (formally specified design). Each level adds requirements to the one below it.\nYou do not need to memorize the specifics of each E level.",
               "children": [
                 {
                   "id": "e0",
                   "title": "E0",
-                  "description": "The lowest of the seven ITSEC assurance levels (E0 to E6).\nYou do not need to memorize the specifics of each E level.",
+                  "description": "The lowest ITSEC assurance level: it represents inadequate assurance, so there is no real confidence that the product's security works as claimed.\nITSEC pairs it with TCSEC's lowest rating, D.",
                   "children": []
                 },
                 {
                   "id": "e1",
                   "title": "E1",
-                  "description": "One of the seven ITSEC assurance levels, between E0 (lowest) and E6 (highest).\nYou do not need to memorize the specifics of each E level.",
+                  "description": "The lowest passing ITSEC assurance level. The vendor supplies a security target (the security claims for the product) and an informal, plain-language description of the product's architectural design.\nThe lab's functional testing must show that the product meets its security target.",
                   "children": []
                 },
                 {
                   "id": "e2",
                   "title": "E2",
-                  "description": "One of the seven ITSEC assurance levels, between E0 (lowest) and E6 (highest).\nYou do not need to memorize the specifics of each E level.",
+                  "description": "Adds to the level below: an informal description of the detailed design, not just the overall architecture, and the lab evaluates the evidence of functional testing.\nThe vendor must also have a configuration control system, to control changes to the product, and an approved distribution procedure.",
                   "children": []
                 },
                 {
                   "id": "e3",
                   "title": "E3",
-                  "description": "One of the seven ITSEC assurance levels, between E0 (lowest) and E6 (highest).\nYou do not need to memorize the specifics of each E level.",
+                  "description": "Adds to the level below: the lab evaluates the actual source code and/or hardware drawings for the security mechanisms, and the evidence of how those mechanisms were tested.\nThe first ITSEC level where the lab looks at the code itself, not just descriptions of the design.",
                   "children": []
                 },
                 {
                   "id": "e4",
                   "title": "E4",
-                  "description": "One of the seven ITSEC assurance levels, between E0 (lowest) and E6 (highest).\nYou do not need to memorize the specifics of each E level.",
+                  "description": "Adds to the level below: an underlying formal (mathematical) model of the security policy that supports the security target.\nThe security functions, architectural design and detailed design must be specified in a semiformal style: a structured, restricted notation rather than plain language.",
                   "children": []
                 },
                 {
                   "id": "e5",
                   "title": "E5",
-                  "description": "One of the seven ITSEC assurance levels, between E0 (lowest) and E6 (highest).\nYou do not need to memorize the specifics of each E level.",
+                  "description": "Adds to the level below: there must be a close correspondence between the detailed design and the source code and/or hardware drawings, so each part of the design can be traced to the code or hardware that implements it.",
                   "children": []
                 },
                 {
                   "id": "e6",
                   "title": "E6",
-                  "description": "The highest of the seven ITSEC assurance levels (E0 to E6).\nYou do not need to memorize the specifics of each E level.",
+                  "description": "The highest ITSEC assurance level. Adds to the level below: the security functions and the architectural design are specified in a formal (mathematical) style, consistent with the formal model of the security policy.",
                   "children": []
                 }
               ]
@@ -156,42 +156,42 @@
         {
           "id": "common-criteria",
           "title": "Common Criteria",
-          "description": "The Common Criteria for Information Technology Security Evaluation: the latest and greatest evaluation criteria. Everyone just calls it Common Criteria.\nThe process: define a Protection Profile, identify the Target of Evaluation, the vendor writes a Security Target, the lab tests the functional and assurance requirements, and an EAL is assigned.",
+          "description": "The Common Criteria for Information Technology Security Evaluation: the latest and greatest evaluation criteria, which replaced TCSEC and ITSEC. Everyone just calls it Common Criteria.\nThe process: define a Protection Profile, identify the Target of Evaluation, the vendor writes a Security Target, the lab tests the functional and assurance requirements, and an Evaluation Assurance Level (EAL) is assigned.",
           "children": [
             {
               "id": "iso-15408",
               "title": "ISO 15408",
-              "description": "Common Criteria has been adopted as an international standard: ISO 15408.",
+              "description": "Common Criteria has been adopted as an international standard: ISO 15408.\nOn the exam, ISO 15408 and Common Criteria mean the same thing.",
               "children": []
             },
             {
               "id": "protection-profile",
               "title": "Protection Profile",
-              "description": "The evaluation process starts with a _____: the security requirements for a class of security devices, such as firewalls or smart cards.",
+              "description": "The evaluation process starts with a Protection Profile (PP): a product-independent set of security requirements for a whole class of security devices, such as firewalls or smart cards.\nIt states what customers need from any product of that type. The vendor's Security Target then states what its specific product claims.",
               "children": []
             },
             {
               "id": "target-of-evaluation",
               "title": "Target of Evaluation",
-              "description": "The _____: the specific product or system, provided by the vendor, that will be evaluated.\nExample: a Cisco ASA 5515-X firewall.",
+              "description": "The Target of Evaluation (TOE): the specific product or system, provided by the vendor, that will be evaluated.\nExample: a Cisco ASA 5515-X firewall.",
               "children": []
             },
             {
               "id": "security-targets",
               "title": "Security Targets",
-              "description": "A document the vendor prepares that defines the functional and assurance security properties and capabilities the vendor claims are built into the product being evaluated.",
+              "description": "A document the vendor prepares that defines the functional and assurance security properties and capabilities the vendor claims are built into the product being evaluated.\nThe lab tests the product against these claims. Contrast: a Protection Profile is the generic set of requirements for a type of product; the Security Target covers one specific product.",
               "children": []
             },
             {
               "id": "functional-assurance-requirements",
               "title": "Functional & Assurance Requirements",
-              "description": "The independent testing lab tests the product against two kinds of requirements:\n- What security features the product has, and whether they work.\n- How much confidence there can be that it works correctly: how it was designed, built and tested.",
+              "description": "The independent testing lab tests the product against two kinds of requirements:\n- Functional requirements: what security features the product has, and whether they work.\n- Assurance requirements: how much confidence there can be that it works correctly, based on how it was designed, built and tested.",
               "children": []
             },
             {
               "id": "assign-eal",
               "title": "Assign EAL",
-              "description": "The end result of the evaluation: the lab gives the product a rating from 1 to 7 for how thoroughly its correct working has been established.\nThere are seven levels, and they build on each other. Memorize the levels and their order.\nFull name: Evaluation Assurance Level.",
+              "description": "The end result of a Common Criteria evaluation: the lab gives the product a rating from 1 to 7 for how thoroughly its correct working has been established.\nAn EAL measures assurance (how deeply the product was checked), not how strong its security features are.\nThere are seven levels, and they build on each other. Memorize the levels and their order.\nFull name: Evaluation Assurance Level.",
               "children": [
                 {
                   "id": "eal1",
@@ -208,13 +208,13 @@
                 {
                   "id": "eal3",
                   "title": "EAL3 – Methodically tested & checked",
-                  "description": "Moderate assurance: the developer's testing follows a planned, step-by-step approach during development, and the lab confirms it, without requiring big changes to existing practices.\nThe design itself is not yet examined.",
+                  "description": "Moderate assurance: the developer applies sound security engineering at the design stage and tests methodically, and the lab checks it, without requiring big changes to existing development practices.\nThe design gets less scrutiny than at the next level up, where it is methodically designed and reviewed.",
                   "children": []
                 },
                 {
                   "id": "eal4",
                   "title": "EAL4 – Methodically designed, tested & reviewed",
-                  "description": "Builds on the level below: the design, not just the testing, now follows a planned, step-by-step approach and is examined, based on good commercial development practices.\nThe highest level that is usually economical for an existing product line.",
+                  "description": "Builds on the level below: the design itself now follows a planned, step-by-step approach and gets a fuller, methodical review, based on good commercial development practices.\nThe highest level that is usually economical for an existing product line.",
                   "children": []
                 },
                 {
@@ -244,7 +244,7 @@
     {
       "id": "accreditation",
       "title": "Accreditation",
-      "description": "The second major step, and the final step in choosing a product: management's approval and sign-off.\nOfficial management sign-off to buy and deploy a product in the organization, for a set period of time.\nThe point of evaluation criteria is to help the organization compare products and choose the best solution.",
+      "description": "The second major step, and the final step in choosing a product: management's approval and sign-off.\nOfficial management sign-off to buy and deploy a product in the organization, for a set period of time. By signing off, management accepts any remaining risk.\nContrast: certification is the lab's technical evaluation; accreditation is management's decision.\nThe point of evaluation criteria is to help the organization compare products and choose the best solution.",
       "children": []
     }
   ]

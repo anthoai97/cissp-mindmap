@@ -132,8 +132,8 @@ export const score = (run: Run) => run.answers.filter((answer, i) => answer === 
 
 export const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Word endings that would still give the answer away: "shared", "encryption", "worms". */
-const ENDINGS = '(?:s|es|d|ed|ing|ion|ions|er|ers|rs|ly)?';
+/** Word endings that would still give the answer away: "shared", "encryption", "worms", "acceptance". */
+const ENDINGS = '(?:s|es|d|ed|ing|ion|ions|er|ers|rs|ly|ance)?';
 
 /** Small words an acronym may or may not take a letter from ("Time-of-check to time-of-use"). */
 const SMALL_WORDS = new Set(['a', 'an', 'and', 'as', 'at', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
@@ -181,7 +181,9 @@ export function acronymExpansions(title: string, text: string): string[] {
  * Covers the full title and its parts: "1. Asset Valuation" → "Asset Valuation",
  * "Security Information and Event Management (SIEM)" → the name and "SIEM",
  * "PII / SPI / PHI / PI" → each acronym, "Linear & Differential" → each word,
- * "Diffie-Hellman (key exchange)" → "Diffie-Hellman", and the spelled-out form of an acronym.
+ * "Diffie-Hellman (key exchange)" → "Diffie-Hellman", "Type 1: False Reject",
+ * "Columns = Attributes" and "C1 – Weak protection mechanisms" → each side, the spelled-out form of an acronym, and every name on a
+ * "Full name:" line ("Full name: Demilitarized Zone", whose initials do not spell DMZ).
  */
 export function maskedDescription(node: MindNode): string {
   const title = node.title.replace(/^\d+\.\s*/, '');
@@ -189,7 +191,7 @@ export function maskedDescription(node: MindNode): string {
   // A numbered title ("2. Risk Analysis") is given away by "Step 2" in its description.
   const number = /^(\d+)\./.exec(node.title)?.[1];
   if (number) terms.add(`Step ${number}`);
-  for (const part of [title, ...title.split(/\s*(?:[/,&]|\bvs\.?)\s*/i)]) {
+  for (const part of [title, ...title.split(/\s*(?:[/,&:=–]|\s-\s|\bvs\.?)\s*/i)]) {
     terms.add(part);
     terms.add(part.replace(/\s*\([^)]*\)/g, '').trim());
     for (const match of part.matchAll(/\(([^)]+)\)/g)) if (match[1]) terms.add(match[1]);
@@ -197,6 +199,11 @@ export function maskedDescription(node: MindNode): string {
   // Every acronym in the title on its own ("ALE", "SLE", "ARO"), and its spelled-out form.
   for (const match of node.title.matchAll(/\b[A-Z][A-Z0-9]{1,7}s?\b/g)) terms.add(match[0]);
   for (const expansion of acronymExpansions(node.title, node.description)) terms.add(expansion);
+  // An abbreviated title word ("Vuln.", "Prep.") is given away by the word it shortens.
+  for (const [, stem] of title.matchAll(/\b([A-Za-z]{3,})\.(?=\s|$)/g))
+    for (const [word] of node.description.matchAll(new RegExp(`\\b${stem}[a-z]+`, 'gi'))) terms.add(word);
+  for (const line of node.description.matchAll(/^Full names?: (.+?)\.?$/gm))
+    for (const name of line[1]?.split(/;\s*/) ?? []) terms.add(name);
   const sorted = [...terms].filter((t) => t.length >= 2).sort((a, b) => b.length - a.length);
   return sorted.reduce(
     (text, term) => text.replace(new RegExp(`(?<![\\w-])${escapeRegExp(term)}${ENDINGS}(?![\\w-])`, 'gi'), '_____'),

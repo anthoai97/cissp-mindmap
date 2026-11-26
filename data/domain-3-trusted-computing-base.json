@@ -14,7 +14,7 @@
         {
           "id": "subject",
           "title": "Subject",
-          "description": "An active entity, such as a person or a process, that wants to access objects.",
+          "description": "An active entity, such as a person or a process, that wants to access objects.\nThe subject does the accessing; the object is what gets accessed. Example: a user opening a file, or a program reading a database.",
           "children": []
         },
         {
@@ -25,13 +25,13 @@
             {
               "id": "rules",
               "title": "Rules",
-              "description": "The set of rules the mediation uses to decide which subjects can access which objects.\nThe rules are the functional aspect of the control.",
+              "description": "The set of rules the mediation uses to decide which subjects can access which objects, and what they can do with them.\nExample: a permission list saying Alice can read payroll.xlsx but not change it.\nThe rules are the functional aspect of the control: what it does. Logging and monitoring provide the assurance aspect.",
               "children": []
             },
             {
               "id": "logging-monitoring",
               "title": "Logging & Monitoring",
-              "description": "Every control also needs an assurance aspect: knowing that the mediation keeps working correctly.\nRecording every access and continuously watching those records provides that assurance.",
+              "description": "The assurance aspect of mediation: recording every access and continuously watching those records, to know that the mediation keeps working correctly.\nEvery control needs this alongside its rules, which are the functional aspect.",
               "children": []
             }
           ]
@@ -50,19 +50,19 @@
             {
               "id": "completeness",
               "title": "Completeness",
-              "description": "A subject can never bypass the mediation. For example, there are no backdoors.",
+              "description": "A security kernel principle: every access by a subject to an object must go through the mediation, so it can never be bypassed.\nExample: there are no backdoors.",
               "children": []
             },
             {
               "id": "isolation",
               "title": "Isolation",
-              "description": "The rules that control the mediation are tamperproof. Only someone who is authorized can change them.\nRemember: isolation means the rules are tamperproof.",
+              "description": "A security kernel principle: the mediation and the rules that control it are tamperproof. Only someone who is authorized can change them.\nRemember: isolation means the rules are tamperproof.",
               "children": []
             },
             {
               "id": "verifiability",
               "title": "Verifiability",
-              "description": "Logging and monitoring prove that the mediation is working correctly. This is the assurance aspect.",
+              "description": "A security kernel principle: it must be possible to prove that the mediation is working correctly.\nLogging and monitoring provide that proof. This is the assurance aspect.",
               "children": []
             }
           ]
@@ -72,7 +72,7 @@
     {
       "id": "hardware-components",
       "title": "Hardware Components",
-      "description": "Key hardware components within a computer system: the processor and storage.",
+      "description": "The physical parts of a computer that the trusted computing base relies on: the processor, which runs instructions, and storage, which holds code and data.\nSecurity depends on them: the processor enforces privilege levels and, with the operating system, keeps each process's memory separate from the others.",
       "children": [
         {
           "id": "processor",
@@ -88,13 +88,13 @@
             {
               "id": "primary",
               "title": "Primary",
-              "description": "Very fast, small and volatile.\nExamples: the cache and registers built into the CPU, and RAM (Random Access Memory).\nVolatile means that when the power is turned off, the data is gone.",
+              "description": "The memory the CPU works from directly: very fast, small and volatile.\nExamples: the cache and registers built into the CPU, and RAM (Random Access Memory).\nVolatile means that when the power is turned off, the data is gone.",
               "children": []
             },
             {
               "id": "secondary",
               "title": "Secondary",
-              "description": "The inverse of primary storage: much slower, much more storage space, and non-volatile.\nExamples: magnetic hard drives, SSDs (solid-state drives), optical media such as CDs and DVDs, and tapes.",
+              "description": "Where data is kept long term. The inverse of primary storage: much slower, much more storage space, and non-volatile.\nExamples: magnetic hard drives, SSDs (solid-state drives), optical media such as CDs and DVDs, and tapes.",
               "children": []
             },
             {
@@ -110,7 +110,7 @@
     {
       "id": "software-components",
       "title": "Software Components",
-      "description": "Major software components within a system: the system kernel, firmware and middleware.",
+      "description": "The software layers of a system, from closest to the hardware outward: firmware, the system kernel and middleware.\nFirmware and the kernel sit below every application, so a flaw in them undermines the security controls built on top.",
       "children": [
         {
           "id": "system-kernel",
@@ -121,7 +121,7 @@
         {
           "id": "firmware",
           "title": "Firmware",
-          "description": "Software that provides low-level control of the underlying hardware.\nStored on the hardware itself, usually in non-volatile memory such as ROM (Read Only Memory).",
+          "description": "Software that provides low-level control of the underlying hardware.\nStored on the hardware itself, in non-volatile memory such as ROM (Read Only Memory) or flash memory, so it survives power-off.\nExamples: a computer's BIOS or UEFI start-up code, and the software inside a router or printer.",
           "children": []
         },
         {
@@ -145,7 +145,7 @@
             {
               "id": "memory-segmentation",
               "title": "Memory Segmentation",
-              "description": "Each process gets its own memory space and can only access the data in that space.",
+              "description": "A process isolation method: each process gets its own separate area of memory and can only access the data in that area.\nExample: a web browser cannot read the passwords held in the memory of a password manager running at the same time.",
               "children": []
             },
             {
@@ -164,13 +164,13 @@
             {
               "id": "problem",
               "title": "Problem",
-              "description": "The CPU's lower privilege level, where most applications run. They do not get full access to the CPU's capabilities, but enough to run.\nThe name refers to what CPUs are meant to do: solve _____. _____ state is the normal operating privilege level.",
+              "description": "The CPU's lower privilege level, where most applications run. They do not get full access to the CPU's capabilities, but enough to run.\nThe name refers to what CPUs are meant to do: solve problems. Problem state is the normal operating privilege level.",
               "children": []
             },
             {
               "id": "supervisor",
               "title": "Supervisor",
-              "description": "The CPU's higher privilege level, with full access to all the CPU's capabilities.\nThe system kernel usually runs in _____ state.",
+              "description": "The CPU's higher privilege level, with full access to all the CPU's capabilities.\nThe system kernel usually runs in supervisor state.",
               "children": []
             }
           ]
@@ -178,7 +178,7 @@
         {
           "id": "operating-system-modes",
           "title": "Operating System Modes",
-          "description": "The two common privilege levels that applications, processes and code can run at: user (restricted) and kernel (unrestricted).",
+          "description": "The two common privilege levels that applications, processes and code can run at: user (restricted) and kernel (unrestricted).\nThe same idea as the CPU's processor states (problem and supervisor), but described at the operating system level.",
           "children": [
             {
               "id": "user-mode",
@@ -202,13 +202,13 @@
             {
               "id": "ring-3-user-programs",
               "title": "Ring 3: User Programs",
-              "description": "The outermost ring, with the least privilege. Most applications run here.",
+              "description": "The outermost ring, with the least privilege. Most applications run here.\nCode in ring 3 cannot touch hardware or other processes' memory directly. It must ask the kernel in ring 0 through system calls, so a compromised application cannot easily take over the whole system.",
               "children": []
             },
             {
               "id": "ring-0-system-kernel",
               "title": "Ring 0: System Kernel",
-              "description": "The innermost ring, with the most privilege.\nThe core of the operating system runs here. Firmware also resides here.",
+              "description": "The innermost ring, with the most privilege.\nThe core of the operating system, the kernel, runs here.\nCode in ring 0 can reach all memory and hardware directly, so a flaw here compromises the whole system.",
               "children": []
             }
           ]
@@ -227,7 +227,7 @@
         },
         {
           "id": "defence-in-depth",
-          "title": "Defence in depth",
+          "title": "Defense in Depth",
           "description": "Multiple layers of security controls, with a complete control at each layer: a combination of preventive, detective and corrective controls.\nA single failure at one layer does not expose or compromise the security of the asset.\nMany of the other protection mechanisms can be combined to achieve this layered protection.",
           "children": []
         }

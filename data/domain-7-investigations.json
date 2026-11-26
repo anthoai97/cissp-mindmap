@@ -20,7 +20,7 @@
         {
           "id": "locards-principle",
           "title": "Locard’s Principle",
-          "description": "Often comes up on the exam.\nWhen a crime is committed, the perpetrator leaves something behind and takes something with them.\nIt helps investigators think through where they may find evidence.",
+          "description": "Often comes up on the exam. Also called the exchange principle.\nWhen a crime is committed, the perpetrator leaves something behind and takes something with them.\nIt helps investigators think through where they may find evidence. Digital example: an attacker leaves log entries and tools behind, and takes data away.",
           "children": []
         },
         {
@@ -37,13 +37,13 @@
             {
               "id": "oral-written-statements",
               "title": "Oral / Written statements",
-              "description": "Witnesses tell an investigator what they saw, or write it down.",
+              "description": "Accounts from witnesses, either spoken to an investigator or written down.\nUseful for leads and for building a timeline, but memory is unreliable, so back statements up with other evidence. A witness repeating what someone else told them is hearsay.",
               "children": []
             },
             {
               "id": "documents",
               "title": "Documents",
-              "description": "Any notes, files and similar items an investigator can find.",
+              "description": "Paper or electronic records an investigator can find: notes, files, emails, letters, contracts, policies, printouts and so on.\nExample: a sticky note with a password on it, or an email arranging to sell customer data.",
               "children": []
             },
             {
@@ -54,13 +54,13 @@
                 {
                   "id": "live-evidence-volatile",
                   "title": "Live Evidence (Volatile)",
-                  "description": "One of the most challenging and important types of digital evidence: any data in volatile memory, such as RAM and the CPU cache.\nRecovering it requires specialized tools.\nAll live evidence is lost when the system is powered down.",
+                  "description": "One of the most challenging and important types of digital evidence: any data in volatile memory, such as RAM and the CPU cache. Examples: running processes, open network connections, encryption keys in memory.\nRecovering it requires specialized tools.\nAll live evidence is lost when the system is powered down, so capture it first: collect evidence from the most volatile to the least volatile (the order of volatility).",
                   "children": []
                 },
                 {
                   "id": "secondary-storage-hd",
                   "title": "Secondary Storage (HD)",
-                  "description": "Where most digital evidence is found: mainly hard drives, but also USB drives, memory sticks, CDs and DVDs, tapes, zip disks and so on.\nNever investigate the original drive. Make two bit-for-bit copies, verify them with hashing, and investigate only one of the copies.\nThis helps make sure the evidence is admissible.",
+                  "description": "Non-volatile storage that keeps data when the power is off, and where most digital evidence is found: mainly hard drives, but also USB drives, memory sticks, CDs and DVDs, tapes, zip disks and so on.\nNever investigate the original drive. Make two bit-for-bit copies, verify them with hashing, and investigate only one of the copies.\nThis helps make sure the evidence is admissible.",
                   "children": []
                 },
                 {
@@ -73,8 +73,8 @@
             },
             {
               "id": "e-discovery",
-              "title": "E Discovery",
-              "description": "The process of identifying, collecting and producing electronically stored information (ESI) for legal proceedings.",
+              "title": "E-Discovery",
+              "description": "The process of identifying, collecting and producing electronically stored information (ESI) for legal proceedings.\nIt starts when a lawsuit is expected: the organization must preserve relevant data (a legal hold), review it, then hand it over to the other side.\nExample: producing every email about a disputed contract.",
               "children": []
             }
           ]
@@ -82,7 +82,7 @@
         {
           "id": "chain-of-custody",
           "title": "Chain of Custody",
-          "description": "Associate it with one word: control.\nThe process of documenting the complete journey of evidence during the life of the case.\nIt shows you had control of the evidence from the moment it was collected until it is presented in court, possibly years later, so the evidence has integrity.",
+          "description": "Associate it with one word: control.\nThe process of documenting the complete journey of evidence during the life of the case: who collected or handled it, when, where, why, and how it was stored and transferred.\nIt shows you had control of the evidence from the moment it was collected until it is presented in court, possibly years later, so the evidence has integrity.",
           "children": []
         }
       ]
@@ -101,7 +101,7 @@
         {
           "id": "direct-evidence",
           "title": "Direct Evidence",
-          "description": "Speaks for itself and requires no inference.\nExamples: eyewitness accounts, confessions, a smoking gun.",
+          "description": "Speaks for itself and requires no inference: it proves a fact directly, usually through what a witness personally saw or heard.\nExamples: an eyewitness who saw the suspect copy files to a USB drive, or a confession.\nContrast circumstantial evidence, which only suggests a fact and needs an inference.",
           "children": []
         },
         {
@@ -113,7 +113,7 @@
         {
           "id": "best-evidence-rule",
           "title": "Best Evidence Rule",
-          "description": "A legal principle that applies to all types of evidence.\nCourts view original, unaltered evidence as superior to a copy or duplicate.",
+          "description": "A legal principle: courts view original, unaltered evidence as superior to a copy or duplicate.\nIt applies mainly to documents, recordings and photos: to prove what one contains, produce the original, unless it is unavailable or the copy is shown to be accurate.\nFor digital evidence, matching hash values help show a copy is accurate.",
           "children": []
         }
       ]
@@ -126,19 +126,19 @@
         {
           "id": "authentic",
           "title": "Authentic",
-          "description": "You can tie the evidence back to the scene, and prove it relates to the incident in a relevant way.",
+          "description": "You can tie the evidence back to the scene, and prove it relates to the incident in a relevant way: it is what you claim it is.\nExample: show that the drive presented in court has the serial number recorded when it was seized from the suspect's desk.",
           "children": []
         },
         {
           "id": "accurate",
           "title": "Accurate",
-          "description": "Equates to integrity: you can prove the evidence has integrity.",
+          "description": "The evidence has not been changed since it was collected and its content is correct: it has integrity.\nProve it with hash values taken at collection and checked again later, and with a solid chain of custody.",
           "children": []
         },
         {
           "id": "complete",
           "title": "Complete",
-          "description": "Collect all evidence, even exculpatory evidence that might help clear a suspect.",
+          "description": "Collect all evidence, even exculpatory evidence that might help clear a suspect, so the evidence tells the whole story.\nEvidence that only supports one side looks biased and can be challenged in court.",
           "children": []
         },
         {
@@ -150,7 +150,7 @@
         {
           "id": "admissible",
           "title": "Admissible",
-          "description": "Also listed as Admissible / Believable.\nThe most basic rule: the evidence must be able to be used in a court of law or elsewhere.",
+          "description": "The most basic rule: the evidence must be able to be used in a court of law or elsewhere.\nA judge decides. Evidence must be relevant to the case and lawfully obtained. Evidence gathered illegally, for example by a search without a required warrant, can be excluded.\nAlso listed as Admissible / Believable.",
           "children": []
         }
       ]
@@ -188,25 +188,25 @@
         {
           "id": "criminal",
           "title": "Criminal",
-          "description": "Deals with crimes and the legal punishment of criminal offenses.\nDriven mainly by law enforcement, with support from the organization.",
+          "description": "Deals with crimes and the legal punishment of criminal offenses, such as fines or prison.\nDriven mainly by law enforcement, with support from the organization.\nHighest burden of proof, meaning how sure the court must be (US): beyond a reasonable doubt, so evidence handling must be the most rigorous.",
           "children": []
         },
         {
           "id": "civil",
           "title": "Civil",
-          "description": "Deals with disputes between individuals, between organizations, or between an individual and an organization, where the victim is awarded compensation.\nCan be driven by law enforcement or by the organization.",
+          "description": "Deals with disputes between individuals, between organizations, or between an individual and an organization, where the victim is awarded compensation (damages), not prison.\nDriven by the parties and their lawyers, not by law enforcement.\nLower burden of proof (US): preponderance of the evidence, meaning more likely than not.",
           "children": []
         },
         {
           "id": "regulatory",
           "title": "Regulatory",
-          "description": "Deals with violations of regulated activities, such as breaches of Personally Identifiable Information (PII).\nDriven by the regulator.",
+          "description": "Deals with violations of regulated activities, such as breaches of Personally Identifiable Information (PII).\nDriven by the regulator: usually a government body that oversees that industry or law. It can lead to fines or other penalties.",
           "children": []
         },
         {
           "id": "administrative",
           "title": "Administrative",
-          "description": "An organization investigates its own internal incident.\nBased on the findings, it may become a criminal, civil or regulatory investigation.",
+          "description": "An organization investigates its own internal incident, such as an employee breaking the acceptable use policy.\nOutcomes are internal, such as discipline or firing. Based on the findings, it may become a criminal, civil or regulatory investigation.",
           "children": []
         }
       ]

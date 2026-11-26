@@ -8,23 +8,23 @@
   "nodes": [
     {
       "id": "single-set-of-credentials",
-      "title": "Allows users to access multiple systems with a single set of credentials",
-      "description": "What single sign-on and federated identity management have in common.\nUsers love this: they remember one terrible password instead of many, and authenticate once to get access to all their applications.",
+      "title": "Single Set of Credentials",
+      "description": "What single sign-on and federated identity management have in common: users access multiple systems with a single set of credentials.\nUsers love this: they remember one terrible password instead of many, and authenticate once to get access to all their applications.",
       "children": [
         {
           "id": "single-sign-on",
           "title": "Single Sign-on",
-          "description": "One login gives access to many systems within the same organization.\n_____ protocols and systems, such as Kerberos and Sesame, are designed to work within one organization.",
+          "description": "One login gives access to many systems within the same organization.\nSingle sign-on protocols and systems, such as Kerberos and Sesame, are designed to work within one organization.\nCompare federated identity management, which extends the same experience to systems run by other organizations.",
           "children": [
             {
               "id": "kerberos",
               "title": "Kerberos",
-              "description": "A major protocol that enables single sign-on.\nAuthenticates users with tickets over an insecure network.",
+              "description": "A major protocol that enables single sign-on.\nAuthenticates users with tickets over an insecure network. A trusted third party, the Key Distribution Center (KDC), issues time-limited tickets that prove who the user is, so the password itself never crosses the network.\nExam point: tickets carry timestamps, so the clocks of all systems must be closely synchronized.",
               "children": [
                 {
                   "id": "kerberos-components",
                   "title": "Components",
-                  "description": "Kerberos is a complicated, very flexible protocol, so it has many _____: the user, the KDC with its Authentication Service and Ticket Granting Service, the tickets, and the service being accessed.",
+                  "description": "Kerberos is a complicated, very flexible protocol, so it has many components: the user, the KDC (Key Distribution Center) with its Authentication Service and Ticket Granting Service, the tickets, and the service being accessed.\nThe flow: the user logs in to the Authentication Service and gets a Ticket Granting Ticket, exchanges it at the Ticket Granting Service for a Service Ticket, then presents the Service Ticket to the service.",
                   "children": [
                     {
                       "id": "user-client",
@@ -35,31 +35,31 @@
                     {
                       "id": "key-distribution-center",
                       "title": "Key Distribution Center",
-                      "description": "Contains the two services Kerberos provides: the Authentication Service and the Ticket Granting Service.\nIt holds the secret keys of all users and services.",
+                      "description": "The trusted third party at the heart of Kerberos. It contains the two services Kerberos provides: the Authentication Service and the Ticket Granting Service.\nIt holds the secret keys of all users and services.\nEverything depends on it, so it is a single point of failure: protect it well and make it redundant.",
                       "children": []
                     },
                     {
                       "id": "authentication-service",
                       "title": "Authentication Service",
-                      "description": "To access a service through Kerberos, the user first authenticates with the Authentication Service.\nIt checks that the user exists. If so, it sends the user two tickets, one of which is the Ticket Granting Ticket (TGT).",
+                      "description": "To access a service through Kerberos, the user first authenticates with the Authentication Service.\nIt checks that the user exists. If so, it sends back two things: the Ticket Granting Ticket (TGT), and a session key encrypted with the user's secret key, which is derived from their password.\nOnly the real user can decrypt that session key, so the password never has to cross the network.",
                       "children": []
                     },
                     {
                       "id": "ticket-granting-ticket",
                       "title": "Ticket Granting Ticket (TGT)",
-                      "description": "Issued by the Authentication Service once the user has authenticated. It proves the user has already logged in.\nThe user passes the _____ to the Ticket Granting Service, the other component in the KDC, with a couple of messages saying which service the user wants to access.",
+                      "description": "Issued by the Authentication Service once the user has authenticated. It proves the user has already logged in, so they do not need to enter their password again until it expires.\nIt is encrypted with the Ticket Granting Service's key, so the user cannot read or change it.\nTo access a service, the user sends the TGT to the Ticket Granting Service, the other service in the Key Distribution Center, with the name of the service wanted and an authenticator (their ID and a timestamp, encrypted with the session key). A Service Ticket comes back.",
                       "children": []
                     },
                     {
                       "id": "ticket-granting-service",
                       "title": "Ticket Granting Service",
-                      "description": "Checks that the requested service exists and that the user is authorized to access it.\nIf so, it creates a Service Ticket and sends it to the user.",
+                      "description": "The second service in the Key Distribution Center. It checks the user's Ticket Granting Ticket and that the requested service exists. Study guides also say it checks the user may access that service; strictly, Kerberos only authenticates, and each service decides what the user may do.\nIf the checks pass, it creates a Service Ticket for that service and sends it to the user.\nThis is what makes single sign-on work: the user gets a new ticket for each service without entering their password again.",
                       "children": []
                     },
                     {
                       "id": "service-tickets",
                       "title": "Service Tickets",
-                      "description": "What the user finally sends to the application to get access to it.\nThe user caches the Service Ticket for future access, while the ticket is valid and not expired.",
+                      "description": "What the user finally sends to the application to get access to it.\nIt is encrypted with the service's own secret key, so the service can trust it came from the Key Distribution Center.\nThe user caches the Service Ticket for future access, while the ticket is valid and not expired.",
                       "children": []
                     },
                     {
@@ -81,7 +81,7 @@
             {
               "id": "sesame",
               "title": "Sesame",
-              "description": "Another single sign-on protocol, developed in Europe.\nUnlike Kerberos, it supports public key (asymmetric) cryptography too.",
+              "description": "Another single sign-on protocol, developed in Europe.\nUnlike Kerberos, it supports public key (asymmetric) cryptography too.\nFull name: Secure European System for Applications in a Multi-vendor Environment.",
               "children": [
                 {
                   "id": "symmetric-asymmetric-encryption",
@@ -96,7 +96,7 @@
         {
           "id": "federated-identity-management",
           "title": "Federated Identity Management (FIM)",
-          "description": "Access systems across multiple entities.\nTo the user it looks exactly like single sign-on: enter one set of credentials and get access to many applications.\nThe key difference: with federated access, users can access not only internal applications, but also externally managed ones, such as SaaS applications in the cloud.",
+          "description": "Single sign-on across organizations: access systems run by multiple entities, based on trust between them.\nTo the user it looks exactly like single sign-on: enter one set of credentials and get access to many applications.\nThe key difference: with federated access, users can access not only internal applications, but also externally managed ones, such as SaaS applications in the cloud.",
           "children": [
             {
               "id": "trust-relationship",
@@ -112,7 +112,7 @@
                 {
                   "id": "identity-provider",
                   "title": "Identity Provider",
-                  "description": "Authenticates the user: verifies who they are by knowledge, ownership or characteristic, then vouches for them to the service.\nIn many organizations, the _____ is something like Active Directory.",
+                  "description": "Authenticates the user: verifies who they are by knowledge, ownership or characteristic, then vouches for them to the service.\nUsually the user's own organization. In many organizations, the identity provider is something like Active Directory.",
                   "children": []
                 },
                 {
@@ -126,47 +126,47 @@
             {
               "id": "saml",
               "title": "SAML",
-              "description": "Several protocols enable federated access. _____ is the major one you need to know.\nAn open standard that passes authentication and authorization data between an identity provider and a service provider, as XML assertions.\nFull name: Security Assertion Markup Language.",
+              "description": "Several protocols enable federated access. SAML is the major one you need to know.\nAn open standard that passes authentication and authorization data between an identity provider and a service provider, as XML assertions.\nFull name: Security Assertion Markup Language.",
               "children": [
                 {
                   "id": "tokens",
                   "title": "Tokens",
-                  "description": "Kerberos sends tickets. SAML does the same thing, but calls them tokens.",
+                  "description": "The package the identity provider sends to the service provider to prove the user has authenticated. It carries assertions about the user and is digitally signed by the identity provider, so the service provider can trust it.\nKerberos sends tickets. SAML does the same thing, but calls them tokens.",
                   "children": []
                 },
                 {
                   "id": "assertions-written-in-xml",
                   "title": "Assertions written in XML",
-                  "description": "What SAML tokens contain: statements such as the user ID, the service ID, and the timestamp and lifetime of the token.\nThe statements are written in a tag-based markup language, the same family as HTML.",
+                  "description": "What SAML tokens contain: statements such as the user ID, the service ID, and the timestamp and lifetime of the token.\nThe statements are written in XML (Extensible Markup Language), a tag-based markup language similar to HTML.",
                   "children": []
                 },
                 {
                   "id": "saml-components",
                   "title": "Components",
-                  "description": "SAML was designed for many different use cases, so it is made of several _____ that make it flexible and adaptable: profiles, bindings, protocols and assertions.",
+                  "description": "SAML was designed for many different use cases, so it is made of several components that make it flexible and adaptable: profiles, bindings, protocols and assertions.",
                   "children": [
                     {
                       "id": "profiles",
                       "title": "Profiles",
-                      "description": "Define how SAML can be used for different business use cases, such as web single sign-on or through LDAP.",
+                      "description": "Define how SAML can be used for different business use cases, by combining assertions, protocols and bindings.\nExamples: web single sign-on through a browser, or using attributes from an LDAP directory.",
                       "children": []
                     },
                     {
                       "id": "bindings",
                       "title": "Bindings",
-                      "description": "Map SAML onto different communication protocols, such as HTTP, so SAML can communicate across different types of networks.",
+                      "description": "Map SAML onto different communication protocols, such as HTTP or SOAP, so SAML messages can be carried across different types of networks.",
                       "children": []
                     },
                     {
                       "id": "protocol",
                       "title": "Protocol",
-                      "description": "Defines how entities send and respond to requests.",
+                      "description": "Defines how entities send and respond to requests: the request and response messages SAML uses.\nExample: the service provider sends an authentication request, and the identity provider responds with an assertion about the user.",
                       "children": []
                     },
                     {
                       "id": "assertion",
                       "title": "Assertion",
-                      "description": "The statements the identity provider makes about the user: authentication, authorization and other attributes.",
+                      "description": "The statements the identity provider makes about the user: authentication, authorization and other attributes.\nExample: this user logged in with a password at 9:02, belongs to Finance, and may use the expense application.",
                       "children": []
                     }
                   ]
@@ -176,19 +176,19 @@
             {
               "id": "ws-federation",
               "title": "WS-Federation",
-              "description": "A federated access protocol to recognize. Provides both authentication and authorization.\nDeveloped by Microsoft, IBM and others, and used by Active Directory Federation Services (ADFS).",
+              "description": "A federated access protocol to recognize. Provides both authentication and authorization.\nDeveloped by Microsoft, IBM and others, and used by Active Directory Federation Services (ADFS).\nFull name: Web Services Federation.",
               "children": []
             },
             {
               "id": "openid",
               "title": "OpenID",
-              "description": "A federated access protocol to recognize. Provides authentication.\nLets a user log in to a site with an existing account from another provider, such as a Google account.",
+              "description": "A federated access protocol to recognize. Provides authentication.\nLets a user log in to a site with an existing account from another provider, such as a Google account.\nIts modern version, OpenID Connect (OIDC), is an authentication layer built on top of OAuth 2.0.",
               "children": []
             },
             {
               "id": "oauth",
               "title": "OAuth",
-              "description": "A federated access protocol to recognize. Provides authorization.\nLets a user grant an application limited access to their resources on another service without sharing their password, for example letting an app read their calendar.",
+              "description": "A federated access protocol to recognize. Provides authorization.\nLets a user grant an application limited access to their resources on another service without sharing their password, for example letting an app read their calendar.\nRemember: OAuth is for authorization, OpenID for authentication.",
               "children": []
             }
           ]

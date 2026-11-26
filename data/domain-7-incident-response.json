@@ -8,7 +8,7 @@
   "nodes": [
     {
       "id": "preparation",
-      "title": "Prep.",
+      "title": "Preparation",
       "description": "Groundwork done before any incident, so the organization can respond effectively when one happens.\nExamples: write an incident response policy and procedures, identify and train the right people, and put monitoring capabilities in place.",
       "children": []
     },
@@ -45,7 +45,7 @@
         {
           "id": "response",
           "title": "Response (IR Team Deployed)",
-          "description": "Once an incident is detected, activate the incident response team.\nOne of the team's first tasks is an impact assessment: how severe the incident is and how long recovery will take. The impact assessment drives the rest of the process.\nIf the Maximum Tolerable Downtime (MTD) will be exceeded, it is no longer treated as an incident: declare a disaster and enact the BCP or DRP.",
+          "description": "Once an incident is detected, activate the incident response team.\nOne of the team's first tasks is an impact assessment: how severe the incident is and how long recovery will take. The impact assessment drives the rest of the process.\nIf recovery will exceed the Maximum Tolerable Downtime (MTD), the longest the business can survive without the affected function, it is no longer treated as an incident: declare a disaster and enact the BCP or DRP (Business Continuity Plan or Disaster Recovery Plan).",
           "children": []
         }
       ]
@@ -83,7 +83,7 @@
         {
           "id": "remediation",
           "title": "Remediation (Prevention)",
-          "description": "Actually begins in parallel with mitigation.\nRoot cause analysis to find out how to stop the problem from recurring, for example to stop the worm spreading while systems are recovered, or to stop the fire reigniting.\nContinues through recovery and the closure of the incident, and leads into lessons learned.",
+          "description": "Fix the root cause so the same incident cannot happen again. Mitigation limits the damage now; remediation stops it recurring.\nActually begins in parallel with mitigation: root cause analysis finds out how to stop the problem recurring, for example so the worm cannot reinfect systems as they are recovered, or the fire does not reignite.\nContinues through recovery and the closure of the incident, and leads into lessons learned.",
           "children": []
         },
         {

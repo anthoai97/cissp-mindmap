@@ -14,19 +14,19 @@
         {
           "id": "separation-of-duties",
           "title": "Separation of Duties",
-          "description": "Divide key processes into multiple parts, assigned to different people, so no one person can complete a sensitive process alone.",
+          "description": "Divide key processes into multiple parts, assigned to different people, so no one person can complete a sensitive process alone.\nThis prevents fraud and errors, unless the people collude (work together).\nExample: one person creates a payment to a vendor, and a different person must approve it.",
           "children": []
         },
         {
           "id": "need-to-know",
           "title": "Need to Know",
-          "description": "Very similar to least privilege: give users only the access they need for their job, and nothing more. The difference is subtle.\n_____ restricts a user's KNOWLEDGE: access only to the data their role requires.",
+          "description": "Need to know and least privilege are very similar: give users only the access they need for their job, and nothing more. Know the subtle difference.\nNeed to know restricts a user's KNOWLEDGE: access only to the data their role requires. Least privilege restricts their ACTIONS.\nExample: a clearance of Secret does not give access to all Secret data, only to the Secret data needed for the user's job.",
           "children": []
         },
         {
           "id": "least-privilege",
           "title": "Least Privilege",
-          "description": "Restricts a user's ACTIONS to only those their role requires.\nCompare need to know, which restricts a user's knowledge (access to data).",
+          "description": "Restricts a user's ACTIONS to only those their role requires.\nCompare need to know, which restricts a user's knowledge (access to data).\nExample: a help desk technician can reset user passwords, but cannot create administrator accounts.",
           "children": []
         }
       ]
@@ -39,32 +39,32 @@
         {
           "id": "centralized",
           "title": "Centralized",
-          "description": "Access to many separate applications is managed through one central system.",
+          "description": "Access to many separate applications is managed through one central system or team, such as a directory service.\nConsistent and easy to audit: removing a user in one place removes their access everywhere. But the central system is a single point of failure.",
           "children": []
         },
         {
           "id": "decentralized",
           "title": "Decentralized",
-          "description": "Access to each application is managed separately, within that application.",
+          "description": "Access to each application is managed separately, within that application, often by its own administrators.\nGives local control, but access is set up inconsistently and is hard to audit. A departing user may keep access in applications that someone forgot to update.",
           "children": []
         },
         {
           "id": "hybrid",
           "title": "Hybrid",
-          "description": "Some combination of centralized and decentralized. Many organizations use this approach.",
+          "description": "Some combination of centralized and decentralized. Many organizations use this approach.\nExample: a central system manages network logins and email for everyone, while each application's own administrators manage access within that application.",
           "children": []
         }
       ]
     },
     {
       "id": "access-controls-services",
-      "title": "Access Controls Services",
+      "title": "Access Control Services",
       "description": "Every access control system must provide four major services: identification, authentication, authorization and accountability.\nAccess controls are the mechanisms that work together to protect an organization's assets. They can be physical, like locks, or logical, like a login to an operating system. They let management specify which users can access which resources, what operations they can perform, and hold each individual accountable.\nEvery access control system controls a subject's access to an object through mediation based on a set of rules, with everything logged and monitored. This is the Reference Monitor Concept (RMC). An implementation of the RMC is a security kernel, so every access control system is a security kernel.",
       "children": [
         {
           "id": "identification",
           "title": "Identification",
-          "description": "The user asserts their identity to the system.\nExample: a username, such as rwitcher.",
+          "description": "The user asserts their identity to the system.\nExample: a username, such as rwitcher.\nClaiming an identity proves nothing on its own: anyone can type a username. The next service, authentication, checks the claim.",
           "children": []
         },
         {
@@ -80,19 +80,19 @@
                 {
                   "id": "password",
                   "title": "Password",
-                  "description": "A memorized secret the user provides to authenticate.",
+                  "description": "A memorized secret, typically a single string of characters, that the user provides to authenticate.\nIts strength depends mostly on length and complexity. Short or common passwords are easily guessed or cracked.",
                   "children": []
                 },
                 {
                   "id": "passphrase",
                   "title": "Passphrase",
-                  "description": "A long sequence of words that is easy to remember.",
+                  "description": "A password made of a long sequence of words that is easy to remember.\nIts length makes it harder to crack than a typical password.\nExample: purple tiger eats cold pizza.",
                   "children": []
                 },
                 {
                   "id": "questions",
                   "title": "Questions",
-                  "description": "Security _____ the user answers, with answers the user set up in advance.\nExample: the name of a first pet.",
+                  "description": "Security questions the user answers, with answers the user set up in advance.\nExample: the name of a first pet.\nA weak form of knowledge: the answers can often be guessed or found online, such as on social media.",
                   "children": []
                 }
               ]
@@ -100,17 +100,17 @@
             {
               "id": "ownership",
               "title": "Ownership",
-              "description": "Something you have: things in the user's possession.",
+              "description": "Something you have: the user proves their identity with a physical object or device in their possession, such as a token, smart card or phone.\nIt can be lost or stolen, so it is usually combined with another factor.",
               "children": [
                 {
                   "id": "one-time-passwords",
                   "title": "One-time Passwords",
-                  "description": "The most common form of authentication by ownership.\nA hard or soft token generates a code that is valid for a single login only.",
+                  "description": "The most common form of authentication by ownership.\nA hard or soft token generates a code that is valid for a single login only, so a stolen code is useless afterward.",
                   "children": [
                     {
                       "id": "hard-tokens",
                       "title": "Hard Tokens",
-                      "description": "Dedicated physical devices, such as a key fob with a small display, that generate one-time passwords.\nExample: an RSA ID key.",
+                      "description": "Dedicated physical devices, such as a key fob with a small display, that generate one-time passwords.\nExample: an RSA SecurID key fob.",
                       "children": []
                     },
                     {
@@ -122,13 +122,13 @@
                     {
                       "id": "synchronous",
                       "title": "Synchronous",
-                      "description": "One of the two types of one-time password token, based on time.\nThe token and the authentication server each generate the same one-time password every 30 to 60 seconds, because their clocks are kept in step.",
+                      "description": "One of the two types of one-time password token, where the token and the authentication server stay in step.\nUsually time-based: both generate the same one-time password every 30 to 60 seconds, because their clocks are kept in step.",
                       "children": []
                     },
                     {
                       "id": "asynchronous",
                       "title": "Asynchronous",
-                      "description": "Uses a challenge and a response. The user receives a challenge, enters it into the token, and the token generates the response: the one-time password.\nRare, because it is more expensive and complicated, but more secure. Used in high-value situations, such as Bloomberg financial terminals.",
+                      "description": "One of the two types of one-time password token, based on a challenge and a response instead of a clock. The user receives a challenge, enters it into the token, and the token generates the response: the one-time password.\nRare, because it is more expensive and complicated, but more secure. Used in high-value situations, such as Bloomberg financial terminals.",
                       "children": []
                     }
                   ]
@@ -136,7 +136,7 @@
                 {
                   "id": "smart-memory-cards",
                   "title": "Smart / Memory Cards",
-                  "description": "Cards used for authentication by ownership, besides one-time password tokens. Two kinds:\n- One kind contains a computer chip that can process data, so it is more secure.\n- The other kind only stores data that can be read. It is the same data every time, so it is less secure.",
+                  "description": "Cards used for authentication by ownership, besides one-time password tokens. Two kinds:\n- Smart cards: contain a computer chip that can process data, for example to perform cryptography, so they are more secure.\n- Memory cards: only store data, for example on a magnetic stripe, for a reader to read. The data is the same every time and can be copied, so they are less secure. Example: a swipe badge.",
                   "children": []
                 }
               ]
@@ -144,7 +144,7 @@
             {
               "id": "characteristic",
               "title": "Characteristic",
-              "description": "Something you are: the user proves their identity with a trait of their body or of how they behave.\nCalled _____, not just biometrics, because there are two kinds: physiological and behavioral.",
+              "description": "Something you are: the user proves their identity with a trait of their body or of how they behave.\nCalled characteristic, not just biometrics, because there are two kinds: physiological and behavioral.\nIt cannot be forgotten or easily shared, but unlike a password it cannot be changed if it is copied.",
               "children": [
                 {
                   "id": "physiological",
@@ -154,13 +154,13 @@
                     {
                       "id": "fingerprint",
                       "title": "Fingerprint",
-                      "description": "Scans our fingerprints.",
+                      "description": "Scans the ridge patterns of a fingertip, such as the points where ridges end or split.\nOne of the most widely used biometrics: cheap, fast and familiar, for example on phones and laptops.",
                       "children": []
                     },
                     {
                       "id": "hand-geometry",
                       "title": "Hand Geometry",
-                      "description": "Measures the overall dimensions of the hand.",
+                      "description": "Measures the overall shape and dimensions of the hand, such as the length and width of the fingers and palm. It does not read fingerprints.\nHand shapes are less unique than fingerprints, so it is less accurate.",
                       "children": []
                     },
                     {
@@ -178,13 +178,13 @@
                     {
                       "id": "iris",
                       "title": "Iris",
-                      "description": "Scans the colored ring of the eye: the outside of the eyeball.",
+                      "description": "Scans the colored ring of the eye: the outside of the eyeball.\nThe pattern is very unique, and a camera can capture it from a short distance, so it is less intrusive than a retina scan.",
                       "children": []
                     },
                     {
                       "id": "retina",
                       "title": "Retina",
-                      "description": "Scans the vein pattern at the back of the eye: the inside of the eyeball.\nUsually considered the most accurate biometric system.",
+                      "description": "Scans the vein pattern at the back of the eye: the inside of the eyeball.\nUsually considered the most accurate biometric system.\nBut intrusive: the user must put their eye close to the scanner, and the scan can reveal medical conditions, a privacy concern.",
                       "children": []
                     }
                   ]
@@ -192,12 +192,12 @@
                 {
                   "id": "behavioral",
                   "title": "Behavioral",
-                  "description": "How we act and do things, such as speaking, typing and walking.",
+                  "description": "How we act and do things, such as speaking, typing and walking.\nBehavior varies more than body traits, for example with mood or illness, so behavioral systems are generally less accurate than physiological ones.",
                   "children": [
                     {
                       "id": "voice",
                       "title": "Voice",
-                      "description": "Analyzes the way we speak: the fine details of our voices.",
+                      "description": "Analyzes the way we speak: the fine details of our voices, such as pitch, tone and rhythm.\nA cold or background noise can cause errors.",
                       "children": []
                     },
                     {
@@ -215,7 +215,7 @@
                     {
                       "id": "gait",
                       "title": "Gait",
-                      "description": "Gait dynamics: analyzes how we walk.",
+                      "description": "Gait dynamics: analyzes how we walk, such as stride length, pace and posture.",
                       "children": []
                     }
                   ]
@@ -223,25 +223,25 @@
                 {
                   "id": "templates",
                   "title": "Templates",
-                  "description": "A biometric system processes a user's sample, such as a fingerprint or face scan, to find unique characteristics, and creates a mathematical representation of them: the biometric template.\nTwo major uses:\n- 1 to N (one to many) lookup, for identification\n- 1 to 1 direct comparison, for authentication",
+                  "description": "A biometric system processes a user's sample, such as a fingerprint or face scan, to find unique characteristics, and creates a mathematical representation of them: the biometric template. It is created at enrollment and stored for later comparison.\nTwo major uses:\n- 1 to N (one to many) lookup, for identification: compare a sample against every stored template to find out who the user is.\n- 1 to 1 direct comparison, for authentication: compare a sample against the template of the identity the user claims.",
                   "children": []
                 },
                 {
                   "id": "type-1-false-reject",
                   "title": "Type 1: False Reject",
-                  "description": "Biometric authentication is not binary: the system is never 100% sure a user is valid or invalid, so it can make two types of errors.\nThis error: a valid user is wrongly refused access. Inconvenient, but not a breach.",
+                  "description": "A biometric error where a valid user is wrongly refused access. Measured as the False Rejection Rate (FRR).\nBiometric authentication is not binary: the system is never 100% sure a user is valid or invalid, so it can make two types of errors.\nThis one is inconvenient, but not a breach.",
                   "children": []
                 },
                 {
                   "id": "type-2-false-accept",
                   "title": "Type 2: False Accept",
-                  "description": "The more dangerous biometric error: an invalid user, such as an attacker, is wrongly authenticated and given access.",
+                  "description": "The more dangerous biometric error: an invalid user, such as an attacker, is wrongly authenticated and given access. Measured as the False Acceptance Rate (FAR).\nIt is a breach, so it matters more than a Type 1 error.",
                   "children": []
                 },
                 {
                   "id": "crossover-error-rate",
                   "title": "Crossover Error Rate",
-                  "description": "Type 1 and Type 2 error rates are inverse to each other: lowering one raises the other. On a graph, the two lines intersect at the _____, also called the Equal Error Rate (EER).\nIt is a good measure of a biometric system's overall accuracy: the lower it is, the more accurate the system.",
+                  "description": "The point where a biometric system's Type 1 (false reject) and Type 2 (false accept) error rates are equal.\nThe two rates are inverse to each other: tuning the system to lower one raises the other. On a graph, the two lines intersect at the Crossover Error Rate (CER), also called the Equal Error Rate (EER).\nThe CER is a good measure of a biometric system's overall accuracy: the lower it is, the more accurate the system. Use it to compare systems.",
                   "children": []
                 }
               ]
@@ -249,19 +249,19 @@
             {
               "id": "single-multifactor",
               "title": "Single / Multifactor",
-              "description": "How many authentication factors are combined:\n- One factor alone: knowledge, ownership or characteristic, such as just a password.\n- Two or more DIFFERENT factors, such as a password plus a token. A password and a PIN are both knowledge, so together they still count as one factor.",
+              "description": "How many authentication factors are combined:\n- Single factor: one factor alone, knowledge, ownership or characteristic, such as just a password.\n- Multifactor: two or more DIFFERENT factors, such as a password plus a token. A password and a PIN are both knowledge, so together they still count as one factor.",
               "children": []
             },
             {
               "id": "authenticator-assurance-levels",
               "title": "Authenticator Assurance Levels (AAL)",
-              "description": "A model that measures how robust and secure an authentication process is.\nThree levels, defined by NIST in SP 800-63B: level 1 is the least secure and level 3 the most secure.",
+              "description": "A model that measures how robust and secure an authentication process is.\nThree levels, defined by NIST in SP 800-63B: level 1 is the least secure and level 3 the most secure.\nRoughly: AAL1 allows a single factor, AAL2 requires two factors, and AAL3 requires two factors, one of them a phishing-resistant cryptographic authenticator whose private key cannot be copied out, such as a hardware security key.",
               "children": []
             },
             {
               "id": "just-in-time-access",
               "title": "Just-in-time Access",
-              "description": "Grants a user access to a system exactly when it is needed, and only for as long as a specific task takes.\nInstead of standing access, users get permissions dynamically when they need them, and the permissions are revoked once the task is done.",
+              "description": "Grants a user access to a system exactly when it is needed, and only for as long as a specific task takes.\nInstead of standing access, users get permissions dynamically when they need them, and the permissions are revoked once the task is done.\nWhy it matters: fewer standing privileges means less for an attacker to steal or misuse.\nExample: an administrator gets admin rights on a server for a two-hour maintenance window.",
               "children": []
             }
           ]
@@ -279,18 +279,18 @@
                 {
                   "id": "rule",
                   "title": "Rule",
-                  "description": "Access is decided by a list of _____ in a file, or an ACL (access control list). A request that matches an entry is allowed or denied.",
+                  "description": "Access based on rules: access is decided by a list of rules in a file, or an ACL (access control list). A request that matches an entry is allowed or denied.\nExample: a firewall rule that allows web traffic to the web server and denies everything else.",
                   "children": []
                 },
                 {
                   "id": "role",
                   "title": "Role",
-                  "description": "Create _____, define the access for each _____, usually by job function, then assign one or more _____ to a user. A user's _____ define their access.",
+                  "description": "Access based on roles: create roles, define the access for each role, usually by job function, then assign one or more roles to a user. A user's roles define their access.\nExample: a new accounts payable clerk is given the clerk role and gets exactly the access every clerk has. When they change jobs, swap the role.\nOften abbreviated RBAC.",
                   "children": [
                     {
                       "id": "types-of-rbac",
                       "title": "Types of RBAC",
-                      "description": "Four major types to be familiar with:\n- Non-RBAC: no role-based access.\n- Limited RBAC: roles are created within specific applications, and a role defines access only in that application.\n- Hybrid RBAC: one role can define a user's access in several applications, but not every application in the organization is integrated.\n- Full RBAC: one role can grant access to any application across the organization.\nMost companies do not reach full RBAC. They use limited or hybrid RBAC.",
+                      "description": "Four major types to be familiar with:\n- Non-RBAC: no role-based access.\n- Limited RBAC: roles are created within specific applications, and a role defines access only in that application.\n- Hybrid RBAC: one role can define a user's access in several applications, but not every application in the organization is integrated.\n- Full RBAC: one role can grant access to any application across the organization.\nMost companies do not reach full RBAC. They use limited or hybrid RBAC.\nFull name: Role-Based Access Control.",
                       "children": []
                     }
                   ]
@@ -298,7 +298,7 @@
                 {
                   "id": "attribute-context",
                   "title": "Attribute / Context",
-                  "description": "Decides access from properties of the user, the asset and the situation of each request, not from a fixed list or a job function.\nExamples: source IP address, geolocation, OS type, classification of the asset being accessed, and so on.",
+                  "description": "Access based on attributes and context: decides access from properties of the user, the asset and the situation of each request, not from a fixed list or a job function.\nExamples of attributes: source IP address, geolocation, OS type, time of day, classification of the asset being accessed, and so on.\nExample policy: managers may view payroll data, but only from a company laptop during business hours.\nOften abbreviated ABAC.",
                   "children": []
                 }
               ]
@@ -312,7 +312,7 @@
             {
               "id": "mandatory",
               "title": "Mandatory",
-              "description": "The system decides, based on the security clearance of users and the classification of assets.\nLabeling is an important requirement for mandatory access.",
+              "description": "The system decides, based on the security clearance of users and the classification of assets. Owners and users cannot change it.\nLabeling is an important requirement for mandatory access: every user and asset must carry a label.\nExample: a user cleared for Secret can read Secret and lower assets, but not Top Secret ones.",
               "children": []
             }
           ]
@@ -320,12 +320,12 @@
         {
           "id": "accountability",
           "title": "Accountability",
-          "description": "The final and most important access control service.\nTo have security, users must be accountable for their actions on a system.",
+          "description": "The final and most important access control service.\nTo have security, users must be accountable for their actions on a system: each action is logged against the unique identity of the user who did it, so it can be traced back to them.\nThis needs unique user IDs and strong authentication. Shared accounts break accountability.",
           "children": [
             {
               "id": "principle-of-access-control",
               "title": "Principle of Access Control",
-              "description": "Accountability is the most important access control service, so it has a special name: the _____.\nThe _____ and accountability mean the same thing.",
+              "description": "Accountability is the most important access control service, so it has a special name: the principle of access control.\nRemember: the principle of access control is accountability, and accountability is the principle of access control.",
               "children": []
             }
           ]
@@ -335,7 +335,7 @@
     {
       "id": "session-management",
       "title": "Session Management",
-      "description": "A session begins once a user has been identified, authenticated and authorized into a system.\nSession management keeps these sessions secure.",
+      "description": "A session begins once a user has been identified, authenticated and authorized into a system.\nSession management keeps these sessions secure, for example by protecting session IDs, ending idle sessions after a timeout, and asking the user to authenticate again for sensitive actions.",
       "children": [
         {
           "id": "session-hijacking",

@@ -14,25 +14,25 @@
         {
           "id": "x-25",
           "title": "X.25",
-          "description": "One of the first protocol suites for packet-switched networks across a WAN.\nFirst published in 1976, before IPv4 and the OSI model.",
+          "description": "One of the first protocol suites for packet-switched networks across a WAN: data is split into packets that share the carrier's lines, instead of reserving a dedicated circuit for each connection.\nFirst published in 1976, before IPv4 and the OSI model.\nBuilt for the noisy, unreliable lines of its day, it checks for errors at every hop, which makes it slow. Frame Relay later replaced it.",
           "children": []
         },
         {
           "id": "frame-relay",
           "title": "Frame Relay",
-          "description": "A packet-switched WAN protocol that mostly replaced X.25.\nCustomers share the carrier's network through virtual circuits, and pay for a committed information rate (CIR).",
+          "description": "A packet-switched WAN protocol that mostly replaced X.25.\nIt is faster than X.25 because it drops the error correction at every hop and leaves that to the end devices, since lines had become more reliable.\nCustomers share the carrier's network through virtual circuits (logical paths through the shared network that act like private lines), and pay for a committed information rate (CIR): the bandwidth the carrier guarantees. Traffic above the CIR is carried only if there is spare capacity.",
           "children": []
         },
         {
           "id": "atm",
           "title": "ATM",
-          "description": "A WAN protocol that sends data in small, fixed-size cells.\nMostly replaced Frame Relay.\nFull name: Asynchronous Transfer Mode.",
+          "description": "A WAN protocol that sends all data in small, fixed-size cells of 53 bytes, instead of variable-length packets.\nFixed-size cells can be switched very quickly with a predictable delay, which suits voice and video as well as data.\nIt is connection-oriented: a virtual circuit is set up before data flows.\nMostly replaced Frame Relay.\nFull name: Asynchronous Transfer Mode.",
           "children": []
         },
         {
           "id": "mpls",
           "title": "MPLS",
-          "description": "Forwards packets based on short labels instead of looking up long network addresses.\nCan encapsulate various protocols, including Frame Relay and ATM.\nThe dominant WAN protocol today.",
+          "description": "Forwards packets based on short labels instead of looking up long network addresses.\nA label is attached when a packet enters the carrier's network. Each router along the way just reads the label to pick the next hop, which is fast and lets the carrier send traffic down set paths.\nCan encapsulate various protocols, including Frame Relay and ATM.\nThe dominant WAN protocol today.\nFull name: Multiprotocol Label Switching.",
           "children": []
         }
       ]
@@ -55,7 +55,7 @@
                 {
                   "id": "ieee-802-11-versions",
                   "title": "802.11a, b, g, n, ac, ax",
-                  "description": "The generations of the 802.11 wireless LAN standard to recognize, from oldest to newest. The newest is branded Wi-Fi 6.\nThe versions show the evolution of the standard toward ever greater bandwidth and capabilities.",
+                  "description": "The generations of the IEEE 802.11 wireless LAN standard to recognize, from oldest to newest. Each brought more bandwidth and capabilities:\n- 802.11a: 5 GHz radio band.\n- 802.11b: 2.4 GHz band.\n- 802.11g: 2.4 GHz, faster than b and compatible with it.\n- 802.11n (Wi-Fi 4): 2.4 and 5 GHz, adds multiple antennas (MIMO).\n- 802.11ac (Wi-Fi 5): 5 GHz.\n- 802.11ax (Wi-Fi 6): 2.4 and 5 GHz; Wi-Fi 6E adds 6 GHz.\nWi-Fi 6 is the newest in this list; Wi-Fi 7 (802.11be) has since followed.",
                   "children": []
                 }
               ]
@@ -63,24 +63,24 @@
             {
               "id": "wi-fi-encryption",
               "title": "Encryption",
-              "description": "Encrypting wireless traffic is critically important, because it is so much easier to eavesdrop on a wireless network.",
+              "description": "Encrypting wireless traffic is critically important, because it is so much easier to eavesdrop on a wireless network.\nThe protocols improved as each one was broken: WEP first, then TKIP and WPA as stopgaps, then WPA2 with AES. WPA3 is the newer successor to WPA2.",
               "children": [
                 {
                   "id": "wep",
                   "title": "WEP",
-                  "description": "One of the first wireless encryption protocols, meant to give wireless networks the same privacy as cables. It does not live up to that.\nIt has very significant flaws in how it implements the RC4 encryption algorithm: the initialization vectors are far too short, so its encryption can be easily broken.\nNever use it.\nWhen the flaws were discovered, a quick band-aid was needed to prop it up until new wireless encryption protocols could be created and ratified.\nFull name: Wired Equivalent Privacy.",
+                  "description": "One of the first wireless encryption protocols, meant to give wireless networks the same privacy as cables. It does not live up to that.\nIt has very significant flaws in how it implements the RC4 encryption algorithm: its initialization vectors (IVs, a value combined with the key for each packet) are only 24 bits, far too short, so they repeat and its encryption can be easily broken.\nNever use it.\nWhen the flaws were discovered, a quick band-aid (TKIP) was needed to prop it up until new wireless encryption protocols could be created and ratified.\nFull name: Wired Equivalent Privacy.",
                   "children": []
                 },
                 {
                   "id": "tkip",
                   "title": "TKIP",
-                  "description": "The band-aid created for WEP: it still uses RC4, but mixes in a new key for every packet.\nIt has since been found to have significant flaws too, so do not use it.\nFull name: Temporal Key Integrity Protocol.",
+                  "description": "The band-aid created for WEP: it still uses RC4, so it could run on existing WEP hardware, but mixes in a new key for every packet.\nWPA used it by default.\nIt has since been found to have significant flaws too, so do not use it.\nFull name: Temporal Key Integrity Protocol.",
                   "children": []
                 },
                 {
                   "id": "wpa-wpa2",
                   "title": "WPA / WPA2",
-                  "description": "- WPA: also an interim protocol, to deal with the WEP fiasco until the much better WPA2 could be ratified. WPA used TKIP for encryption by default.\n- WPA2: uses the AES encryption algorithm by default. AES is much better than TKIP.",
+                  "description": "The Wi-Fi security protocols that replaced WEP:\n- WPA: an interim protocol, to deal with the WEP fiasco until the much better WPA2 could be ratified. WPA used TKIP for encryption by default.\n- WPA2: uses the AES encryption algorithm by default. AES is much better than TKIP.\nBoth come in Personal mode (one shared passphrase) and Enterprise mode (each user logs in with their own credentials, checked by an authentication server). WPA3 is the newer successor.\nFull name: Wi-Fi Protected Access.",
                   "children": []
                 }
               ]
@@ -90,12 +90,12 @@
         {
           "id": "wimax",
           "title": "WiMAX",
-          "description": "A protocol for wireless Metropolitan Area Networks, with ranges of up to 90 kilometers.\nCompare Wi-Fi, which creates local area networks with a range of about 100 meters.",
+          "description": "A protocol for wireless Metropolitan Area Networks (networks covering a city): broadband from a tower to homes and businesses, with ranges of up to about 50 kilometers in ideal line-of-sight conditions, and much less in practice.\nCompare Wi-Fi, which creates local area networks with a range of about 100 meters.\nFull name: Worldwide Interoperability for Microwave Access.",
           "children": [
             {
               "id": "ieee-802-16",
               "title": "802.16",
-              "description": "The IEEE standard behind WiMAX.",
+              "description": "The IEEE standard behind WiMAX: it defines wireless metropolitan area networks.\nDo not confuse it with 802.11, the standard for Wi-Fi local area networks.",
               "children": []
             }
           ]
@@ -109,7 +109,7 @@
         {
           "id": "microwave",
           "title": "Microwave",
-          "description": "A cost-effective way to create data links between buildings that are a few miles apart.",
+          "description": "Point-to-point radio links between dish antennas aimed at each other: a cost-effective way to create data links between buildings that are a few miles apart, without laying cable.\nThe dishes need a clear line of sight, and bad weather can weaken the signal.",
           "children": []
         }
       ]
@@ -122,19 +122,19 @@
         {
           "id": "ipv4-vs-ipv6",
           "title": "IPv4 vs. IPv6",
-          "description": "IPv4 is the version used everywhere today. It has worked well for decades, but has big limitations:\n- The address space is only 2^32: 4,294,967,296 possible addresses. When IPv4 was created, before the internet existed, 4.3 billion sounded like more than enough. With about 7.8 billion people (in 2020), many using several IP addresses each, it is not nearly enough.\n- No security is built in by default.\nIPv6 fixes both problems:\n- The address space is 2^128: about 340 undecillion possible addresses.\n- Encryption and integrity checking are built in. With IPv4, these capabilities had to be added on later.",
+          "description": "IPv4 is the version used everywhere today. It has worked well for decades, but has big limitations:\n- Addresses are 32 bits, so there are only 2^32: 4,294,967,296 possible addresses. When IPv4 was created, long before the public internet, 4.3 billion sounded like more than enough. With about 7.8 billion people (in 2020), many using several IP addresses each, it is not nearly enough.\n- No security is built in by default.\nIPv6 fixes both problems:\n- Addresses are 128 bits: about 340 undecillion possible addresses.\n- IPSec encryption and integrity checking were designed into IPv6 from the start. With IPv4, they had to be added on later.",
           "children": []
         },
         {
           "id": "ipv4-network-classes",
           "title": "IPv4 Network Classes",
-          "description": "IPv4 addresses are divided into five classes. You do not need to calculate subnet masks, but recognize the classes and the number of addresses in each:\n- Class A: 2^24 = 16,777,216 addresses (16,777,214 usable).\n- Class B: 2^16 = 65,536 addresses (65,534 usable).\n- Class C: 2^8 = 256 addresses (254 usable).\n- Class D: multicast addresses.\n- Class E: reserved.",
+          "description": "The original IPv4 scheme split addresses into five classes, which you can tell apart by the first number (octet) of the address. You do not need to calculate subnet masks, but recognize the classes and the number of addresses per network in each:\n- Class A: 1 to 126. 2^24 = 16,777,216 addresses (16,777,214 usable).\n- Class B: 128 to 191. 2^16 = 65,536 addresses (65,534 usable).\n- Class C: 192 to 223. 2^8 = 256 addresses (254 usable).\n- Class D: 224 to 239, multicast addresses.\n- Class E: 240 to 255, reserved.\n127 is reserved for loopback (a system testing itself).",
           "children": []
         },
         {
           "id": "private-ipv4-addresses",
           "title": "Private IPv4 Addresses",
-          "description": "Three ranges of IPv4 addresses are reserved for private networks, such as home and corporate networks:\n- 10.0.0.0 to 10.255.255.255\n- 172.16.0.0 to 172.31.255.255\n- 192.168.0.0 to 192.168.255.255\nPrivate addresses are NOT routable on the internet.",
+          "description": "Three ranges of IPv4 addresses are reserved (by the RFC 1918 standard) for private networks, such as home and corporate networks. Any organization can reuse them internally:\n- 10.0.0.0 to 10.255.255.255\n- 172.16.0.0 to 172.31.255.255\n- 192.168.0.0 to 192.168.255.255\nPrivate addresses are NOT routable on the internet. To reach the internet, a router or firewall uses NAT (Network Address Translation) to swap them for a public address.",
           "children": []
         }
       ]
@@ -147,13 +147,13 @@
         {
           "id": "voip",
           "title": "VoIP",
-          "description": "A perfect example of a converged protocol.\nTelephone voice calls are sent as data across TCP/IP local area networks and the internet.",
+          "description": "Telephone voice calls sent as data across TCP/IP local area networks and the internet, instead of over a separate telephone network.\nA perfect example of a converged protocol.\nIt saves money, but calls inherit the IP network's threats, such as eavesdropping and denial of service, so voice traffic should be protected like any other data.\nFull name: Voice over Internet Protocol.",
           "children": []
         },
         {
           "id": "iscsi-fcoe",
           "title": "iSCSI, FCoE",
-          "description": "Two converged protocols for storing and retrieving data across a standard network:\n- iSCSI: carries SCSI storage commands over IP networks, so remote storage looks like a local disk.\n- FCoE: carries Fibre Channel storage area network traffic directly over Ethernet.",
+          "description": "Two converged protocols for storing and retrieving data across a standard network, instead of a dedicated storage network:\n- iSCSI: carries SCSI storage commands (the commands computers use to talk to disks) over IP networks, so remote storage looks like a local disk. Because it runs over IP, it can be routed.\n- FCoE: carries Fibre Channel storage area network traffic directly over Ethernet. It skips IP, so it cannot be routed across IP networks.\nFull names: Internet Small Computer Systems Interface; Fibre Channel over Ethernet.",
           "children": []
         }
       ]
@@ -172,7 +172,7 @@
         {
           "id": "chap",
           "title": "CHAP",
-          "description": "Sends authentication data in plaintext, but in a much cleverer way than PAP:\n1. The server generates a random string, the challenge, and sends it to the client.\n2. The client feeds its password and the challenge into the MD5 hashing algorithm, and sends the hash result to the server.\n3. The server confirms that the user knows the password, without the password ever crossing the network in plaintext.\nThe hash can be sent in plaintext: hashing is a one-way function, so a man-in-the-middle cannot work out the password from it.\nFull name: Challenge Handshake Authentication Protocol.",
+          "description": "An authentication protocol that proves the client knows the password without ever sending it, which makes it much safer than PAP:\n1. The server sends the client a random string, the challenge.\n2. The client feeds its password and the challenge into the MD5 hashing algorithm, and sends back the hash.\n3. The server computes the same hash from its own copy of the password. If the two match, the user is authenticated.\nThe hash can cross the network in plaintext: hashing is one-way, so a man-in-the-middle cannot work out the password, and a fresh challenge each time means a captured hash cannot be reused.\nFull name: Challenge Handshake Authentication Protocol.",
           "children": []
         },
         {
@@ -184,7 +184,7 @@
         {
           "id": "peap",
           "title": "PEAP",
-          "description": "Not a standalone authentication protocol: just a wrapper for EAP.\nIt encapsulates EAP inside an encrypted TLS (Transport Layer Security) tunnel, so any EAP traffic sent across the network is encrypted.",
+          "description": "Not a standalone authentication protocol: just a wrapper for EAP.\nIt encapsulates EAP inside an encrypted TLS (Transport Layer Security) tunnel, so any EAP traffic sent across the network is encrypted.\nOnly the server needs a certificate. The client can then log in with a username and password inside the protected tunnel.\nFull name: Protected Extensible Authentication Protocol.",
           "children": []
         }
       ]
@@ -197,30 +197,30 @@
         {
           "id": "phases",
           "title": "Phases",
-          "description": "The four major phases of a network attack.",
+          "description": "The four major phases of a network attack, in order:\n1. Reconnaissance: passively gather public information.\n2. Enumeration: actively scan for live systems and services.\n3. Vulnerability analysis: find weaknesses in those systems.\n4. Exploitation: attack those weaknesses.\nKnow the order, and that the attack can only be detected once the attacker starts active scanning.",
           "children": [
             {
               "id": "reconnaissance",
               "title": "Reconnaissance",
-              "description": "Passive: only publicly available information is gathered, from sources such as job postings, LinkedIn profiles and DNS records.\nThe organization being attacked has no way to detect the attack in this phase.",
+              "description": "The first phase of a network attack: gathering information about the target.\nPassive: only publicly available information is gathered, from sources such as job postings, LinkedIn profiles and DNS records.\nThe organization being attacked has no way to detect the attack in this phase.",
               "children": []
             },
             {
               "id": "enumeration",
               "title": "Enumeration",
-              "description": "Active: the attacker systematically scans IP address ranges and ports, looking for live systems that offer services, as potential targets.\nBecause it is active, this is where an attack can start to be detected.",
+              "description": "The second phase of a network attack: finding live systems and the services they offer, as potential targets.\nActive: the attacker systematically scans IP address ranges and ports.\nBecause it is active, this is where an attack can start to be detected.",
               "children": []
             },
             {
               "id": "vulnerability-analysis",
               "title": "Vulnerability Analysis",
-              "description": "The attacker tries to determine the exact version of a system and identify vulnerabilities that could be exploited.",
+              "description": "The third phase of a network attack: the attacker tries to determine the exact version of each system and service found, and identify vulnerabilities that could be exploited.\nExample: a web server reveals it runs an old software version, which the attacker looks up in public lists of known vulnerabilities.",
               "children": []
             },
             {
               "id": "exploitation",
               "title": "Exploitation",
-              "description": "The final phase: the attacker tries to exploit the vulnerabilities found.",
+              "description": "The fourth and final phase of a network attack: the attacker tries to exploit the vulnerabilities found, for example to gain access to a system, steal data or disrupt it.",
               "children": []
             }
           ]
@@ -228,13 +228,13 @@
         {
           "id": "eavesdropping",
           "title": "Eavesdropping",
-          "description": "Passively listening to network traffic.\nThe prevailing network topology is bus, so an attacker connected to a wired or wireless network can usually listen in on traffic quite easily.",
+          "description": "Passively listening to network traffic, also called sniffing, to capture data such as passwords.\nOn a shared medium, such as Wi-Fi or an old hub-based network, every connected system sees the traffic, so an attacker on the network can usually listen in quite easily. Switches limit this, but tricks such as ARP poisoning get around them.\nThe main defense is encryption: captured traffic is useless if it cannot be read.",
           "children": []
         },
         {
           "id": "syn-flooding",
           "title": "SYN Flooding",
-          "description": "A form of denial-of-service attack. The attacker sends a rapid succession of TCP connection requests (the first step of the three-way handshake) to a target system and never completes the handshakes, trying to consume enough resources that it cannot respond to legitimate traffic.",
+          "description": "A form of denial-of-service attack that abuses the TCP three-way handshake used to open a connection: SYN (request), SYN-ACK (reply), ACK (confirm).\nThe attacker sends a rapid succession of SYN requests to a target system and never sends the final ACK. Each half-open connection ties up resources, until the target cannot respond to legitimate traffic.",
           "children": []
         },
         {
@@ -246,7 +246,7 @@
         {
           "id": "dos-ddos",
           "title": "DoS / DDoS",
-          "description": "Any attack that harms the availability of the victim system, so that authorized users cannot use it for business purposes.\nThe distributed form: the same kind of attack from multiple attacking systems, possibly thousands, hundreds of thousands or even millions, all focused on making one target unavailable.",
+          "description": "DoS: any attack that harms the availability of the victim system, so that authorized users cannot use it for business purposes. Example: a SYN flood.\nDDoS, the distributed form: the same kind of attack from multiple attacking systems, possibly thousands, hundreds of thousands or even millions, all focused on making one target unavailable. The attacking systems are usually a botnet: computers or devices the attacker has compromised.\nFull names: Denial of Service; Distributed Denial of Service.",
           "children": []
         },
         {
@@ -258,7 +258,7 @@
         {
           "id": "arp-poisoning",
           "title": "ARP poisoning",
-          "description": "The attacker sends forged replies that map their own MAC address to another system's IP address, such as the router's. Other systems store the false IP-to-MAC mapping in their tables and start sending that traffic to the attacker.\nExample: traffic meant for the victim is sent to the attacker instead. A way to set up a man-in-the-middle attack.\nFull name: Address Resolution Protocol.",
+          "description": "An attack on ARP, the protocol that finds the MAC (hardware) address that goes with an IP address on a local network. ARP has no authentication, so systems believe any reply.\nThe attacker sends forged replies that map their own MAC address to another system's IP address, such as the router's. Other systems store the false IP-to-MAC mapping in their tables and start sending that traffic to the attacker.\nA common way to set up a man-in-the-middle attack.\nFull name: Address Resolution Protocol.",
           "children": []
         }
       ]
@@ -266,7 +266,7 @@
     {
       "id": "virtualization",
       "title": "Virtualization",
-      "description": "Virtualization can segment networks logically and, with SDN, deliver strong security benefits.",
+      "description": "Splitting one physical network into separate logical networks in software, instead of buying separate hardware for each.\nThis segments and isolates traffic cheaply, and the layout can change quickly. VLANs do this inside switches; SDN goes further and makes the whole network programmable from a central controller.",
       "children": [
         {
           "id": "vlan",
@@ -277,12 +277,12 @@
         {
           "id": "sdn",
           "title": "SDN",
-          "description": "A massive leap in virtualization beyond simple VLANs. It creates multiple fully virtualized, software-controlled networks on top of a physical network.\nCentralizing all control of the virtualized network gives far greater flexibility to reconfigure the network rapidly.\nA critical part of what makes the cloud work.\nIt provides abstraction for network topology, network flow and network protocols.\nFull name: Software Defined Network.",
+          "description": "A massive leap in virtualization beyond simple VLANs. It creates multiple fully virtualized, software-controlled networks on top of a physical network.\nThe key idea: it separates the control plane (deciding where traffic goes) from the data plane (the switches and routers that forward it), and centralizes control in software. That gives far greater flexibility to reconfigure the network rapidly.\nA critical part of what makes the cloud work.\nIt provides abstraction for network topology, network flow and network protocols.\nFull name: Software Defined Network.",
           "children": [
             {
               "id": "northbound-southbound-apis",
               "title": "Northbound & Southbound APIs",
-              "description": "An SDN is split into three planes, linked by APIs:\n- Application plane: network services such as load balancers and firewalls.\n- Northbound APIs: connect the application plane to the control plane.\n- Control plane: the SDN controller, the central brain of the network.\n- Southbound APIs: connect the control plane to the data plane.\n- Data plane: the switches and routers.",
+              "description": "An SDN is split into three planes, linked by APIs (application programming interfaces: defined ways for software to talk to other software):\n- Application plane: network services such as load balancers and firewalls.\n- Northbound APIs: connect the application plane to the control plane.\n- Control plane: the SDN controller, the central brain of the network.\n- Southbound APIs: connect the control plane to the data plane. OpenFlow is a well-known example.\n- Data plane: the switches and routers.",
               "children": []
             }
           ]
@@ -292,7 +292,7 @@
     {
       "id": "common-commands",
       "title": "Common Commands",
-      "description": "Some of the most common tools used to manage and maintain networks.",
+      "description": "Command-line tools that administrators use to check and troubleshoot networks, and that attackers use for reconnaissance.\nKnow what each one shows: local IP settings (ipconfig), whether a host is reachable (ping), the path packets take (traceroute), who registered a domain or IP address (whois) and DNS records (dig).",
       "children": [
         {
           "id": "ipconfig",
@@ -303,13 +303,13 @@
         {
           "id": "ping",
           "title": "ping",
-          "description": "Tests whether a host on an IP network is reachable. Commonly used to see whether a system is online and responding.",
+          "description": "Tests whether a host on an IP network is reachable. Commonly used to see whether a system is online and responding.\nIt sends ICMP echo request packets and reports the echo replies and their round-trip time. No reply can mean the host is down, or that a firewall blocks ICMP.",
           "children": []
         },
         {
           "id": "traceroute",
           "title": "traceroute",
-          "description": "A network diagnostic tool that shows the route and transit delays of packets across an IP network: each hop on the way to the destination, with its response times.",
+          "description": "A network diagnostic tool that shows the route and transit delays of packets across an IP network: each hop on the way to the destination, with its response times.\nUse it to find where along the path traffic slows down or stops. On Windows the command is tracert.",
           "children": []
         },
         {

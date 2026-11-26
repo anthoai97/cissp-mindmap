@@ -9,7 +9,7 @@
     {
       "id": "bake-in-security",
       "title": "Bake In Security",
-      "description": "Involve security right from the start of every development project, and throughout.\nRetrofitting security later costs much more than building it in from the start.\nSecurity requirements are usually labeled non-functional requirements. When a project is over budget and behind schedule, they are often the first thing management cuts.",
+      "description": "Involve security right from the start of every development project, and throughout.\nRetrofitting security later costs much more than building it in from the start.\nSecurity requirements are usually labeled non-functional requirements: they describe qualities of the system, such as security and performance, rather than features. When a project is over budget and behind schedule, they are often the first thing management cuts.",
       "children": []
     },
     {
@@ -24,7 +24,7 @@
           "children": [
             {
               "id": "plan-mgmt-approval",
-              "title": "Plan + Mgmt. Approval",
+              "title": "Plan + Management Approval",
               "description": "The first step: set out the goals and objectives the project will help the organization achieve, and high-level cost estimates.\nLeadership must sign off before the project proceeds to requirements analysis.",
               "children": []
             },
@@ -53,7 +53,7 @@
                     {
                       "id": "cannot-go-back",
                       "title": "Cannot go back",
-                      "description": "The defining feature of waterfall: the phases run one after another, and a finished phase is never revisited. Water only flows downhill.\nExample: if you find a missed requirement during a 2-year waterfall project, you _____ and redefine the requirements. You finish build, test and release, then include the missed requirement in the next waterfall cycle.\nWaterfall suits projects where no changes are planned.",
+                      "description": "The defining feature of waterfall: the phases run one after another, and you cannot go back to an earlier phase. Water only flows downhill.\nExample: if you find a missed requirement during a 2-year waterfall project, you cannot go back and redefine the requirements. You finish build, test and release, then include the missed requirement in the next waterfall cycle.\nWaterfall suits projects where no changes are planned.",
                       "children": []
                     }
                   ]
@@ -72,7 +72,7 @@
                     {
                       "id": "scrum-master",
                       "title": "Scrum Master",
-                      "description": "An agile role. The _____ is a facilitator.\nHas no real authority over the team and is not a project manager. Acts as a coach to the team, and facilitates communication with the organization to maximize the team's productivity.",
+                      "description": "A role in Scrum, a popular agile framework. The scrum master is a facilitator: remember that word.\nHas no real authority over the team and is not a project manager. Acts as a coach to the team, and facilitates communication with the organization to maximize the team's productivity.",
                       "children": []
                     }
                   ]
@@ -85,13 +85,13 @@
                     {
                       "id": "combine-dev-qa-ops",
                       "title": "Combine Dev, QA & Ops",
-                      "description": "Brings the people who write code, the people who check its quality and the people who run it in production into one process.\nThis greatly shortens the development life cycle, possibly to releasing new code daily.\nIncludes automated practices such as continuous integration and continuous delivery.",
+                      "description": "The core idea of DevOps: Dev (developers, who write code), QA (quality assurance, who test it) and Ops (operations, who run it in production) work together in one process.\nThis greatly shortens the development life cycle, possibly to releasing new code daily.\nRelies on automation such as continuous integration (code changes are merged and automatically tested many times a day) and continuous delivery (tested code is always ready to release).",
                       "children": []
                     },
                     {
                       "id": "secdevops",
-                      "title": "SecDevOps",
-                      "description": "DevOps can seem to conflict with security: practices such as segregation of duties between development and operations are removed on purpose, and many traditional security techniques are too slow for its rapid iterations.\nIntegrating security into DevOps requires:\n- strong engagement between developers and security\n- secure development frameworks\n- automating much of the security testing\n- using traditional techniques, such as penetration testing, only sparingly",
+                      "title": "DevSecOps",
+                      "description": "Building security into DevOps. Also called SecDevOps.\nDevOps can seem to conflict with security: practices such as segregation of duties between development and operations are removed on purpose, and many traditional security techniques are too slow for its rapid iterations.\nIntegrating security into DevOps requires:\n- strong engagement between developers and security\n- secure development frameworks\n- automating much of the security testing\n- using traditional techniques, such as penetration testing, only sparingly",
                       "children": []
                     }
                   ]
@@ -112,7 +112,7 @@
                 {
                   "id": "certification",
                   "title": "Certification",
-                  "description": "Evaluation criteria (covered in Domain 3) are the independent, objective evaluation and measurement of vendor products from a security perspective. They have two major steps.\nThe first step, _____, is the independent, comprehensive technical analysis of a solution or product. It fits under testing in the SDLC.",
+                  "description": "Evaluation criteria (covered in Domain 3) are the independent, objective evaluation and measurement of vendor products from a security perspective. They have two major steps: certification and accreditation.\nCertification is the first step: the independent, comprehensive technical analysis of a solution or product. It fits under testing in the SDLC.\nAccreditation, management's formal sign-off, comes second, at deployment.",
                   "children": []
                 }
               ]
@@ -120,7 +120,7 @@
             {
               "id": "deployment",
               "title": "Deployment",
-              "description": "The final stage of the SDLC: the system is moved into production.",
+              "description": "The final stage of the SDLC: the tested system is released and moved into production, where real users rely on it.\nAccreditation, management's formal approval to run the system, fits here.\nAfter deployment, the system enters the Operation phase of the wider system life cycle.",
               "children": [
                 {
                   "id": "accreditation",
@@ -135,7 +135,7 @@
         {
           "id": "operation",
           "title": "Operation",
-          "description": "The system is in active use for business purposes, after deployment and before it is retired.",
+          "description": "The system is in active use for business purposes, after deployment and before it is retired.\nSecurity work continues throughout: patching, change management, monitoring, and checking that controls still operate effectively.",
           "children": []
         },
         {
@@ -149,24 +149,24 @@
     {
       "id": "maturity-models",
       "title": "Maturity Models",
-      "description": "Useful in software development and operations. They enable repeatable evaluation and benchmarking of processes, using well-defined levels:\n1. Initial (ad hoc): no real processes, barely controlled chaos. Processes are unpredictable, poorly controlled and reactive; success depends on heroic efforts.\n2. Repeatable: basic project management. Processes are characterized for projects, but often reactive.\n3. Defined: standardized processes. Processes are characterized for the organization, and proactive.\n4. Managed: detailed metrics are collected. Processes are measured and controlled.\n5. Optimized: focus on continuous process improvement. An uneconomical and unreachable goal for most organizations.\nTwo well-known examples: SW-CMM is specific to software development, and CMMI covers many types of processes across an organization. Pay particular attention to CMMI: it is widely used, and exam questions on its levels are not uncommon.",
+      "description": "Frameworks that rate how mature an organization's processes are, for repeatable evaluation and benchmarking. The five levels:\n1. Initial (ad hoc): barely controlled chaos. Processes are unpredictable and reactive; success depends on heroic efforts.\n2. Repeatable: basic project management, set up per project, but often reactive.\n3. Defined: standardized processes across the organization, and proactive.\n4. Managed: detailed metrics are collected. Processes are measured and controlled.\n5. Optimizing: focus on continuous process improvement. Uneconomical and unreachable for most organizations.\nThese are the names in SW-CMM, a software-only model. CMMI covers many types of processes and renames two levels: 2 is Managed, 4 is Quantitatively Managed. Pay particular attention to CMMI: exam questions on its levels are not uncommon.",
       "children": []
     },
     {
       "id": "apis",
       "title": "APIs",
-      "description": "The tools and resources that let two applications, such as a client and a server, talk to each other across a network.\nUsed everywhere in development: they make repetitive but complex processes highly reusable with a little code.\nTwo major protocols for creating _____: REST and SOAP.\nFull name: Application Programming Interfaces.",
+      "description": "The tools and resources that let two applications, such as a client and a server, talk to each other across a network.\nUsed everywhere in development: they make repetitive but complex processes highly reusable with a little code.\nTwo major ways to build web APIs: REST (an architectural style) and SOAP (a protocol).\nFull name: Application Programming Interfaces.",
       "children": [
         {
           "id": "rest",
           "title": "REST",
-          "description": "The most commonly used way to build APIs. Lightweight and fast.\nUses plain HTTP requests, often exchanging data as JSON.",
+          "description": "The most commonly used way to build APIs. Lightweight and fast.\nAn architectural style rather than a strict protocol: it uses plain HTTP requests (GET, POST, PUT, DELETE), often exchanging data as JSON.\nFull name: Representational State Transfer.",
           "children": []
         },
         {
           "id": "soap",
           "title": "SOAP",
-          "description": "An XML-based messaging protocol for APIs.\nFar more complex and heavyweight, but provides many more capabilities.\nFull name: Simple Object Access Protocol.",
+          "description": "An XML-based messaging protocol for APIs.\nFar more complex and heavyweight than REST, but provides many more capabilities, such as built-in standards for message security (WS-Security).\nFull name: Simple Object Access Protocol.",
           "children": []
         }
       ]
@@ -198,7 +198,7 @@
         {
           "id": "contracts-slas",
           "title": "Contracts / SLAs",
-          "description": "The binding agreements signed with the supplier, including its measurable service targets.\nThey define the controls the supplier must have in place, and measure how effective those controls are through metrics and reports.",
+          "description": "The binding agreements signed with the supplier of software or services. An SLA sets measurable service targets the supplier must meet.\nThey define the controls the supplier must have in place, and measure how effective those controls are through metrics and reports.\nExample: an SLA might require critical vulnerabilities to be fixed within a set number of days.\nFull name: Service Level Agreements.",
           "children": []
         }
       ]
@@ -211,7 +211,7 @@
         {
           "id": "buffer-overflows",
           "title": "Buffer Overflows",
-          "description": "A program writes more data to a fixed-size block of memory than it can hold, overruns its boundary and overwrites adjacent memory.\nThe risk comes when another program reads and executes the overwritten data.\nDefenses:\n- Parameter (bounds) checking: never write more data than the memory block can hold.\n- Address Space Layout Randomization (ASLR): randomizes where system executables are loaded into memory.",
+          "description": "A program writes more data to a fixed-size block of memory (a buffer) than it can hold, overruns its boundary and overwrites adjacent memory.\nThe danger: the overwritten memory may hold control data, such as where the program jumps next. An attacker can craft the extra data so the program runs the attacker's code, or crashes.\nDefenses:\n- Parameter (bounds) checking: never write more data than the memory block can hold.\n- Address Space Layout Randomization (ASLR): randomizes where programs and their data are placed in memory, so an attacker cannot predict where to jump.",
           "children": []
         },
         {
@@ -223,37 +223,37 @@
         {
           "id": "xss-csrf",
           "title": "XSS / CSRF",
-          "description": "Two web attacks:\n- The first: an attacker injects client-side scripts, usually JavaScript, into web pages that other users view. The victim's browser runs the attacker's code. The stored kind is persistent; the reflected kind is more common. All types target the victim's browser. Input validation protects against them.\n- The second targets a web application instead. It tricks a valid, authenticated user into sending commands to a web application that trusts the user, so the application runs commands from the attacker that it should not run.\nBoth are covered in more detail in the Domain 3 vulnerabilities mind map.",
+          "description": "Two web attacks. Remember: XSS abuses a user's trust in a website; CSRF abuses a website's trust in a user.\n- XSS: an attacker injects client-side scripts, usually JavaScript, into web pages that other users view. The victim's browser runs the attacker's code, so it targets the browser. The stored kind is persistent; the reflected kind is more common. Input validation protects against it.\n- CSRF: targets the web application instead. It tricks a valid, authenticated user into sending commands to an application that trusts the user, so the application runs the attacker's commands.\nBoth are covered in more detail in the Domain 3 vulnerabilities mind map.\nFull names: Cross-Site Scripting; Cross-Site Request Forgery.",
           "children": []
         },
         {
           "id": "covert-channels",
           "title": "Covert Channels",
-          "description": "An unintentional communication path that can disclose confidential information.\nTwo major types: storage and timing. Storage is by far the most common.",
+          "description": "A communication path that was never meant for communication, used to leak information in a way that breaks security policy, for example from a highly classified process to a less classified one.\nTwo major types:\n- Storage: one process writes to a shared resource that another can read, such as whether a file exists or how big it is.\n- Timing: one process signals by changing how long something takes, such as its CPU use, and the other process measures it.",
           "children": []
         },
         {
           "id": "backdoors-trapdoors",
           "title": "Backdoors / Trapdoors",
-          "description": "An intentional, hidden way to access a system that bypasses the normal authentication and encryption controls.\nAn attacker installs one in a system, or a developer hides one in code, to gain unauthorized access to an application or system.",
+          "description": "An intentional, hidden way to access a system that bypasses the normal authentication and encryption controls. Backdoors and trapdoors are two names for the same thing.\nAn attacker installs one in a system, or a developer hides one in code, to gain unauthorized access to an application or system.\nDevelopers also leave them in for maintenance and debugging (maintenance hooks) and forget to remove them.",
           "children": []
         },
         {
           "id": "memory-object-reuse",
           "title": "Memory / Object Reuse",
-          "description": "A vulnerability in how memory and other storage resources are allocated to applications.\nApplication A stores data in _____, then no longer needs it. The _____ is deallocated and reallocated to application B. If A's data is still in _____, B can access it.\nPrevention: the operating system zeroes out _____ before reallocating it to another application.",
+          "description": "A vulnerability in how memory and other storage resources are allocated to applications.\nApplication A stores data in memory, then no longer needs it. The memory is deallocated and reallocated to application B. If A's data is still in memory, B can access it.\nPrevention: the operating system zeroes out memory before reallocating it to another application.",
           "children": []
         },
         {
           "id": "toctou",
           "title": "TOCTOU",
-          "description": "A race condition.\nAn application checks the state of a resource before using it, but the state can change between the check and the use, which invalidates the check. The application can then perform invalid actions.\nAn attacker tries to race in and change the resource (a file, a variable, data in memory) between the check and the use.\nFull name: Time of Check Time of Use.",
+          "description": "A race condition.\nAn application checks the state of a resource before using it, but the state can change between the check and the use, which invalidates the check. The application can then perform invalid actions.\nAn attacker tries to race in and change the resource (a file, a variable, data in memory) between the check and the use.\nExample: a program checks that a user may write to a file. Before it writes, the attacker swaps the file for a link to the password file, so the program overwrites the password file.\nFull name: Time of Check Time of Use.",
           "children": []
         },
         {
           "id": "citizen-developers",
           "title": "Citizen Developers",
-          "description": "Business employees who create applications with new tools that make programming accessible to almost anyone.\nThe risk: people who should not be creating applications do. They are not properly trained developers, so they inevitably write insecure code.",
+          "description": "Business employees who create applications with new tools, such as low-code and no-code platforms, that make programming accessible to almost anyone.\nThe risk: people who should not be creating applications do. They are not properly trained developers, so they inevitably write insecure code.",
           "children": []
         }
       ]
@@ -266,19 +266,19 @@
         {
           "id": "input-validation",
           "title": "Input Validation",
-          "description": "Accepts only properly formed data, so malformed or malicious input is rejected.\nA major exam topic as the way to prevent XSS and SQL injection.\nTwo ways to validate input:\n- Syntactic validation: enforces the syntax or structure of the input.\n- Semantic validation: enforces correct values, for example a start date before the end date.",
+          "description": "Accepts only properly formed data, so malformed or malicious input is rejected.\nA major exam topic as the way to prevent cross-site scripting (XSS) and SQL injection.\nTwo ways to validate input:\n- Syntactic validation: enforces the syntax or structure of the input.\n- Semantic validation: enforces correct values, for example a start date before the end date.",
           "children": []
         },
         {
           "id": "session-management",
           "title": "Session Management",
-          "description": "A session begins when a user is authenticated and authorized to access an application.\nSession management controls whether a session may be created (for example, no more than one session per username), and ends sessions that are not in use with timeouts and screensavers.\nGood session management helps prevent session hijacking.",
+          "description": "A session begins when a user is authenticated and authorized to access an application.\nSession management controls whether a session may be created (for example, no more than one session per username), and ends sessions that are not in use with timeouts and screensavers.\nGood session management helps prevent session hijacking: an attacker stealing or guessing a valid session ID to take over a user's session.",
           "children": []
         },
         {
           "id": "polyinstantiation",
           "title": "Polyinstantiation",
-          "description": "Lets different versions of the same information exist at different classification levels.\nCreates different objects with the same name at the same time, to prevent unauthorized inference.",
+          "description": "Lets different versions of the same information exist at different classification levels, to prevent unauthorized inference: deducing secret information from what you are allowed to see.\nIt creates different objects with the same name at the same time.\nExample: a ship's cargo is Top Secret. A user with only Secret clearance who looks up the ship sees a cover story, such as \"food supplies\". Seeing \"access denied\" instead would reveal that something secret exists.",
           "children": []
         }
       ]

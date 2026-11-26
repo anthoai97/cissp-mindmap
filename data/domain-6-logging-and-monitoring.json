@@ -20,7 +20,7 @@
         {
           "id": "modification",
           "title": "Modification",
-          "description": "Unauthorized _____ of a system, such as unexpected patching.\nAttackers often exploit a vulnerability to break in, install something like a backdoor, then patch the vulnerability behind them. Unauthorized patching of a system may indicate an attacker got in.",
+          "description": "Unauthorized modifications to a system, such as unexpected patches, configuration changes or new software.\nAttackers often exploit a vulnerability to break in, install something like a backdoor, then patch the vulnerability behind them so no other attacker can use it. Unauthorized patching of a system may indicate a breach.",
           "children": []
         },
         {
@@ -34,7 +34,7 @@
     {
       "id": "siem",
       "title": "Security Information and Event Management (SIEM)",
-      "description": "So many devices and systems generate so much log data that finding a problem is like looking for a needle in a haystack. SIEM systems automate many of the logging and monitoring tasks and the analysis.\nThe SIEM process runs from Generation to Disposal.",
+      "description": "A central system that collects log data from across the environment and analyzes it to spot security problems.\nSo many devices and systems generate so much log data that finding a problem is like looking for a needle in a haystack. SIEM systems automate many of the logging and monitoring tasks and the analysis.\nThe SIEM process runs from Generation to Disposal: generation, transmission, collection/aggregation, normalization, analysis, retention and disposal.",
       "children": [
         {
           "id": "generation",
@@ -44,12 +44,12 @@
             {
               "id": "limiting-log-file-size",
               "title": "Limiting log file size",
-              "description": "Network devices such as firewalls, routers and switches can produce a lot of log data but have very limited onboard storage, so the amount of log data they keep must be capped.",
+              "description": "Network devices such as firewalls, routers and switches can produce a lot of log data but have very limited onboard storage, so the amount of log data they keep must be capped.\nTwo common ways: circular overwrite (replace the oldest entries) and clipping levels (log only events above a threshold).",
               "children": [
                 {
                   "id": "circular-overwrite",
                   "title": "Circular Overwrite",
-                  "description": "Set a maximum log file size, for example 10 MB or 10,000 lines.\nWhen the log reaches the maximum, writing wraps around to the top of the file and replaces the oldest entries, until it reaches the maximum again. Rinse and repeat.",
+                  "description": "A way to cap a log by reusing the same space: set a maximum log file size, for example 10 MB or 10,000 lines.\nWhen the log reaches the maximum, writing wraps around to the top of the file and replaces the oldest entries, until it reaches the maximum again. Rinse and repeat.\nTrade-off: the oldest events are lost, so send them to a central log server or SIEM before they are overwritten.",
                   "children": []
                 },
                 {
@@ -84,37 +84,37 @@
         {
           "id": "transmission",
           "title": "Transmission",
-          "description": "When any device generates a log event, send the event data to the SIEM in real time.",
+          "description": "Send each log event from the device that generated it to the SIEM, in real time.\nReal-time transmission lets the SIEM spot problems quickly, and keeps a copy off the device in case an attacker deletes the local logs.",
           "children": []
         },
         {
           "id": "collection-aggregation",
           "title": "Collection / Aggregation",
-          "description": "The SIEM gathers event data from across the environment and combines it in one central system.",
+          "description": "The SIEM gathers event data from across the environment and combines it in one central system.\nWith everything in one place, analysts can search all the logs at once and see related events from different systems side by side.",
           "children": []
         },
         {
           "id": "normalization",
           "title": "Normalization",
-          "description": "The SIEM cleans up event data from disparate devices, so that all the data and variables are comparable.",
+          "description": "The SIEM converts event data from different devices into one common format, so all the data and fields are comparable.\nExample: one device records times in local time and calls the source address src; another records times in UTC and calls it source_ip. Normalization maps both to the same time format and field name.",
           "children": []
         },
         {
           "id": "analysis",
           "title": "Analysis",
-          "description": "The SIEM examines the incoming event data to find the needle in the haystack: errors and anomalies.\nTechniques include event correlation, statistical models and rules.",
+          "description": "The SIEM examines the incoming event data to find the needle in the haystack: errors and anomalies.\nTechniques include:\n- Event correlation: linking related events from different systems, for example many failed logins on a server followed by a successful login from the same IP address\n- Statistical models: flagging activity that differs from the normal baseline\n- Rules: alerting when events match a defined condition",
           "children": []
         },
         {
           "id": "retention",
           "title": "Retention",
-          "description": "The SIEM keeps log event data in long-term storage, for longitudinal analysis and tracking, and to meet contractual or regulatory log retention requirements.",
+          "description": "The SIEM keeps log event data in long-term storage, for longitudinal analysis (spotting trends over months or years) and investigations, and to meet contractual or regulatory log retention requirements.",
           "children": []
         },
         {
           "id": "disposal",
           "title": "Disposal",
-          "description": "When event data no longer needs to be kept, destroy it securely and defensibly.",
+          "description": "When the retention period ends and event data no longer needs to be kept, destroy it securely and defensibly.\nDefensibly means following the documented retention policy, so the organization can show the data was destroyed properly. Never destroy logs that are under a legal hold.",
           "children": []
         }
       ]

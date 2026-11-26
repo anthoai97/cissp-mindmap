@@ -25,23 +25,23 @@
             {
               "id": "database",
               "title": "Database",
-              "description": "The DBMS software controls the database.\nA database contains one or more tables.",
+              "description": "The organized collection of stored data that the DBMS software manages and controls.\nThe DBMS is the software; the database is the data it manages.\nA relational database contains one or more tables, linked to each other through keys.",
               "children": [
                 {
                   "id": "tables",
                   "title": "Tables",
-                  "description": "Tables contain rows and columns of data.",
+                  "description": "The basic structure that holds data in a relational database: rows and columns, like a spreadsheet.\nEach table holds data about one kind of thing, such as students or courses.\nIn relational database terms, a table is called a relation.",
                   "children": [
                     {
                       "id": "rows-tuples-records",
                       "title": "Rows = Tuples / Records",
-                      "description": "The horizontal entries of a table. Each one holds all the data for one item, such as one student.",
+                      "description": "A row is one horizontal entry in a table. Database theory calls a row a tuple, and it is also called a record: three names for the same thing.\nEach row holds all the data for one item, such as one student.\nThe number of rows in a table is its cardinality.",
                       "children": []
                     },
                     {
                       "id": "columns-attributes",
                       "title": "Columns = Attributes",
-                      "description": "The vertical divisions of a table. Each one holds one kind of data for every item, such as a student's last name.",
+                      "description": "A column is one vertical division of a table. Database theory calls a column an attribute: two names for the same thing.\nEach column holds one kind of data for every item, such as every student's last name.\nThe number of columns in a table is its degree.",
                       "children": []
                     },
                     {
@@ -53,7 +53,7 @@
                     {
                       "id": "primary-foreign-keys",
                       "title": "Primary & Foreign Keys",
-                      "description": "How a relational database relates data in one table to data in another table.\n- The first kind: a unique identifier for a specific record (row). For a person, it could be a social insurance number, a passport number or a student ID.\n- The second kind: a column whose values match the unique identifiers in another table. It forms the link, the relationship, to that table.\nExample: a course registration table has a row for each course a student is registered in, and each row holds the student ID, which points to that student's row in the students table. The student ID links students to the courses they are registered in.",
+                      "description": "How a relational database relates data in one table to data in another table.\n- Primary key: a column whose value uniquely identifies each record (row) in its table. For a person, it could be a social insurance number, a passport number or a student ID.\n- Foreign keys: columns in one table whose values match the primary key of another table. They form the link, the relationship, to that table.\nExample: each row of a course registration table holds a student ID, which points to that student's row in the students table, where student ID is the primary key.",
                       "children": []
                     }
                   ]
@@ -65,7 +65,7 @@
         {
           "id": "language-sql",
           "title": "Language (SQL)",
-          "description": "The standard _____ users and processes use to communicate with and control a relational DBMS: to query, insert, update and delete data.\nFull name: Structured Query Language.",
+          "description": "The standard language users and processes use to communicate with and control a relational DBMS: to query, insert, update and delete data.\nFull name: Structured Query Language.",
           "children": []
         },
         {
@@ -77,7 +77,7 @@
         {
           "id": "data",
           "title": "Data",
-          "description": "The final major component: all the data stored in the DBMS.",
+          "description": "The final major component: all the data stored in the DBMS.\nIt is the asset the other components exist to store and serve, and what the security controls protect: it must stay accurate (integrity), confidential and available.",
           "children": []
         }
       ]
@@ -90,7 +90,7 @@
         {
           "id": "concurrency",
           "title": "Concurrency",
-          "description": "Modern high-performance databases usually run many transactions at the same time, in parallel.\nA transaction is a unit of work, usually several operations such as reads, writes and acquiring locks.\nWhen many users or processes run transactions at once, maintaining data integrity is much harder.",
+          "description": "Modern high-performance databases usually run many transactions at the same time, in parallel.\nA transaction is a unit of work, usually several operations such as reads, writes and acquiring locks.\nWhen many users or processes run transactions at once, maintaining data integrity is much harder.\nExample: two clerks sell the last concert seat at the same moment. Without controls such as locks, both sales succeed and the seat is sold twice.",
           "children": []
         },
         {
@@ -102,25 +102,25 @@
         {
           "id": "acid-atomicity",
           "title": "A - Atomicity",
-          "description": "ACID is a standard set of properties that guarantee database transactions are processed reliably. Enforce them to further protect data integrity.\nThis property: a transaction is all or nothing. All its changes take effect, or none do.",
+          "description": "ACID is a standard set of properties that guarantee database transactions are processed reliably. Enforce them to further protect data integrity.\nThis property: a transaction is all or nothing. All its changes take effect, or none do.\nExample: a bank transfer debits one account and credits another. If the system fails after the debit, the whole transaction is rolled back, so money never disappears.",
           "children": []
         },
         {
           "id": "acid-consistency",
           "title": "C - Consistency",
-          "description": "Every transaction moves the database from one valid state to another: updates must obey the database's rules, such as constraints. The rules are enforced.",
+          "description": "One of the four ACID properties that keep database transactions reliable. Every transaction moves the database from one valid state to another: updates must obey the database's rules, such as constraints. The rules are enforced.\nExample: if a rule says an account balance can never be negative, a transaction that would overdraw an account is rejected.",
           "children": []
         },
         {
           "id": "acid-isolation",
           "title": "I - Isolation",
-          "description": "Transactions running at the same time do not interfere with each other: a transaction's changes are invisible to other users until it is complete.",
+          "description": "One of the four ACID properties that keep database transactions reliable. Transactions running at the same time do not interfere with each other: a transaction's changes are invisible to other users until it is complete (committed).\nLocks are one way to enforce it.",
           "children": []
         },
         {
           "id": "acid-durability",
           "title": "D - Durability",
-          "description": "Once a transaction is committed, its changes are permanent and survive system failures such as a crash or power loss.",
+          "description": "One of the four ACID properties that keep database transactions reliable. Once a transaction is committed, its changes are permanent and survive system failures such as a crash or power loss.\nDatabases achieve this by recording committed changes on non-volatile storage, for example in a transaction log.",
           "children": []
         }
       ]

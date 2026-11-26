@@ -26,13 +26,13 @@
         {
           "id": "dmz",
           "title": "DMZ",
-          "description": "A network segment for bastion hosts, the systems that are intentionally reachable by the public over the internet, such as web, mail and FTP servers.\nThese systems are expected to be attacked. If one is compromised inside this segment, the attacker does not have a foothold in the internal network.\nTraffic from this segment into the internal network is severely restricted. It is essentially connected only out to the internet.",
+          "description": "A network segment for bastion hosts, the systems that are intentionally reachable by the public over the internet, such as web, mail and FTP servers.\nThese systems are expected to be attacked. If one is compromised inside this segment, the attacker does not have a foothold in the internal network.\nTraffic from this segment into the internal network is severely restricted. It is essentially connected only out to the internet.\nA DMZ placed between two firewalls is called a screened subnet.\nFull name: Demilitarized Zone.",
           "children": []
         },
         {
           "id": "bastion-host",
           "title": "Bastion Host",
-          "description": "Computers or servers specifically configured to withstand attacks.\nTypically a public-facing server, such as a web server, placed in a DMZ.",
+          "description": "A computer or server hardened to withstand attacks, because it is exposed to an untrusted network such as the internet.\nHardening means removing every service, account and piece of software it does not need, patching it and monitoring it closely.\nTypically a public-facing server, such as a web, mail or FTP server, placed in a DMZ, so that if it is compromised the internal network is not.",
           "children": []
         },
         {
@@ -44,7 +44,7 @@
         {
           "id": "nat-pat",
           "title": "NAT / PAT",
-          "description": "Examples of proxies.\n- NAT: remaps (swaps) one IP address for another by modifying the IP header of packets as they pass through the proxy. Typically an internal, unroutable IP address is remapped to a publicly routable address as a packet goes out to the internet. For returning responses, the proxy changes the destination address from its own IP address back to the internal system's IP address.\n- PAT: the same idea, but many internal systems share one public IP address, and the proxy tells their connections apart by remapping port numbers.\nFull names: Network Address Translation; Port Address Translation.",
+          "description": "Ways a proxy rewrites the addresses in packets, so internal systems with private IP addresses can reach the internet while their real addresses stay hidden.\n- NAT: remaps (swaps) one IP address for another by modifying the IP header of packets as they pass through the proxy. Typically an internal, unroutable IP address is remapped to a publicly routable address as a packet goes out. For returning responses, the proxy swaps its own address back to the internal system's address.\n- PAT: the same idea, but many internal systems share one public IP address, and the proxy tells their connections apart by remapping port numbers.\nFull names: Network Address Translation; Port Address Translation.",
           "children": []
         }
       ]
@@ -57,12 +57,12 @@
         {
           "id": "firewall-types",
           "title": "Types",
-          "description": "Firewalls have evolved a lot over the years and become much smarter about how they inspect traffic and decide what to allow through.\nBe able to compare the core types, so you can choose the right one for a network segment or security requirement.\nMost modern firewalls offer the capabilities of all these types: quick, simple decisions from the packet header, and much deeper analysis of packet contents when needed. You get speed and intelligence where you want them.",
+          "description": "Firewalls have evolved a lot over the years and become much smarter about how they inspect traffic and decide what to allow through.\nThe core types, from fastest and simplest to slowest and smartest: packet filtering, stateful packet filtering, circuit proxy and application. Be able to compare them, so you can choose the right one for a network segment or security requirement.\nMost modern firewalls offer the capabilities of all these types: quick, simple decisions from the packet header, and much deeper analysis of packet contents when needed.",
           "children": [
             {
               "id": "packet-filtering",
               "title": "Packet Filtering",
-              "description": "The oldest and simplest type. Inspects only packet headers: source and destination IP addresses and ports, checked against a set of rules, typically an Access Control List (ACL).\nNot very smart, but extremely efficient: very fast decisions and very low latency, so traffic is barely slowed down.\nOperates at layer 3, the network layer.",
+              "description": "The oldest and simplest type. Inspects only packet headers: source and destination IP addresses and ports, checked against a set of rules, typically an Access Control List (ACL).\nStateless: it judges each packet on its own, with no memory of earlier packets.\nNot very smart, but extremely efficient: very fast decisions and very low latency, so traffic is barely slowed down.\nOperates at layer 3, the network layer.",
               "children": []
             },
             {
@@ -74,7 +74,7 @@
             {
               "id": "circuit-proxy",
               "title": "Circuit Proxy",
-              "description": "Operates at layer 5, the session layer.\nUnderstands what is happening at the session layer, and allows a session to be set up if it complies with predefined rules.",
+              "description": "A firewall that works at layer 5, the session layer: it decides whether a session (connection) between two systems may be set up, based on predefined rules, then relays the traffic for that session.\nIt sits in the middle as a proxy, so the two systems never connect directly.\nOnce a session is approved, it passes the data without inspecting its contents, so it is faster than an application firewall but less smart.\nExample: a SOCKS proxy.",
               "children": []
             },
             {
@@ -90,7 +90,7 @@
     {
       "id": "inspection",
       "title": "Inspection",
-      "description": "The major network monitoring tools, IDS and IPS systems, and other ways to detect suspicious activity on a network.",
+      "description": "Watching network traffic to detect, and sometimes block, suspicious activity.\nCovers the major network monitoring tools, IDS and IPS: where to place them and how they detect attacks. Also covers honeypots and monitoring traffic coming into and leaving the network.",
       "children": [
         {
           "id": "ids",
@@ -107,18 +107,18 @@
         {
           "id": "ids-ips-location",
           "title": "IDS/IPS Location",
-          "description": "The two major places to put an IDS or IPS.",
+          "description": "Where an IDS or IPS is placed decides what it can see. Two major places:\n- On a single host, monitoring only that host: HIDS or HIPS.\n- On a network segment, monitoring all the traffic in that segment: NIDS or NIPS.",
           "children": [
             {
               "id": "host-based",
               "title": "Host Based",
-              "description": "Installed on a specific host, typically a high-value server, and monitors only that host.\nTo monitor several hosts, each one needs its own IDS or IPS installed.",
+              "description": "Software installed on a specific host, typically a high-value server, that monitors only that host: its traffic, and also activity that never crosses the network, such as log entries and file changes.\nTo monitor several hosts, each one needs its own IDS or IPS installed.",
               "children": []
             },
             {
               "id": "network-based",
               "title": "Network Based",
-              "description": "Connected to a network segment, and monitors all the traffic in that segment.\nThere are two ways to connect it to the segment.",
+              "description": "A device connected to a network segment that monitors all the traffic in that segment.\nIt cannot see inside encrypted traffic, or activity that stays on one host.\nThere are two ways to connect it to the segment: in-line, or through a mirror port.",
               "children": [
                 {
                   "id": "in-line",
@@ -129,7 +129,7 @@
                 {
                   "id": "mirror-span-promiscuous",
                   "title": "Mirror, Span, Promiscuous",
-                  "description": "The IDS or IPS is connected to a switch port that is configured as a mirror, span or promiscuous port.\nBy default, a switch forwards packets only to the intended system, so the IDS or IPS would not see most of the traffic. With a mirror port, all packets going through the switch are copied to the IDS or IPS, so it can monitor everything.\nIDSs are more commonly installed this way.",
+                  "description": "The IDS or IPS gets a copy of the traffic instead of sitting in its path.\nBy default, a switch forwards packets only to the intended system, so a device plugged into it would see little. A port configured as a mirror port (Cisco calls it a SPAN port: Switched Port Analyzer) copies all packets going through the switch to the IDS or IPS. Its network card runs in promiscuous mode: it accepts every packet, not just those addressed to it.\nIDSs are more commonly installed this way. If the device fails, traffic keeps flowing, but it cannot block traffic as easily as an in-line device.",
                   "children": []
                 }
               ]
@@ -144,7 +144,7 @@
             {
               "id": "pattern",
               "title": "Pattern",
-              "description": "Pattern matching: the IDS or IPS is programmed to look for a specific pattern, such as a specific type of network attack, and alerts or blocks when it detects it.\nFast and efficient, but it can only detect what it has been programmed to detect.",
+              "description": "Pattern matching: the IDS or IPS is programmed to look for a specific pattern, such as a specific type of network attack, and alerts or blocks when it detects it.\nFast and efficient, but it can only detect what it has been programmed to detect, so it misses new (zero-day) attacks.",
               "children": [
                 {
                   "id": "signature-analysis",
@@ -157,7 +157,7 @@
             {
               "id": "anomaly",
               "title": "Anomaly",
-              "description": "Does not rely on signatures. It addresses the weakness of pattern matching, which can only detect what it has been programmed to detect.\nThe IDS or IPS learns what normal looks like (it establishes a baseline), then looks for behavior that falls outside the accepted model.\nThere are four major ways to spot such deviations.",
+              "description": "Does not rely on signatures. It addresses the weakness of pattern matching, which can only detect what it has been programmed to detect.\nThe IDS or IPS learns what normal looks like (it establishes a baseline), then looks for behavior that falls outside the accepted model.\nIt can catch new attacks, but tends to raise more false alarms, because unusual is not always malicious.\nFour major ways to spot such deviations: stateful matching, statistical, protocol and traffic.",
               "children": [
                 {
                   "id": "stateful-matching",
@@ -168,19 +168,19 @@
                 {
                   "id": "statistical",
                   "title": "Statistical",
-                  "description": "Compares traffic to typical, known or predicted traffic profiles, looking for statistically significant deviations from the norm.",
+                  "description": "Compares traffic to typical, known or predicted traffic profiles, built from past measurements, and alerts on statistically significant deviations from the norm.\nExample: a workstation that normally talks to a handful of servers suddenly connects to hundreds of different hosts a minute.",
                   "children": []
                 },
                 {
                   "id": "protocol",
                   "title": "Protocol",
-                  "description": "Detects anomalies based on the network protocols in use. Certain protocols are defined as allowed, and any other protocol is an anomaly.\nExample: an organization allows only SFTP. FTP traffic, or especially TFTP traffic, is an anomaly.",
+                  "description": "Detects anomalies based on the network protocols in use. Certain protocols are defined as allowed, and any other protocol is an anomaly.\nExample: an organization allows only SFTP. FTP traffic, or especially TFTP (Trivial FTP, which has no authentication), is an anomaly.",
                   "children": []
                 },
                 {
                   "id": "traffic",
                   "title": "Traffic",
-                  "description": "Identifies anomalies in the expected pattern and behavior of network traffic sent within a session, such as an unusual volume or an unusual time of day.",
+                  "description": "Identifies anomalies in the expected pattern and behavior of network traffic sent within a session, such as an unusual volume or an unusual time of day.\nExample: a workstation that normally sends little data suddenly uploads gigabytes to the internet at 3 a.m.",
                   "children": []
                 }
               ]
@@ -202,13 +202,13 @@
         {
           "id": "honeypots-honeynets",
           "title": "Honeypots & honeynets",
-          "description": "A decoy system that looks as close as possible to a real system, such as a file server, print server, database or industrial control system. But it is not a real system used by employees or clients.\nIt is carefully monitored. Anyone trying to connect to and use it is a very good sign that a threat actor is in the network, exploring for systems to compromise.\nOne decoy is a single system; a whole network of decoys can also be built.\nA good way to detect Advanced Persistent Threats.",
+          "description": "A decoy system that looks as close as possible to a real system, such as a file server, database or industrial control system, but is not used by employees or clients.\nIt is carefully monitored. Anyone connecting to it is a very good sign that a threat actor is in the network, exploring for systems to compromise. A good way to detect Advanced Persistent Threats.\nA honeypot is one decoy system; a honeynet is a whole network of them.\nLegal point: enticement (leaving it open to attract attackers) is acceptable; entrapment (persuading someone to commit a crime they otherwise would not) is not.",
           "children": []
         },
         {
           "id": "ingress-vs-egress",
           "title": "Ingress vs. Egress",
-          "description": "Monitoring the traffic coming into a network, for example from the internet, and the traffic leaving it.\nOrganizations often detect a breach by watching outbound traffic. Traffic going out to a known bad IP address is a good sign that malware has infected a company system and is calling home.",
+          "description": "Monitoring traffic in both directions: ingress is traffic coming into a network, for example from the internet; egress is traffic leaving it.\nOrganizations often detect a breach by watching egress traffic. Traffic going out to a known bad IP address is a good sign that malware has infected a company system and is calling home.",
           "children": []
         }
       ]

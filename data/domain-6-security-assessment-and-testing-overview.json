@@ -50,7 +50,7 @@
         {
           "id": "system",
           "title": "System",
-          "description": "Once all units are complete and integration testing is done, test the whole system.",
+          "description": "Once all units are complete and integration testing is done, test the whole system end to end, to check it meets its requirements.",
           "children": []
         }
       ]
@@ -87,13 +87,13 @@
             {
               "id": "static",
               "title": "Static",
-              "description": "Testing a system that is not running, by looking at the code.",
+              "description": "Testing a system that is not running, by examining its source code, through manual code review or automated static analysis tools.\nFinds flaws early, before the code is ever run, but cannot see problems that only show up at runtime.",
               "children": []
             },
             {
               "id": "dynamic",
               "title": "Dynamic",
-              "description": "Testing a system while the software is running.",
+              "description": "Testing a system while the software is running, by giving it input and watching how it behaves.\nExample: probing a running web application for errors and vulnerabilities. Catches problems that only appear at runtime, which static testing cannot see.",
               "children": []
             },
             {
@@ -104,13 +104,13 @@
                 {
                   "id": "mutation",
                   "title": "Mutation",
-                  "description": "Often called dumb fuzzers.\nThey have no understanding of the input data or its structure. They take existing input data to a system and randomly alter it.",
+                  "description": "Mutation fuzzing, often called dumb fuzzing.\nThe fuzzer has no understanding of the input data or its structure. It takes existing valid input to a system and randomly alters it.\nExample: take a valid image file, flip random bytes, and feed it to an image viewer to see whether it crashes.",
                   "children": []
                 },
                 {
                   "id": "generation",
                   "title": "Generation",
-                  "description": "Often called intelligent fuzzers.\nThey have a basic understanding of the type and structure of input the system expects, so they can create new chaotic input from scratch.",
+                  "description": "Generation fuzzing, often called intelligent fuzzing.\nThe fuzzer has a basic understanding of the type and structure of input the system expects, so it creates new chaotic input from scratch.\nExample: build malformed network messages from a model of the protocol, valid enough to get past basic checks.",
                   "children": []
                 }
               ]
@@ -125,13 +125,13 @@
             {
               "id": "white",
               "title": "White",
-              "description": "The tester can see the source code and uses it for testing.",
+              "description": "White box testing: the tester can see the source code and uses it for testing.\nExample: reading the code to find hidden logic flaws or hard-coded passwords.",
               "children": []
             },
             {
               "id": "black",
               "title": "Black",
-              "description": "The tester cannot see the source code. They test only the running application, and its internal workings are hidden from them.",
+              "description": "Black box testing: the tester cannot see the source code. They test only the running application, and its internal workings are hidden from them.\nExample: trying inputs on a web application and watching how it responds, as an outside user would.",
               "children": []
             }
           ]
@@ -168,7 +168,7 @@
             {
               "id": "state-based-analysis",
               "title": "State-based analysis",
-              "description": "Tests software that can exist in different abstract conditions, and the transitions between them.\nParticularly useful for GUIs and communication protocols such as TCP.",
+              "description": "Tests software that moves between different states, and the transitions between them, including transitions that should not be allowed.\nExample: a TCP connection moves through states such as listening, established and closed. Test each state and each change between them.\nParticularly useful for GUIs and communication protocols such as TCP.",
               "children": []
             }
           ]
@@ -181,13 +181,13 @@
             {
               "id": "boundary-value-analysis",
               "title": "Boundary Value Analysis",
-              "description": "Find where the behavior changes, then focus testing on either side of each change point.\nFormal definition: test cases cover the extreme ends of the input values.\nPassword example: test 7 and 8 characters, and 16 and 17 characters.",
+              "description": "Find where the behavior changes, then focus testing on either side of each change point.\nFormal definition: test cases cover the extreme ends of the input values.\nPassword example (8 to 16 characters allowed): test 7 and 8 characters, and 16 and 17 characters.",
               "children": []
             },
             {
               "id": "equivalence-partitioning",
               "title": "Equivalence Partitioning",
-              "description": "Divide the inputs into groups that the system handles the same way, then write test cases to cover each group.\nPassword example: identify the three groups (7 or fewer, 8 to 16, 17 or more) and test within each one.",
+              "description": "Divide the inputs into groups that the system handles the same way, then write test cases to cover each group.\nPassword example (8 to 16 characters allowed): identify the three groups (7 or fewer, 8 to 16, 17 or more) and test one value within each.",
               "children": []
             }
           ]
@@ -195,7 +195,7 @@
         {
           "id": "operational",
           "title": "Operational",
-          "description": "Testing systems that are deployed and in production.",
+          "description": "Testing systems that are deployed and in production.\nIt checks that a live system keeps working as expected under real conditions, such as real user load or after a change.",
           "children": [
             {
               "id": "real-user-monitoring",
@@ -222,12 +222,12 @@
     {
       "id": "testers-assessors",
       "title": "Testers / Assessors",
-      "description": "Who can perform the testing.",
+      "description": "Who can perform the testing: the organization's own staff (internal), an outside tester (external), or an independent auditor that customers rely on to assess a service provider (third-party).\nThe more independent the tester, the more objective the results.",
       "children": [
         {
           "id": "internal",
           "title": "Internal",
-          "description": "A company's own employees test the company's own software.",
+          "description": "A company's own employees test the company's own software.\nThey know the systems well and cost less, but are less independent than an outside tester.",
           "children": []
         },
         {
@@ -239,23 +239,23 @@
         {
           "id": "third-party",
           "title": "Third-Party",
-          "description": "The customer relies on an independent _____ auditor to assess its service provider.\nThese audits often produce SOC (System and Organization Controls, formerly Service Organization Controls) reports.\nAs security professionals, we want SOC 2 Type 2 reports.",
+          "description": "An independent auditor assesses a service provider's controls, and customers rely on the auditor's report instead of auditing the provider themselves.\nThree parties are involved: the customer, the service provider, and an independent third-party auditor.\nThese audits often produce SOC (System and Organization Controls, formerly Service Organization Controls) reports.\nAs security professionals, we want SOC 2 Type 2 reports.",
           "children": [
             {
               "id": "soc-1",
               "title": "SOC 1",
-              "description": "Focuses on financial reporting risks.\nNot very interesting to security professionals.\nLike SOC 2, comes as a Type 1 or Type 2 report.",
+              "description": "A SOC report on a service provider's controls that affect its customers' financial reporting.\nUsed mainly by the customers' financial auditors. Not very interesting to security professionals.\nLike SOC 2, comes as a Type 1 or Type 2 report.\nFull name: System and Organization Controls 1.",
               "children": []
             },
             {
               "id": "soc-2",
               "title": "SOC 2",
-              "description": "Focuses on the 5 trust principles:\n- Security\n- Availability\n- Confidentiality\n- Processing Integrity\n- Privacy\nDefinitely of interest to security professionals.\nSOC 1 and SOC 2 reports both come in two types: Type 1 and Type 2.",
+              "description": "A SOC report on a service provider's controls for the 5 trust principles (now called the Trust Services Criteria):\n- Security\n- Availability\n- Confidentiality\n- Processing Integrity\n- Privacy\nDefinitely of interest to security professionals. Restricted to customers and their auditors, unlike the public SOC 3.\nSOC 1 and SOC 2 reports both come in two types: Type 1 and Type 2.\nFull name: System and Organization Controls 2.",
               "children": [
                 {
                   "id": "type-1",
                   "title": "Type 1",
-                  "description": "Applies to SOC 1 and SOC 2 reports.\nLooks at the design of a control at a point in time. Essentially reviewing some paperwork on a Monday.",
+                  "description": "Applies to SOC 1 and SOC 2 reports.\nThe auditor checks only whether a control is properly designed, as of a single date, like reviewing the paperwork on one Monday.\nIt gives no evidence that the control actually worked over time.",
                   "children": []
                 },
                 {
@@ -269,7 +269,7 @@
             {
               "id": "soc-3",
               "title": "SOC 3",
-              "description": "A summarized and sanitized version of a SOC 2 report, for public distribution.\nBasically a marketing tool.",
+              "description": "A summarized and sanitized version of a SOC 2 report, for public distribution, for example on the provider's website.\nIt leaves out the detailed test results, so it is basically a marketing tool.\nFull name: System and Organization Controls 3.",
               "children": []
             }
           ]
@@ -288,13 +288,13 @@
             {
               "id": "audit-committee",
               "title": "Audit Committee",
-              "description": "Members of the board and senior stakeholders who oversee the audit program.",
+              "description": "Members of the board and senior stakeholders who oversee the audit program.\nThey make sure audits are independent and that findings reach the board directly, instead of being filtered by the managers being audited.",
               "children": []
             },
             {
               "id": "security-officer",
               "title": "Security Officer",
-              "description": "Advises on the security-related risks to evaluate in the audit program.",
+              "description": "Advises on the security-related risks to evaluate in the audit program.\nUsually the CISO or another security lead: they know where the organization's biggest security risks are, so they help decide what the audits should cover.",
               "children": []
             },
             {
@@ -306,13 +306,13 @@
             {
               "id": "internal-auditors",
               "title": "Internal Auditors",
-              "description": "Company employees who provide assurance that corporate controls are operating effectively.",
+              "description": "Company employees who provide assurance that corporate controls are operating effectively.\nThey know the business well and can audit continuously, but because they work for the company they are less independent than external auditors.",
               "children": []
             },
             {
               "id": "external-auditors",
               "title": "External Auditors",
-              "description": "Provide unbiased, independent assurance, because they are independent of the entity being audited.",
+              "description": "Auditors from an outside firm, independent of the entity being audited, so they provide unbiased, independent assurance.\nContrast: internal auditors are employees of the company, so they are less independent.",
               "children": []
             }
           ]
@@ -333,13 +333,13 @@
         {
           "id": "kpis",
           "title": "KPIs",
-          "description": "Backward-looking metrics.\nThey show whether performance targets were achieved.\nFull name: Key Performance Indicators.",
+          "description": "Backward-looking metrics.\nThey show whether performance targets were achieved.\nExample: 98% of critical patches were applied within the target time last quarter.\nFull name: Key Performance Indicators.",
           "children": []
         },
         {
           "id": "kris",
           "title": "KRIs",
-          "description": "Forward-looking metrics.\nThey show the level of exposure to operational risk, and help monitor potential future shifts in risk conditions or new emerging risks.\nFull name: Key Risk Indicators.",
+          "description": "Forward-looking metrics.\nThey show the level of exposure to operational risk, and help monitor potential future shifts in risk conditions or new emerging risks.\nExample: a rising number of unpatched critical vulnerabilities warns that risk is growing.\nFull name: Key Risk Indicators.",
           "children": []
         }
       ]

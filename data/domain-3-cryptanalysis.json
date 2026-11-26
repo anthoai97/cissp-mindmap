@@ -44,7 +44,7 @@
         {
           "id": "linear-differential",
           "title": "Linear & Differential",
-          "description": "Advanced statistical techniques, used mainly against block ciphers, to deduce the key.\n- The first builds simple equations that approximate how the cipher relates plaintext, ciphertext and key bits, using many known plaintext and ciphertext pairs.\n- The second studies how chosen changes in the plaintext affect the changes in the resulting ciphertext, using chosen plaintext pairs.",
+          "description": "Advanced statistical techniques, used mainly against block ciphers, to deduce the key.\n- Linear cryptanalysis builds simple equations that approximate how the cipher relates plaintext, ciphertext and key bits, using many known plaintext and ciphertext pairs.\n- Differential cryptanalysis studies how chosen changes in the plaintext affect the changes in the resulting ciphertext, using chosen plaintext pairs.",
           "children": []
         },
         {
@@ -58,24 +58,24 @@
     {
       "id": "cryptographic-attacks",
       "title": "Cryptographic Attacks",
-      "description": "Not focused only on deducing the key. Some are, and some are not.",
+      "description": "The other major type of cryptanalysis, besides cryptanalytic attacks (which always aim to deduce the key): attacks on everything around the algorithm, such as protocols, implementations, the systems running the crypto, and the people who hold the keys.\nNot focused only on deducing the key. Some are, such as side channel and rubber hose attacks. Others get around it, such as replay attacks that re-send captured messages without ever reading them.",
       "children": [
         {
           "id": "man-in-the-middle",
           "title": "Man-in-the-middle",
-          "description": "The attacker places themselves in the middle of a conversation.\nThey can eavesdrop on the communications sent back and forth, and possibly alter or decipher them.",
+          "description": "The attacker places themselves in the middle of a conversation.\nThey can eavesdrop on the communications sent back and forth, and possibly alter or decipher them.\nDefense: strong mutual authentication, such as certificates, so each side can prove who the other is.",
           "children": []
         },
         {
           "id": "replay",
           "title": "Replay",
-          "description": "A form of man-in-the-middle attack. The attacker eavesdrops and intercepts data, such as an authentication message or a transaction.\nThe attacker may not be able to decipher the data, but can replay (re-send) it later to their advantage. Example: re-send captured login data later to masquerade as the user and gain unauthorized access.",
+          "description": "A form of man-in-the-middle attack. The attacker eavesdrops and intercepts data, such as an authentication message or a transaction.\nThe attacker may not be able to decipher the data, but can replay (re-send) it later to their advantage. Example: re-send captured login data later to masquerade as the user and gain unauthorized access.\nDefense: timestamps, nonces (numbers used only once) or sequence numbers, so the receiver rejects old messages.",
           "children": []
         },
         {
           "id": "pass-the-hash",
           "title": "Pass the Hash",
-          "description": "A type of replay attack: the attacker captures a hashed password and re-sends it later to authenticate as the user.\nRemember: pass the hash is a type of replay attack, and replay is a type of man-in-the-middle attack.",
+          "description": "A type of replay attack: the attacker captures a hashed password and re-sends it later to authenticate as the user, without ever cracking it.\nIt works where a system accepts the hash itself as proof of identity, as older Windows authentication (NTLM) does.\nRemember: pass the hash is a type of replay attack, and replay is a type of man-in-the-middle attack.",
           "children": []
         },
         {
@@ -87,30 +87,30 @@
         {
           "id": "implementation",
           "title": "Implementation",
-          "description": "Targets weaknesses in how an algorithm, cryptosystem, protocol or application has been built and deployed in practice, rather than in the underlying math.\nExam example: WEP (Wired Equivalent Privacy), which uses the RC4 algorithm to secure wireless traffic. WEP uses RC4 terribly: among other issues, its initialization vectors are too short and partly static. WEP is badly broken and should never be used.",
+          "description": "Targets weaknesses in how an algorithm, cryptosystem, protocol or application has been built and deployed in practice, rather than in the underlying math.\nExam example: WEP (Wired Equivalent Privacy), which uses the RC4 algorithm to secure wireless traffic. WEP uses RC4 terribly: among other issues, its initialization vectors (a value combined with the key for each packet) are only 24 bits, so they repeat, and its keys are static. WEP is badly broken and should never be used.",
           "children": []
         },
         {
           "id": "side-channel",
           "title": "Side Channel",
-          "description": "Any attack that gathers sensitive information by carefully monitoring a system while it performs cryptographic tasks.",
+          "description": "Any attack that gathers sensitive information, such as the key, by carefully monitoring a system while it performs cryptographic tasks.\nIt does not attack the math. It watches physical side effects: how much power the system uses, how long operations take, and what electromagnetic radiation it gives off.",
           "children": [
             {
               "id": "power",
               "title": "Power",
-              "description": "Measure how much power certain calculations consume.",
+              "description": "A side channel attack that measures how much power a device consumes while it performs cryptographic calculations.\nDifferent key bits make the device do slightly different work, which draws different amounts of power, so the readings can reveal the key.\nClassic target: smart cards.",
               "children": []
             },
             {
               "id": "timing",
               "title": "Timing",
-              "description": "Measure how long certain operations take.",
+              "description": "A side channel attack that measures how long certain cryptographic operations take.\nAn operation can take slightly more or less time depending on the key or data, so precise measurements can reveal the key.\nDefense: code that always takes the same time, whatever the input.",
               "children": []
             },
             {
               "id": "radiation-emissions",
               "title": "Radiation Emissions",
-              "description": "Closely monitor the electromagnetic waves that the system emanates.",
+              "description": "A side channel attack that closely monitors the electromagnetic waves a system emanates while it processes data, and analyzes them to recover keys or data, sometimes from a distance.\nDefense: shielding that blocks them, such as equipment built to the TEMPEST standards or a Faraday cage.",
               "children": []
             }
           ]
@@ -124,30 +124,30 @@
         {
           "id": "rainbow-tables",
           "title": "Rainbow Tables",
-          "description": "An extension of password dictionaries.\nPasswords should never be stored in plaintext; store their hash values instead. Hashing is one-way, so an attacker who steals a database of hashes cannot reverse them. But the attacker can hash a likely password, such as 123456, and compare it with the stored hashes: a match reveals the password.\nThis attack uses a giant database of the most common passwords and their pre-computed hash values.\nDefense: salt and pepper.",
+          "description": "An extension of password dictionaries, used against stolen password hashes.\nSystems store password hashes, not passwords. Hashing is one-way, so hashes cannot be reversed. But an attacker can hash a likely password, such as 123456, and compare: a match reveals the password.\nThis attack uses a giant database of common passwords and their pre-computed hash values, so the attacker just looks up each stolen hash.\nDefense: salt (a random value, different for each user, added to the password before hashing) and pepper (a secret value added to every password, kept outside the database). Salting makes pre-computed tables useless.",
           "children": []
         },
         {
           "id": "birthday-attack",
           "title": "Birthday Attack",
-          "description": "Exploits a surprising result of probability theory: in a group of just 23 people, there is a better than even chance that two of them share the same date of birth. In the same way, two inputs with the same hash turn up far sooner than you would expect.\nAssociate this attack with finding collisions in hashing algorithms.",
+          "description": "Exploits a surprising result of probability theory: in a group of just 23 people, there is a better than even chance that two of them share the same date of birth. In the same way, two inputs with the same hash turn up far sooner than you would expect.\nAssociate this attack with finding collisions (two inputs with the same hash) in hashing algorithms. Defense: use a hash with a longer output.",
           "children": []
         },
         {
           "id": "social-engineering",
           "title": "Social Engineering",
-          "description": "Attack the weakest link in any system: people.",
+          "description": "Attack the weakest link in any system: people.\nInstead of breaking strong cryptography, get the key from someone who has it: by tricking them, bribing them (purchase key) or forcing them (rubber hose).",
           "children": [
             {
               "id": "purchase-key",
               "title": "Purchase Key",
-              "description": "Often the easiest way to get a very secure key is to bribe someone for it.",
+              "description": "A social engineering attack: bribe someone who has access to a key, such as an insider, to hand it over.\nOften the easiest way to get a very secure key: paying a person is cheaper than breaking strong encryption.",
               "children": []
             },
             {
               "id": "rubber-hose",
               "title": "Rubber Hose",
-              "description": "If the carrot (bribery) does not work, use the stick: torture someone for the key. This is rubber hose cryptanalysis.",
+              "description": "If the carrot (bribery) does not work, use the stick: threaten or torture someone until they hand over the key. This is rubber hose cryptanalysis.\nNo encryption is strong enough if the person holding the key can be coerced.",
               "children": []
             }
           ]

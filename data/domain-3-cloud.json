@@ -9,12 +9,12 @@
     {
       "id": "characteristics",
       "title": "Characteristics",
-      "description": "Cloud is many different things to different people, so it is hard to define simply. Instead, the industry defines a set of characteristics: if a service has them, it is probably cloud.\nThere are five.",
+      "description": "Cloud is many different things to different people, so it is hard to define simply. Instead, the industry defines a set of characteristics: if a service has them, it is probably cloud.\nThere are five: on-demand self service, broad network access, resource pooling, rapid elasticity and measured service.\nThey come from the US NIST definition of cloud computing (SP 800-145).",
       "children": [
         {
           "id": "on-demand-self-service",
           "title": "On-Demand Self Service",
-          "description": "Users request services, and the provider's software provisions them automatically, usually within milliseconds or seconds.\nA huge shift from the old way: a 17-page form, approval in triplicate, then a 4 to 6 month wait for a new server.\nGreat for innovating, experimenting and failing fast. The dark side is shadow IT.",
+          "description": "Users request services, and the provider's software provisions them automatically, with no person at the provider involved, usually within milliseconds or seconds.\nA huge shift from the old way: a 17-page form, approval in triplicate, then a 4 to 6 month wait for a new server.\nGreat for innovating, experimenting and failing fast. The dark side is shadow IT: staff sign up for cloud services that IT and security do not know about, so nobody manages or protects them.",
           "children": []
         },
         {
@@ -51,19 +51,19 @@
         {
           "id": "iaas",
           "title": "IaaS",
-          "description": "Customers deploy virtualized servers, appliances, storage and networking components.\nA customer can recreate an entire physical data center as virtual components: virtual firewalls, virtual routers, virtual servers and so on.",
+          "description": "Customers deploy virtualized servers, appliances, storage and networking components on the provider's infrastructure.\nA customer can recreate an entire physical data center as virtual components: virtual firewalls, virtual routers, virtual servers and so on.\nOf the three models, the customer manages the most: operating systems, applications and data. The provider manages the physical hardware and the virtualization layer.\nFull name: Infrastructure as a Service.",
           "children": []
         },
         {
           "id": "paas",
           "title": "PaaS",
-          "description": "Services and functionality for customers to develop and deploy their own custom applications, without worrying about the underlying servers, network and storage.",
+          "description": "Services and functionality for customers to develop and deploy their own custom applications, without worrying about the underlying servers, network and storage.\nThe provider manages the hardware, operating systems and development platform, such as runtimes and databases. The customer manages its own application code and data.\nFull name: Platform as a Service.",
           "children": []
         },
         {
           "id": "saas",
           "title": "SaaS",
-          "description": "The customer rents access to a complete application hosted in the cloud, and simply uses it.",
+          "description": "The customer rents access to a complete application hosted in the cloud, and simply uses it, usually through a web browser.\nExample: web email, or an online customer relationship management system.\nThe provider manages almost everything. The customer still manages its data, its users and their access.\nFull name: Software as a Service.",
           "children": []
         }
       ]
@@ -71,7 +71,7 @@
     {
       "id": "deployment-models",
       "title": "Deployment Models",
-      "description": "The major cloud deployment models: public, private, community and hybrid.",
+      "description": "Who a cloud's infrastructure is built for, and who shares it. The four models are public, private, community and hybrid.\nThe choice trades cost against control: the more widely the infrastructure is shared, the cheaper it is, but the less control and isolation each customer gets.",
       "children": [
         {
           "id": "public",
@@ -107,12 +107,12 @@
         {
           "id": "virtual-machine",
           "title": "Virtual Machine",
-          "description": "An operating system and some applications running on a layer of abstraction, instead of directly on the physical hardware.\nThe physical server (CPU, RAM, network interface card and so on) is called the compute node. Several of them can run at the same time on one compute node.\nOn the exam, _____ may also be called instances or guests.",
+          "description": "An operating system and some applications running on a layer of abstraction, instead of directly on the physical hardware.\nThe physical server (CPU, RAM, network interface card and so on) is called the compute node. Several VMs can run at the same time on one compute node.\nOn the exam, virtual machines may also be called instances or guests.",
           "children": [
             {
               "id": "hypervisor",
               "title": "Hypervisor",
-              "description": "The software that provides the layer of abstraction between the hardware and the operating systems. Also called a VM monitor.\nAn operating system expects total control of the hardware, so two cannot normally share it. The _____ is a 'giant liar': it simulates the hardware for each OS, so each OS thinks it controls the hardware but really controls virtual hardware.\nKnow the difference between Type 1 (bare metal, runs directly on the hardware) and Type 2 (hosted, runs on top of an operating system) _____. Type 1 is more secure and efficient.",
+              "description": "The software that provides the layer of abstraction between the hardware and the operating systems. Also called a virtual machine monitor.\nAn operating system expects total control of the hardware, so two cannot normally share it. The hypervisor is a 'giant liar': it simulates the hardware for each OS, so each OS thinks it controls the hardware but really controls virtual hardware.\nKnow the difference between Type 1 (bare metal, runs directly on the hardware) and Type 2 (hosted, runs on top of an operating system) hypervisors. Type 1 is more secure and efficient.",
               "children": []
             }
           ]
@@ -125,7 +125,7 @@
             {
               "id": "container-engine",
               "title": "Container Engine",
-              "description": "Containers also run on a layer of abstraction. The difference is where the layer sits:\n- Virtual machines: between the hardware and the operating system.\n- Containers: between the operating system and the containers.",
+              "description": "The software layer that runs containers, such as Docker. It sits on top of the host operating system and lets many containers share that operating system's kernel (its core).\nContainers also run on a layer of abstraction. The difference is where the layer sits:\n- Virtual machines: the hypervisor sits between the hardware and the operating system.\n- Containers: the container engine sits between the operating system and the containers.\nContainers do not each need a full operating system, so they are lighter and start faster than virtual machines.",
               "children": []
             }
           ]
@@ -165,7 +165,7 @@
         {
           "id": "cloud-identity-cloud",
           "title": "Cloud",
-          "description": "An identity created and managed solely in the cloud.",
+          "description": "An identity that exists only in the cloud service: created and managed there, with no matching local account.\nExample: an account created directly in a SaaS application, with its own username and password.\nSimple, but it is one more set of credentials for users to remember and administrators to manage.",
           "children": []
         },
         {
@@ -183,7 +183,7 @@
         {
           "id": "federated",
           "title": "Federated",
-          "description": "One identity that gives the user access to both local and cloud-based services through federated access.",
+          "description": "One identity, kept in the organization's identity provider, that both local and cloud-based services trust.\nThe user signs in once with the organization, and the cloud service accepts that proof of identity through a trust protocol such as SAML. There is no separate cloud account or password.\nContrast: linked and synced identities are two accounts.",
           "children": []
         }
       ]
@@ -196,25 +196,25 @@
         {
           "id": "accountable",
           "title": "Accountable",
-          "description": "Ultimate ownership, answerability, blameworthiness and liability for an asset. The _____ person is the owner of the asset.\nAssign this to only one person per asset: the throat that gets choked if something goes wrong.\nIt CANNOT be delegated. The _____ person sets the policies and requirements for protecting the asset, and delegates the work to others.",
+          "description": "Ultimate ownership, answerability, blameworthiness and liability for an asset. The accountable person is the owner of the asset.\nAssign accountability to only one person per asset: the throat that gets choked if something goes wrong.\nAccountability CANNOT be delegated. The accountable person sets the policies and requirements for protecting the asset, and delegates the responsibilities to others.",
           "children": []
         },
         {
           "id": "responsible",
           "title": "Responsible",
-          "description": "The doers: the person or people in charge of meeting the requirements set by the accountable person.\nMultiple people can be _____, and this duty can be delegated.",
+          "description": "The doers: the person or people in charge of meeting the requirements set by the accountable person.\nMultiple people can be responsible, and responsibility can be delegated.",
           "children": []
         },
         {
           "id": "cloud-consumer",
           "title": "Cloud Consumer",
-          "description": "The customer: the person or organization using cloud services.",
+          "description": "The customer: the person or organization using cloud services.\nThe customer stays accountable for its data even when a provider stores and processes it. The data owners (controllers) are people inside the customer organization.",
           "children": []
         },
         {
           "id": "owner-controller",
           "title": "Owner / Controller",
-          "description": "People within the cloud consumer who are ultimately answerable for any data stored in the cloud. Also called data _____.\nThey are accountable for protecting the data they store and process in the cloud, and they stay accountable even when they outsource the data to a cloud provider.",
+          "description": "People within the cloud consumer who are ultimately answerable for any data stored in the cloud. Also called data controllers.\nThey are accountable for protecting the data they store and process in the cloud, and they stay accountable even when they outsource the data to a cloud provider.",
           "children": []
         },
         {
@@ -226,7 +226,7 @@
         {
           "id": "cloud-broker",
           "title": "Cloud Broker",
-          "description": "Middlemen between the consumer and the cloud service provider.\nThey do aggregation, arbitrage and intermediation: packaging various cloud services together for a consumer, or adding functionality to a provider's offering.",
+          "description": "Middlemen between the consumer and the cloud service provider. They offer three kinds of service:\n- Aggregation: combine services from several providers into one new service.\n- Arbitrage: like aggregation, but the services are not fixed: the broker can choose among providers, for example to get the best offer.\n- Intermediation: add value to one provider's service, such as identity management or extra security.",
           "children": []
         },
         {
@@ -251,19 +251,19 @@
         {
           "id": "saml",
           "title": "SAML",
-          "description": "An XML-based standard that provides both authentication and authorization in federated access.\nFull name: Security Assertion Markup Language.",
+          "description": "An XML-based standard that provides both authentication and authorization in federated access.\nThe user signs in at their own organization, which sends the cloud service a signed statement (an assertion) of who the user is and what they may access. The service trusts that statement, so the user needs no separate password there.\nFull name: Security Assertion Markup Language.",
           "children": []
         },
         {
           "id": "openid",
           "title": "OpenID",
-          "description": "Provides only authentication.",
+          "description": "An open standard for authentication: a user signs in to many websites with one existing account at an identity provider, such as a Google account, instead of creating a password for each site.\nProvides only authentication: it proves who the user is, but not what they may access.\nIts successor, OpenID Connect, is built on top of OAuth.",
           "children": []
         },
         {
           "id": "oauth",
           "title": "OAuth",
-          "description": "Provides only authorization.",
+          "description": "An open standard for authorization: a user lets one application access their data in another service, with limited permissions, without giving it their password.\nThe application gets an access token instead. Example: letting a printing app read the photos you store in a cloud service.\nProvides only authorization: it says what the app may do, not who the user is.",
           "children": []
         }
       ]
@@ -271,18 +271,18 @@
     {
       "id": "migration",
       "title": "Migration",
-      "description": "Moving systems and data to the cloud raises many security questions: access controls, confidentiality, integrity and availability of the data, portability, interoperability, reversibility, resiliency, compliance and more.",
+      "description": "Moving systems and data to the cloud raises many security questions: access controls, confidentiality, integrity and availability of the data, resiliency, compliance and more. Three terms to know:\n- Portability: moving data and applications from one provider to another.\n- Interoperability: systems working together across providers, or with on-premises systems.\n- Reversibility: getting your data and systems back out of the cloud, with the provider deleting its copies, when the contract ends.",
       "children": [
         {
           "id": "data-centric",
           "title": "Data Centric",
-          "description": "Focus on the data to be migrated: its classification, and so the security controls needed at each stage of the data lifecycle: creation, storage, use, sharing, archiving and destruction.",
+          "description": "A data centric approach to migration: start from the data being moved, not the systems.\nFocus on its classification, and so the security controls needed at each stage of the data lifecycle: creation, storage, use, sharing, archiving and destruction.",
           "children": []
         },
         {
           "id": "sla",
           "title": "SLA",
-          "description": "An important contractual tool for communicating the consumer's requirements to the provider.\nDocumented commitments by the provider to the consumer, covering things such as confidentiality, integrity, availability and responsiveness.\n_____ are addendums to the overall contract.\nFull name: Service Level Agreement.",
+          "description": "An important contractual tool for communicating the consumer's requirements to the provider.\nDocumented commitments by the provider to the consumer, covering things such as confidentiality, integrity, availability and responsiveness.\nSLAs are addendums to the overall contract.\nFull name: Service Level Agreement.",
           "children": []
         }
       ]
@@ -290,7 +290,7 @@
     {
       "id": "forensics",
       "title": "Forensics",
-      "description": "Investigating incidents and collecting evidence in the cloud, especially the public cloud, brings significant challenges as well as opportunities.",
+      "description": "Investigating incidents and collecting evidence in the cloud, especially the public cloud, brings significant challenges as well as opportunities.\nChallenges: you do not own the hardware and cannot seize it, data may be spread across locations and countries, other customers share the same hardware, and you depend on the provider for logs and access.\nOpportunities: you can take a snapshot of a running virtual machine almost instantly, preserving evidence without shutting it down.",
       "children": [
         {
           "id": "snapshot-virtual-disk-image",
@@ -303,12 +303,12 @@
     {
       "id": "data-destruction",
       "title": "Data Destruction",
-      "description": "Defensible _____ is a challenge in the cloud. Many laws and regulations require the data owner to get rid of sensitive data, especially personal data, permanently, defensibly and demonstrably.",
+      "description": "Defensible data destruction is a challenge in the cloud. Many laws and regulations require the data owner to get rid of sensitive data, especially personal data, permanently, defensibly and demonstrably.\nIn the cloud you cannot physically destroy the provider's disks, and your data may be copied to many locations and backups. The practical answer is crypto shredding.",
       "children": [
         {
           "id": "crypto-shredding-crypto-erase",
           "title": "Crypto Shredding / Crypto Erase",
-          "description": "A way to defensibly destroy data in the cloud.\nEncrypt the sensitive data with an excellent algorithm such as AES, then securely destroy every copy of the encryption key.\nWith no way to recover the key, the data is unrecoverable, so it has been defensibly destroyed.",
+          "description": "A way to defensibly destroy data in the cloud.\nEncrypt the sensitive data with an excellent algorithm such as AES, then securely destroy every copy of the encryption key.\nWith no way to recover the key, the data is unrecoverable, so it has been defensibly destroyed.\nEncrypt from the start, so every copy the provider holds, including backups, is ciphertext.",
           "children": []
         }
       ]

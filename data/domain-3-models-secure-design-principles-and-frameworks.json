@@ -25,14 +25,14 @@
             },
             {
               "id": "sabsa",
-              "title": "Sabsa",
-              "description": "Developed independently of Zachman, but with a very similar layered structure.\nIts main characteristic: a risk-driven enterprise security architecture, derived from an analysis of the business requirements for security.\nYou do not need to memorize its specifics.",
+              "title": "SABSA",
+              "description": "A risk-driven enterprise security architecture: its security requirements are derived from an analysis of what the business needs.\nDeveloped independently of Zachman, but with a very similar layered structure.\nYou do not need to memorize its specifics.\nFull name: Sherwood Applied Business Security Architecture.",
               "children": []
             },
             {
               "id": "togaf",
               "title": "TOGAF",
-              "description": "The third major enterprise architecture framework.\nIts core is the Architecture Development Method (ADM): an iterative cycle to develop and manage an enterprise architecture.\nIt breaks an organization down into components so that security can be built into each one.\nFull name: The Open Group Architecture Framework.",
+              "description": "An enterprise architecture framework, one of the three to know alongside Zachman and SABSA.\nIts core is the Architecture Development Method (ADM): an iterative cycle to develop and manage an enterprise architecture.\nIt breaks an organization down into components so that security can be built into each one.\nFull name: The Open Group Architecture Framework.",
               "children": []
             }
           ]
@@ -40,12 +40,12 @@
         {
           "id": "security-models",
           "title": "Security Models",
-          "description": "Models with rules that protect information. There are two major groups: lattice based and rule based.",
+          "description": "Formal sets of rules that a system enforces to decide what subjects (people or processes) may do with information, usually to protect its confidentiality or integrity.\nThere are two major groups: lattice based (ordered levels, such as Bell-LaPadula and Biba) and rule based (specific rules, such as Clark-Wilson and Brewer-Nash).",
           "children": [
             {
               "id": "lattice-based",
               "title": "Lattice Based",
-              "description": "Models that define ordered layers (levels) of confidentiality or integrity, and what a subject can read or write between the layers.",
+              "description": "Models that define ordered layers (levels) of confidentiality or integrity, and what a subject can read or write between the layers.\nExamples: Bell-LaPadula (confidentiality) and Biba (integrity).",
               "children": [
                 {
                   "id": "bell-lapadula",
@@ -61,19 +61,19 @@
                     {
                       "id": "simple-security-property",
                       "title": "Simple Security Property",
-                      "description": "To maintain confidentiality, you can only read at your own level and below. You can only read down.",
+                      "description": "The Bell-LaPadula rule for reading: to maintain confidentiality, you can only read at your own level and below. No read up.\nExample: someone cleared for Secret can read Secret and Confidential files, but not Top Secret ones.",
                       "children": []
                     },
                     {
                       "id": "star-property",
                       "title": "Star Property",
-                      "description": "To maintain confidentiality, you can only write at your own level and above. You can only write up.",
+                      "description": "The Bell-LaPadula rule for writing: to maintain confidentiality, you can only write at your own level and above. No write down.\nWhy: writing down could copy secret information to a level where less-cleared people can read it.\nAlso written *-property.",
                       "children": []
                     },
                     {
                       "id": "strong-star-property",
                       "title": "Strong Star Property",
-                      "description": "If you both read and write, you can only do so at your own level.",
+                      "description": "A stricter Bell-LaPadula rule: a subject that can both read and write may do so only at its own level, never above or below it.",
                       "children": []
                     }
                   ]
@@ -81,24 +81,24 @@
                 {
                   "id": "biba",
                   "title": "Biba",
-                  "description": "The second lattice-based model. It defines layers of integrity, and rules for what a subject can do between the layers to maintain integrity.\nBiba is the mirror image (inverse) of Bell-LaPadula: read up, write down.\nThere is a third rule, the Invocation Property, but you do not need to know it.",
+                  "description": "A lattice-based model that defines layers of integrity, and rules for what a subject can do between the layers to maintain integrity.\nBiba is the mirror image (inverse) of Bell-LaPadula: read up, write down.\nThere is a third rule, the Invocation Property, but you do not need to know it.",
                   "children": [
                     {
                       "id": "integrity",
                       "title": "Integrity",
-                      "description": "Biba is all about _____. Memory trick: think of the I in Biba as _____.\nIts layers are levels of _____: low, medium and high.",
+                      "description": "Biba is all about integrity: keeping data accurate and trustworthy by stopping unauthorized or bad changes. Memory trick: think of the I in Biba as integrity.\nIts layers are levels of integrity: low, medium and high.\nIt does nothing to protect confidentiality.",
                       "children": []
                     },
                     {
                       "id": "simple-integrity-property",
                       "title": "Simple Integrity Property",
-                      "description": "To maintain integrity, you can only read at your own level or above. You can only read up.\nReading down would mean reading less meaningful or accurate data.",
+                      "description": "The Biba rule for reading: to maintain integrity, you can only read at your own level or above. No read down.\nReading down would mean reading less meaningful or accurate data and letting it taint your work.",
                       "children": []
                     },
                     {
                       "id": "star-integrity-property",
                       "title": "Star Integrity Property",
-                      "description": "To maintain integrity, you can only write at your own level or below. You can only write down.\nWriting up would corrupt more accurate data.\nIt is the inverse of the Bell-LaPadula star property.",
+                      "description": "The Biba rule for writing: to maintain integrity, you can only write at your own level or below. No write up.\nWriting up would let a less trustworthy subject corrupt more accurate data.\nIt is the inverse of the Bell-LaPadula star property.",
                       "children": []
                     }
                   ]
@@ -114,23 +114,23 @@
             {
               "id": "rule-based",
               "title": "Rule Based",
-              "description": "The second group of security models: not built on layers of classification.\nKnow Clark-Wilson and Brewer-Nash. Just recognize Graham-Denning and Harrison-Ruzzo-Ullman as members of this group.",
+              "description": "Security models that protect information with specific rules about who may access or change what, instead of ordered layers of classification.\nKnow Clark-Wilson and Brewer-Nash. Just recognize Graham-Denning and Harrison-Ruzzo-Ullman as members of this group.",
               "children": [
                 {
                   "id": "clark-wilson",
                   "title": "Clark-Wilson",
-                  "description": "A rule-based model that, like Biba, is all about integrity, but goes a lot deeper.\nIt defines three goals of integrity, and three rules to achieve them.",
+                  "description": "A rule-based model that, like Biba, is all about integrity, but goes a lot deeper. It suits commercial systems such as accounting.\nKey idea: users never change data directly, only through trusted programs.\nIt defines three goals of integrity, and three rules to achieve them.",
                   "children": [
                     {
                       "id": "three-goals-of-integrity",
                       "title": "3 goals of integrity",
-                      "description": "1. Prevent unauthorized subjects from making any changes.\n2. Prevent authorized subjects from making bad changes.\n3. Maintain the consistency of the system.",
+                      "description": "Clark-Wilson's three goals of integrity:\n1. Prevent unauthorized subjects from making any changes.\n2. Prevent authorized subjects from making bad changes, for example a clerk entering a wrong amount.\n3. Maintain the consistency of the system.\nBiba addresses only the first goal.",
                       "children": []
                     },
                     {
                       "id": "three-clark-wilson-rules",
                       "title": "3 Clark-Wilson rules",
-                      "description": "The three rules that achieve the three goals of integrity:\n1. Well-formed transactions.\n2. Separation of duties.\n3. The access triple: subject, program and object.",
+                      "description": "The three Clark-Wilson rules that achieve the three goals of integrity:\n1. Well-formed transactions: data can only be changed by approved programs that keep it consistent.\n2. Separation of duties: no one person controls a whole sensitive process.\n3. The access triple: a subject can reach an object only through an approved program (subject, program, object).",
                       "children": []
                     }
                   ]
@@ -138,12 +138,12 @@
                 {
                   "id": "brewer-nash",
                   "title": "Brewer-Nash",
-                  "description": "Also known as the Chinese Wall model.",
+                  "description": "A rule-based model, also known as the Chinese Wall model.\nIts access rules are dynamic: what a user may access depends on what they have already accessed. Once they open one company's data, a wall blocks them from the data of that company's competitors.",
                   "children": [
                     {
                       "id": "prevent-conflicts-of-interest",
                       "title": "Prevent conflicts of interest",
-                      "description": "Brewer-Nash has one goal: to prevent conflicts of interest.",
+                      "description": "Brewer-Nash has one goal: to prevent conflicts of interest, where one person could misuse a client's confidential information to help a competing client.\nExample: an analyst at a consulting firm who has opened Bank A's files cannot then open Bank B's.",
                       "children": []
                     }
                   ]
@@ -157,7 +157,7 @@
                 {
                   "id": "harrison-ruzzo-ullman",
                   "title": "Harrison-Ruzzo-Ullman",
-                  "description": "An enhancement of the Graham-Denning model that adds generic rights.\nJust recognize it as a rule-based model.",
+                  "description": "An extension of the Graham-Denning model. It describes how access rights change over time, through a fixed set of commands that create or delete subjects and objects and grant or remove rights, and asks whether a subject could ever end up with a right it should not have.\nJust recognize it as a rule-based model.",
                   "children": []
                 }
               ]
@@ -169,7 +169,7 @@
     {
       "id": "secure-design-principles",
       "title": "Secure Design Principles",
-      "description": "Principles that help to securely design, implement and operate systems.\nThe first six are covered in more detail in other mind maps.",
+      "description": "Principles that help to securely design, implement and operate systems.\nThreat modeling, least privilege, defense in depth, secure defaults, fail securely and separation of duties are covered in more detail in other mind maps.",
       "children": [
         {
           "id": "threat-modeling",
@@ -180,7 +180,7 @@
         {
           "id": "least-privilege",
           "title": "Least Privilege",
-          "description": "Restrict a user's actions to only those required to perform their role.",
+          "description": "Restrict a user's actions to only those required to perform their role, and nothing more. The same applies to processes and programs.\nWhy: if an account is misused or compromised, the damage is limited to what that account could do.\nExample: a payroll clerk can edit payroll records but cannot change firewall rules.",
           "children": []
         },
         {
@@ -204,7 +204,7 @@
         {
           "id": "separation-of-duties",
           "title": "Separation of Duties (SoD)",
-          "description": "A task needs more than one person to complete, to prevent errors and fraud.\nWith _____ in place, fraud requires collusion.",
+          "description": "Also called segregation of duties. A task needs more than one person to complete, to prevent errors and fraud.\nWith SoD in place, fraud requires collusion: two or more people working together.\nExample: the person who approves a payment cannot also be the person who sends it.",
           "children": []
         },
         {
@@ -222,7 +222,7 @@
         {
           "id": "trust-but-verify",
           "title": "Trust But Verify",
-          "description": "Sounds like Zero Trust, but has a different focus: you cannot prevent every attack, so do not focus only on prevention.\nUse complete controls: prevention, detection and correction. Put preventive controls in place, but assume they will fail, so also have good detection and response controls.",
+          "description": "Grant trust, but keep checking that it is deserved, through monitoring, logging and auditing.\nSounds like Zero Trust, but has a different focus: you cannot prevent every attack, so do not focus only on prevention.\nUse complete controls: prevention, detection and correction. Put preventive controls in place, but assume they will fail, so also have good detection and response controls.",
           "children": []
         },
         {
@@ -234,7 +234,7 @@
         {
           "id": "shared-responsibility",
           "title": "Shared Responsibility",
-          "description": "Almost every organization relies heavily on service providers, such as cloud service providers. An organization cannot be secure if its service providers do not have good security controls.\nSo it must be clearly defined who is accountable for what and who does what, and each service provider must clearly understand its part.",
+          "description": "Almost every organization relies heavily on service providers, such as cloud service providers. An organization cannot be secure if its service providers do not have good security controls.\nSo it must be clearly defined who is accountable for what and who does what, and each service provider must clearly understand its part.\nExample: in a cloud service, the provider secures the physical data center, while the customer still controls who can access its own data.",
           "children": []
         }
       ]
@@ -259,13 +259,13 @@
         {
           "id": "nist-800-53",
           "title": "NIST 800-53",
-          "description": "A detailed catalog of security and privacy controls, organized into control families, for US federal agencies and their information systems.",
+          "description": "A detailed catalog of security and privacy controls, organized into control families, for US federal agencies and their information systems. Many other organizations use it too.\nFull name: NIST (National Institute of Standards and Technology) Special Publication 800-53.",
           "children": []
         },
         {
           "id": "cobit",
           "title": "COBIT",
-          "description": "A framework for IT governance and management.\nCreated by the IT auditors at ISACA, so it is particularly useful for audit and assurance work.",
+          "description": "A framework for IT governance and management.\nCreated by ISACA, the professional association for IT auditors, so it is particularly useful for audit and assurance work.\nFull name: Control Objectives for Information and Related Technologies.",
           "children": []
         },
         {
@@ -277,31 +277,31 @@
         {
           "id": "hipaa",
           "title": "HIPAA",
-          "description": "A US federal law focused on safeguarding medical information.\nFull name: Health Insurance Portability and Accountability Act.",
+          "description": "A US federal law focused on safeguarding medical information.\nIt applies to healthcare providers, health insurers and the businesses that handle health data on their behalf, and requires them to protect patients' health information.\nFull name: Health Insurance Portability and Accountability Act.",
           "children": []
         },
         {
           "id": "sox",
           "title": "SOX",
-          "description": "A US federal law that followed the Enron and WorldCom scandals.\nTop management must individually certify that financial information is accurate, and the penalties for fraudulent activity are much more severe.\nThe security aspect: financial records must have integrity and be available.",
+          "description": "A US federal law for publicly traded companies that followed the Enron and WorldCom accounting scandals.\nTop management must individually certify that financial information is accurate, and the penalties for fraudulent activity are much more severe.\nThe security aspect: financial records must have integrity and be available.\nFull name: Sarbanes-Oxley Act.",
           "children": []
         },
         {
           "id": "fedramp",
           "title": "FedRAMP",
-          "description": "A standardized approach to security assessment, authorization and continuous monitoring for cloud products and services.\nAny cloud service used by a US federal government entity must be FedRAMP approved.",
+          "description": "A standardized approach to security assessment, authorization and continuous monitoring for cloud products and services.\nAny cloud service used by a US federal government entity must be FedRAMP approved.\nFull name: Federal Risk and Authorization Management Program.",
           "children": []
         },
         {
           "id": "fisma",
           "title": "FISMA",
-          "description": "A US federal law that defines security requirements for US federal government agencies and contractors.\nEach agency must develop, document and implement an agency-wide information security program.",
+          "description": "A US federal law that defines security requirements for US federal government agencies and contractors.\nEach agency must develop, document and implement an agency-wide information security program.\nFull name: Federal Information Security Management Act (updated in 2014 as the Federal Information Security Modernization Act).",
           "children": []
         },
         {
           "id": "cyber-kill-chain",
           "title": "Cyber Kill Chain",
-          "description": "Defines seven stages of common cyberattacks: the points where the security team can prevent, detect or intercept attackers.\nStop the attack at any one stage and there is no attack. The earlier you stop it, the less chance the attack harms the organization.\nKnow the order of the seven stages and, at a high level, what happens at each:\n1. Reconnaissance\n2. Weaponization\n3. Delivery\n4. Exploit\n5. Installation\n6. Command & Control\n7. Actions",
+          "description": "Defines seven stages of common cyberattacks: the points where the security team can prevent, detect or intercept attackers. Developed by Lockheed Martin.\nStop the attack at any one stage and there is no attack. The earlier you stop it, the less chance the attack harms the organization.\nKnow the order of the seven stages and, at a high level, what happens at each:\n1. Reconnaissance\n2. Weaponization\n3. Delivery\n4. Exploit\n5. Installation\n6. Command & Control\n7. Actions on objectives",
           "children": []
         }
       ]

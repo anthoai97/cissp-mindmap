@@ -14,12 +14,12 @@
         {
           "id": "categories-of-controls",
           "title": "Categories of Controls",
-          "description": "The five categories of controls used in physical security: deter, delay, detect, assess and respond.",
+          "description": "Physical security groups its controls by the job each one does against an intruder: deter, delay, detect, assess and respond.\nThis is the physical-security version of the preventive, detective and corrective control types used elsewhere in CISSP.\nOne control can do more than one job. Example: a visible camera both deters and detects.",
           "children": [
             {
               "id": "deter-delay-detect-assess-respond",
               "title": "Deter, Delay, Detect, Assess, Respond",
-              "description": "- Deter: discourage trespassing, property damage, theft and intrusion, through signage and the environmental design of the building and the land around it.\n- Delay: slow an attacker down, to buy time to detect and respond. Example: locks slow down an attacker trying to gain unauthorized access.\n- Detect: notice that a risk has happened. Example: CCTV cameras.\n- Assess: determine the method of attack and the target.\n- Respond: take appropriate action to remediate the risk.",
+              "description": "- Deter: discourage trespassing, property damage, theft and intrusion, through signage, lighting, fences and the environmental design of the building and the land around it (CPTED, Crime Prevention Through Environmental Design).\n- Delay: slow an attacker down, to buy time to detect and respond. Example: locks slow down an attacker trying to gain unauthorized access.\n- Detect: notice that a risk has happened. Example: CCTV cameras, motion sensors, alarms.\n- Assess: determine the method of attack and the target. Example: a guard checks the camera feed to see whether an alarm is real and what the intruder is after.\n- Respond: take appropriate action to remediate the risk. Example: send guards or call the police.",
               "children": []
             }
           ]
@@ -27,12 +27,12 @@
         {
           "id": "layered-defense",
           "title": "Layered Defense",
-          "description": "Never implement a control in isolation: if the only control protecting an asset fails, bad things happen.\nInstead, place controls one behind another, from the outside of the site inward, so an attacker who gets past one still faces the next. At each level, combine preventive, detective and corrective controls, or in physical security terms, deterrent, detective, and assess and respond controls.",
+          "description": "Never implement a control in isolation: if the only control protecting an asset fails, bad things happen.\nInstead, place controls one behind another, from the outside of the site inward, so an attacker who gets past one still faces the next. Also called defense in depth.\nExample: fence, then locked building door, then badge reader on the server room, then a locked rack.\nAt each level, combine preventive, detective and corrective controls, or in physical security terms, deterrent, detective, and assess and respond controls.",
           "children": [
             {
               "id": "perimeter",
               "title": "Perimeter",
-              "description": "Often the first layer of defense around a facility, such as an outside fence. The exterior walls of the building are another perimeter.\nBest way to secure a perimeter: minimize the number of entrances and exits (doors).",
+              "description": "The outer boundary of a protected area, and often the first layer of defense around a facility. Example: an outside fence. The exterior walls of the building are another perimeter.\nBest way to secure a perimeter: minimize the number of entrances and exits (doors), because every door is a point that must be controlled and watched.",
               "children": [
                 {
                   "id": "landscape",
@@ -63,7 +63,7 @@
             {
               "id": "lighting",
               "title": "Lighting",
-              "description": "A well-lit building helps deter crime.\nGood lighting is also important for the safety of people.",
+              "description": "Light around a building's perimeter, entrances and parking areas.\nA well-lit building helps deter crime: intruders have no dark places to hide. It also lets guards and cameras see what is happening, so it supports detection.\nGood lighting is also important for the safety of people, for example staff walking to their cars at night.",
               "children": []
             },
             {
@@ -75,7 +75,7 @@
             {
               "id": "doors-mantraps",
               "title": "Doors / Mantraps",
-              "description": "Doors are the primary way to control who can enter the building and specific parts of it.\nTailgating or piggybacking is a very common and successful social engineering attack on them: an intruder follows an authorized person through after they unlock it. Prevent it with specialized entrances: mantraps or turnstiles.\nThe specialized entrance is two doors, one after the other, around a small space. Unlock the first, step inside, close it behind you, and only then can you unlock the second.",
+              "description": "Doors are the primary way to control who can enter the building and specific parts of it.\nTailgating or piggybacking is a very common and successful social engineering attack on them: an intruder follows an authorized person through after they unlock it. Prevent it with specialized entrances: mantraps or turnstiles.\nMantraps have two doors, one after the other, around a small space. Unlock the first, step inside, close it behind you, and only then can you unlock the second. A turnstile lets only one person through per authorized badge.",
               "children": []
             },
             {
@@ -86,13 +86,13 @@
                 {
                   "id": "mechanical",
                   "title": "Mechanical",
-                  "description": "Locks operated by physical means, such as a key or a dial. Examples: keyed locks, mechanical combination locks and magnetic locks.",
+                  "description": "Locks operated by physical means, such as a key or a dial. Examples: keyed locks, padlocks and mechanical combination locks.\nWeaknesses: keys can be lost or copied, combinations get shared, and they keep no record of who opened them. Revoking access often means changing the lock.",
                   "children": []
                 },
                 {
                   "id": "digital",
                   "title": "Digital",
-                  "description": "Electronic locks. Examples: proximity or RFID locks, electronic combination locks and biometric locks.",
+                  "description": "Electronic locks. Examples: proximity or RFID locks, electronic combination locks and biometric locks.\nUnlike mechanical locks, access can be granted or revoked centrally (disable a lost badge instead of changing the lock), and each opening can be logged for auditing.",
                   "children": []
                 }
               ]
@@ -119,7 +119,7 @@
             {
               "id": "walls",
               "title": "Walls",
-              "description": "Critical to physical security: it is hard to secure a building without exterior and interior walls.",
+              "description": "Critical to physical security: it is hard to secure a building without exterior and interior walls. They form the building's perimeter and separate areas that need different levels of access.\nFor a secure area such as a server room, walls should run from the true floor to the true ceiling (slab to slab). Otherwise an intruder can climb over through a drop ceiling or crawl under a raised floor.",
               "children": []
             },
             {
@@ -136,7 +136,7 @@
                 {
                   "id": "network",
                   "title": "Network",
-                  "description": "A reliable connection to the internet, the largest distributed network in the world, and/or to the organization's other locations.",
+                  "description": "A reliable connection to the internet, the largest distributed network in the world, and/or to the organization's other locations.\nMost business systems stop working without it, so it is an availability concern. Make it redundant, ideally with connections from different providers that enter the building by different routes, so one cut cable does not take the site offline.",
                   "children": []
                 },
                 {
@@ -165,7 +165,7 @@
                     {
                       "id": "power-degradation",
                       "title": "Power Degradation",
-                      "description": "Too little or too much power:\n- Brownout: an intentional reduction of voltage by the utility company.\n- Sag / dip: a short period of low voltage.\n- Surge: a period of too much voltage. A momentary one is a spike. Think lightning strike.",
+                      "description": "Too little or too much power, as opposed to none at all (see Power Outages):\n- Sag / dip: a short period of low voltage.\n- Brownout: a prolonged period of low voltage, often an intentional reduction of voltage by the utility company.\n- Surge: a period of too much voltage. A momentary one is a spike. Think lightning strike.",
                       "children": []
                     }
                   ]
@@ -216,7 +216,7 @@
                     {
                       "id": "ionization",
                       "title": "Ionization",
-                      "description": "Respond more quickly to flaming, or fast, fires.",
+                      "description": "A smoke detector with a tiny radioactive source that ionizes the air in a chamber, so a small electric current flows. Smoke particles entering the chamber disrupt the current and trigger the alarm.\nRespond more quickly to flaming, or fast, fires, which produce many small smoke particles. Compare photo-electric detectors, which are faster on smoldering fires.",
                       "children": []
                     },
                     {
@@ -236,7 +236,7 @@
                 {
                   "id": "heat",
                   "title": "Heat (Thermal)",
-                  "description": "Heat detectors, also called thermal or rate-of-rise detectors, are temperature sensors that watch for a rapid rise in temperature.\nIf the temperature spikes rapidly, you probably have a fire.",
+                  "description": "Heat detectors, also called thermal detectors, are temperature sensors. Two kinds:\n- Fixed-temperature: alarm when the air reaches a set temperature.\n- Rate-of-rise: alarm when the temperature climbs rapidly. If the temperature spikes rapidly, you probably have a fire.\nThey are usually slower than smoke detectors, because a fire must already be producing a lot of heat, but dust, steam and cooking fumes do not set them off.",
                   "children": []
                 }
               ]
@@ -249,12 +249,12 @@
                 {
                   "id": "water",
                   "title": "Water",
-                  "description": "Common in office buildings, hotels and other spaces where some water will not destroy millions of dollars' worth of equipment.\nKnow four types of water-based system.",
+                  "description": "Sprinkler systems that put out a fire by spraying water on it.\nCommon in office buildings, hotels and other spaces where some water will not destroy millions of dollars' worth of equipment.\nKnow four types of water-based system.",
                   "children": [
                     {
                       "id": "water-based-systems",
                       "title": "Wet, Dry, Pre-action, Deluge",
-                      "description": "- Wet (wet pipe): the pipes always hold pressurized water, waiting to be released. The cheapest, but with big downsides: it cannot be used where pipes might freeze, and with pressurized water in the pipes at all times, leaks are inevitable.\n- Dry (dry pipe): looks the same as wet pipe, but the pipes are dry, filled with pressurized gas. Water floods into the pipes only when needed.\n- Pre-action: the pipes stay dry until a fire detection system triggers and fills them with water. Each sprinkler head then opens only when heat activates it. The two steps reduce accidental water release.\n- Deluge: the pipes are dry and the sprinkler heads are open. When triggered, a large volume of water flows out of all heads at once.",
+                      "description": "- Wet (wet pipe): the pipes always hold pressurized water. The cheapest, but it cannot be used where pipes might freeze, and with water always in the pipes, leaks are inevitable.\n- Dry (dry pipe): the pipes hold pressurized gas instead. When heat opens a sprinkler head, the gas escapes and water floods in. Suits cold areas.\n- Pre-action: the pipes stay dry until a fire detection system fills them with water; each sprinkler head then opens only when heat activates it. The two steps reduce accidental water release, so it is the best water-based choice for data centers.\n- Deluge: the pipes are dry and the sprinkler heads are open. When triggered, a large volume of water flows out of all heads at once.",
                       "children": []
                     }
                   ]
@@ -267,7 +267,7 @@
                     {
                       "id": "gas-agents",
                       "title": "INERGEN, Argonite, FM-200, Aero-K",
-                      "description": "The four major gas-based fire suppression agents to know:\n- INERGEN\n- Argonite\n- FM-200\n- Aero-K\nHalon is deliberately not listed. It was traditionally used in data centers, but its production has been banned globally because it destroys the ozone layer. Do not pick Halon on the exam.",
+                      "description": "The four major gas-based fire suppression agents to know:\n- INERGEN and Argonite: inert gas blends (nitrogen, argon, and for INERGEN some CO₂) that lower the oxygen in the room.\n- FM-200: a chemical agent that mainly works by absorbing heat from the fire.\n- Aero-K: a fine aerosol of potassium compounds that interrupts the fire's chemical reaction.\nHalon is deliberately not listed. It was traditionally used in data centers, but its production has been banned globally because it destroys the ozone layer. Do not pick Halon on the exam.",
                       "children": []
                     }
                   ]

@@ -21,7 +21,7 @@
     {
       "id": "classify",
       "title": "Classify",
-      "description": "Based on value.\nWe classify assets to find out how valuable they are to the organization, and so the level of protection they need.\nClassify all assets, not only data. People often say data classification, but asset classification includes data classification and covers every asset of the organization.",
+      "description": "The third step of asset classification, after the asset inventory and assigning ownership: classify assets based on their value.\nWe classify assets to find out how valuable they are to the organization, and so the level of protection they need.\nClassify all assets, not only data. People often say data classification, but asset classification includes data classification and covers every asset of the organization.",
       "children": [
         {
           "id": "data-classification-policy",
@@ -39,12 +39,12 @@
         {
           "id": "classification",
           "title": "Classification",
-          "description": "A system of classes, ordered by value.\nExample: public, proprietary and confidential, with public the least valuable and confidential the most.\nEach organization chooses the classes that suit its needs. Do not memorize any particular scheme: they vary a lot between organizations.",
+          "description": "A system of classes (levels), ordered by value, that the organization defines in its data classification policy.\nExample: public, proprietary and confidential, with public the least valuable and confidential the most.\nEach organization chooses the classes that suit its needs. Do not memorize any particular scheme: they vary a lot between organizations.\nContrast: categorization is the act of putting each asset into one of these classes.",
           "children": [
             {
               "id": "security-label",
               "title": "Security Label",
-              "description": "Associates a set of security attributes with an information object, as part of the object's data structure.\nThese are read by the system, so it knows the data's classification and the protection it needs.",
+              "description": "A classification tag built into a digital object's data, such as a field in a file's metadata, so computer systems can read it.\nIt associates a set of security attributes with the object, so the system knows the data's classification and the protection it needs, and can enforce it automatically.\nContrast: a security marking is the version people read.",
               "children": [
                 {
                   "id": "system-readable",
@@ -57,7 +57,7 @@
             {
               "id": "security-marking",
               "title": "Security Marking",
-              "description": "Same purpose as its system-readable counterpart: associates a set of security attributes with objects, but in a form people can read.\nPeople read these, so they know the data's classification and the protection it needs.",
+              "description": "A classification shown in a form people can read, such as CONFIDENTIAL printed in a document's header or a sticker on a backup tape.\nIt has the same purpose as a security label: it associates a set of security attributes with an object. But people, not systems, read it, so they know the data's classification and how to handle it.",
               "children": [
                 {
                   "id": "human-readable",
@@ -72,7 +72,7 @@
         {
           "id": "categorization",
           "title": "Categorization",
-          "description": "The act of sorting assets into the defined classes.",
+          "description": "The act of sorting each asset into one of the classes the classification scheme defines.\nExample: the customer database goes into confidential, the product brochure into public.\nDo not confuse the two: classification is the system of classes; categorization is putting assets into them.",
           "children": []
         }
       ]
@@ -85,7 +85,7 @@
         {
           "id": "roles",
           "title": "Roles",
-          "description": "Clearly define who is accountable or responsible for what.",
+          "description": "The data roles: who is accountable or responsible for protecting data. Define them clearly before protection starts.\n- Accountable: owns the outcome and cannot delegate it. This is the data owner.\n- Responsible: does the work, which can be delegated. Examples: the data processor, custodian and steward.\nThe data subject is the person the data is about.",
           "children": [
             {
               "id": "data-owner-controller",
@@ -102,7 +102,7 @@
             {
               "id": "data-custodian",
               "title": "Data Custodian",
-              "description": "Technical responsibility for the data: data security, availability and capacity, and making sure backups are done and data can be restored.",
+              "description": "The technical role, usually IT staff, that looks after the data day to day, following the owner's requirements.\nResponsible for data security, availability and capacity, and making sure backups are done and data can be restored.\nContrast: the data steward handles the business side, such as data quality and governance.",
               "children": []
             },
             {
@@ -114,7 +114,7 @@
             {
               "id": "data-subject",
               "title": "Data Subject",
-              "description": "The individual that personal data relates to. The data is about them.",
+              "description": "The individual that personal data relates to. The data is about them.\nExample: a customer whose name and address are in your database.\nPrivacy laws, such as the EU's GDPR, give data subjects rights over their personal data, such as the right to access it.",
               "children": []
             }
           ]
@@ -122,12 +122,12 @@
         {
           "id": "rest",
           "title": "Rest",
-          "description": "Data at rest: data stored on a storage device.",
+          "description": "Data at rest: data stored on a storage device, such as a hard drive, a database or a backup tape.\nThe main controls are encryption, access control and backups.",
           "children": [
             {
               "id": "encryption",
               "title": "Encryption",
-              "description": "A major technique. Use a strong encryption algorithm (covered in Domain 3) to turn the data into ciphertext.\nThe ciphertext stays protected unless an attacker gets the correct key, or finds a flaw in the encryption.",
+              "description": "A major control for data at rest. Use a strong encryption algorithm (covered in Domain 3) to turn the stored data into ciphertext.\nThe ciphertext stays protected unless an attacker gets the correct key, or finds a flaw in the encryption.",
               "children": []
             },
             {
@@ -152,13 +152,13 @@
             {
               "id": "end-to-end",
               "title": "End-to-End",
-              "description": "The sender encrypts the data portion of the packet. The data stays encrypted through every node it passes (switches, routers, firewalls and so on) and is decrypted only when it reaches the recipient.\nThe data is never in plaintext in transit: only the sender encrypts it and only the recipient decrypts it.\nExample: a VPN (Virtual Private Network), covered in Domain 4.\nDownside: routing information, such as the source and destination IP addresses, must be in plaintext and visible to anyone. So end-to-end encryption gives no anonymity.",
+              "description": "The sender encrypts the data portion of the packet. The data stays encrypted through every node it passes (switches, routers, firewalls and so on) and is decrypted only when it reaches the recipient.\nThe data is never in plaintext in transit: only the sender encrypts it and only the recipient decrypts it.\nExample: HTTPS (TLS) between a web browser and a web server. The routers in between carry the data but cannot read it.\nDownside: routing information, such as the source and destination IP addresses, must be in plaintext and visible to anyone. So end-to-end encryption gives no anonymity.",
               "children": []
             },
             {
               "id": "link",
               "title": "Link",
-              "description": "Encrypts the whole packet, including the headers and routing information, on each link between two nodes.\nEach node decrypts the packet to read where to send it, then re-encrypts it for the next link.\nSo the data is in plaintext inside every node along the path.",
+              "description": "Encrypts the whole packet, including the headers and routing information, on each link between two nodes.\nEach node decrypts the packet to read where to send it, then re-encrypts it for the next link.\nUpside: someone tapping a link cannot see the routing information.\nDownside: the data is in plaintext inside every node along the path, so every node must be trusted.",
               "children": []
             },
             {
@@ -172,7 +172,7 @@
         {
           "id": "use",
           "title": "Use",
-          "description": "Data in use is more vulnerable than data at rest, because people and processes must be able to view and edit it.\nThe main controls are good access controls, and possibly tools that monitor and control what people do with the data.\nHomomorphic encryption is another option, but you do not need to know it for the exam.",
+          "description": "Data in use: data being processed, for example open in an application or loaded in memory.\nIt is more vulnerable than data at rest, because people and processes must be able to view and edit it, so it is usually not encrypted.\nThe main controls are good access controls, and possibly tools that monitor and control what people do with the data.\nHomomorphic encryption, which lets systems compute on data while it stays encrypted, is another option, but you do not need to know it for the exam.",
           "children": []
         },
         {
@@ -196,7 +196,7 @@
             {
               "id": "destruction",
               "title": "Destruction",
-              "description": "The best category: physically ruin the media the data is stored on.",
+              "description": "The best category: physically ruin the media the data is stored on, so the data can never be read and the media can never be reused.\nTechniques, best first: incinerate, then shred, disintegrate or drill.",
               "children": [
                 {
                   "id": "media-destruction",
@@ -215,12 +215,12 @@
             {
               "id": "purging",
               "title": "Purging",
-              "description": "The next best category: use logical or physical techniques to sanitize data, so the data cannot be reconstructed.",
+              "description": "The next best category: use logical or physical techniques to sanitize data, so the data cannot be reconstructed, even with advanced lab tools.\nTechniques: degaussing and crypto shredding.\nCompare: clearing only promises the data may not be reconstructed.",
               "children": [
                 {
                   "id": "degauss",
                   "title": "Degauss",
-                  "description": "Expose magnetic media to a strong magnetic field to erase the data.\nRanked third best, after media destruction and shredding, and placed in the purging category.\nWorks only on magnetic media, such as hard drives and tapes.",
+                  "description": "Expose magnetic media to a strong magnetic field to erase the data.\nRanked third best, after media destruction and shredding, and placed in the purging category.\nWorks only on magnetic media, such as hard drives and tapes. It does not work on SSDs, flash drives or optical discs such as CDs, because they do not store data magnetically.",
                   "children": []
                 },
                 {
@@ -234,12 +234,12 @@
             {
               "id": "clearing",
               "title": "Clearing",
-              "description": "The worst category: use logical techniques to sanitize data, so the data may not be reconstructed.\n\"May not be reconstructed\" is not very reassuring.",
+              "description": "The worst category: use logical techniques, meaning software methods such as overwriting or formatting, to sanitize data, so the data may not be reconstructed.\n\"May not be reconstructed\" is not very reassuring: with the right tools, some data may still be recovered.",
               "children": [
                 {
                   "id": "overwrite-wipe-erasure",
                   "title": "Overwrite / Wipe / Erasure",
-                  "description": "All three terms mean writing all zeros, all ones or a combination to every sector of a storage device, replacing the original data.\nIt can be done many times, but research shows that however many times you overwrite, some original data may be recoverable. So it is a clearing technique.",
+                  "description": "All three terms mean writing all zeros, all ones or a combination to every sector of a storage device, replacing the original data.\nIt can be done many times, but some original data may still be recoverable, for example from damaged sectors, or from spare blocks on SSDs that the overwrite cannot reach. So it is a clearing technique.",
                   "children": []
                 },
                 {

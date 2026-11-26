@@ -20,7 +20,7 @@
             {
               "id": "threat-intelligence",
               "title": "Threat Intelligence",
-              "description": "Gathering information about new attack methods, and the actors behind them, that could harm the environment.\nIt shows when a patch is needed by identifying vulnerabilities that newly identified attacks could exploit.",
+              "description": "Gathering information about new attack methods, and the actors behind them, that could harm the environment.\nIt shows when a patch is needed by identifying vulnerabilities that newly identified attacks could exploit.\nExample: a report that attackers are actively exploiting a flaw in a VPN product you run tells you to find and apply the vendor's fix urgently.",
               "children": []
             },
             {
@@ -37,7 +37,7 @@
                 {
                   "id": "agent",
                   "title": "Agent",
-                  "description": "A small piece of software installed on the system. It monitors the system and reports its current patch level.",
+                  "description": "A small piece of software installed on each system. It monitors the system and reports its current patch level, usually to a central management console.\nGives detailed, up-to-date results, but the agent must be installed and maintained on every system.\nContrast: agentless scanning queries systems over the network; passive checking only watches the packets they send.",
                   "children": []
                 },
                 {
@@ -129,7 +129,7 @@
             {
               "id": "ccb-cab-ecab",
               "title": "CCB, CAB, ECAB",
-              "description": "Boards of subject matter experts from across the organization who approve changes:\n- a control board that approves changes within specific projects\n- an advisory board that approves changes related to the entire service lifecycle\n- an advisory board convened for emergency changes\nFull names: Change Control Board; Emergency Change Advisory Board.",
+              "description": "Boards of subject matter experts from across the organization who review and approve changes:\n- CCB: approves changes within a specific project.\n- CAB: approves changes related to the entire service lifecycle, such as changes to production IT services. Strictly, in ITIL the CAB advises and a named change authority approves.\n- ECAB: a smaller group convened quickly to approve emergency changes that cannot wait for the regular board meeting.\nFull names: Change Control Board; Change Advisory Board; Emergency Change Advisory Board.",
               "children": []
             }
           ]
@@ -137,7 +137,7 @@
         {
           "id": "build-and-test",
           "title": "Build & Test",
-          "description": "Changes must be developed and tried out before they are deployed into production.\nExamples of changes: new software, patches, a new camera system, a new front gate.",
+          "description": "Build the change and test it in a non-production environment before it goes live, so problems are found before they affect users.\nChanges are not only software. Examples: new software, patches, a new camera system, a new front gate.\nThis testing happens before the change is implemented; validation repeats testing after it is made.",
           "children": []
         },
         {
@@ -149,7 +149,7 @@
         {
           "id": "implement",
           "title": "Implement",
-          "description": "The step where the change is actually made.",
+          "description": "The step where the approved, tested change is actually made in production.\nIt happens at the scheduled time, often in a maintenance window (an agreed low-impact time, such as overnight), with a back-out plan ready in case the change fails.\nComes after build & test and notification, and before validation.",
           "children": []
         },
         {
@@ -160,13 +160,13 @@
             {
               "id": "test-new-functionality",
               "title": "Test New Functionality",
-              "description": "Check that the capability the change was meant to add works correctly.",
+              "description": "The first half of validation: check that the capability the change was meant to add or fix actually works.\nExample: after a patch, confirm the vulnerability it targets is closed; after a new feature, confirm users can use it.\nContrast with regression testing, which checks that nothing that already worked is broken.",
               "children": []
             },
             {
               "id": "regression-testing",
               "title": "Regression Testing",
-              "description": "Checks specifically that the change did not break existing functionality.",
+              "description": "The second half of validation: checks specifically that the change did not break existing functionality.\nExample: after a patch, re-run tests of features that worked before, such as login and reporting, and confirm they still work.\nPatches often break existing functionality, so this matters as much as testing the new function.",
               "children": []
             }
           ]
@@ -174,7 +174,7 @@
         {
           "id": "version-and-baseline",
           "title": "Version & Baseline",
-          "description": "The final step: after the change is made, check which records must be updated to reflect the new approved state.\nExamples: master images, configuration standards, disaster recovery plans.",
+          "description": "The final step: update the records that define the approved state of systems so they include the change, and give the new configuration a version number.\nA baseline is the documented, approved configuration that systems are built from and checked against. If it is not updated, the next compliance scan flags the changed system, or a rebuild from an old master image silently undoes the change.\nExamples of records to update: master images, configuration standards, disaster recovery plans.",
           "children": []
         }
       ]
