@@ -216,7 +216,7 @@ export function maskedDescription(node: MindNode): string {
 const RUN_KEY = 'cissp:quiz:run';
 const STATS_KEY = 'cissp:quiz:stats';
 
-function read(key: string): unknown {
+export function read(key: string): unknown {
   try {
     const raw = localStorage.getItem(key);
     return raw === null ? undefined : JSON.parse(raw);
@@ -225,7 +225,7 @@ function read(key: string): unknown {
   }
 }
 
-function write(key: string, value: unknown): void {
+export function write(key: string, value: unknown): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {

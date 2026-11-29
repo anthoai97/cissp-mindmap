@@ -116,12 +116,14 @@ export function gridMinWidth(nodes: MindNode[]): number {
 interface Props {
   nodes: MindNode[];
   selectedId?: string;
+  /** How many times the viewer has opened a topic. */
+  timesRead: (id: string) => number;
   onSelect: (id: string) => void;
   /** Style the top row as a section banner (used by stacked maps). */
   sectionHeader?: boolean;
 }
 
-export default function MapGrid({ nodes, selectedId, onSelect, sectionHeader }: Props) {
+export default function MapGrid({ nodes, selectedId, timesRead, onSelect, sectionHeader }: Props) {
   const layout = useMemo(() => layoutTree(nodes), [nodes]);
   const weights = useMemo(() => columnWeights(layout), [layout]);
   const { branchRow, hueOf } = useMemo(() => branchHues(layout.cells), [layout]);
@@ -148,6 +150,7 @@ export default function MapGrid({ nodes, selectedId, onSelect, sectionHeader }: 
       {layout.cells.map((cell) => {
         const { node } = cell;
         const isVertical = vertical(cell);
+        const reads = timesRead(node.id);
         const classes = [
           'box',
           `depth-${Math.min(cell.row, 2)}`,
@@ -197,6 +200,12 @@ export default function MapGrid({ nodes, selectedId, onSelect, sectionHeader }: 
               >
                 {node.title}
               </span>
+              {reads > 0 && (
+                // In a corner and out of the layout, so it never changes the box size the label was fitted to.
+                <span className="read-mark" aria-hidden="true" title={`Read ${reads} ${reads === 1 ? 'time' : 'times'}`}>
+                  ✓{reads > 1 && reads}
+                </span>
+              )}
             </button>
           </motion.div>
         );

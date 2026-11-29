@@ -599,6 +599,7 @@ button {
 }
 
 .box {
+  position: relative;
   flex: 1;
   display: flex;
   align-items: center;
@@ -809,6 +810,17 @@ button {
 .box.exam-key .box-label::before {
   content: '★ ';
   color: var(--gold);
+}
+
+/* Topic the viewer has opened: ✓, then ✓2, ✓3… */
+.read-mark {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  color: var(--hue);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .box.selected {
@@ -1398,6 +1410,15 @@ button {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.5px;
+}
+
+.tag.read {
+  border-color: color-mix(in srgb, var(--hue) 55%, transparent);
+  color: var(--hue);
+}
+
+.tag + .tag {
+  margin-left: 8px;
 }
 
 .description {

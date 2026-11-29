@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import FitToWidth from '../components/FitToWidth';
 import Icon from '../components/Icon';
@@ -7,6 +7,7 @@ import NodeModal from '../components/NodeModal';
 import Page from '../components/Page';
 import { findPath, getMindMap, gridsOf, mindmaps } from '../data';
 import { rememberMap } from '../lastMap';
+import { loadReads, markRead } from '../reads';
 import NotFound from './NotFound';
 
 export default function MindMapPage() {
@@ -17,6 +18,10 @@ export default function MindMapPage() {
   const selected = path?.at(-1);
   const minWidth = useMemo(() => (map ? Math.max(...gridsOf(map).map(gridMinWidth)) : 0), [map]);
   const hues = useMemo(() => (map ? mapHues(map) : new Map<string, string>()), [map]);
+  const [reads, setReads] = useState(loadReads);
+  const counted = useRef<string>();
+  const keyOf = (id: string) => `${mapId}/${id}`;
+  const openKey = selected && keyOf(selected.id);
 
   const open = (id: string) => navigate(`/map/${mapId}/${id}`);
   const close = () => navigate(`/map/${mapId}`);
@@ -24,6 +29,14 @@ export default function MindMapPage() {
   useEffect(() => {
     if (map) rememberMap(map.id);
   }, [map]);
+
+  // Count each opening of a topic. In development StrictMode runs this twice when the page
+  // loads with a topic open; the ref keeps that one opening from counting twice.
+  useEffect(() => {
+    if (openKey === counted.current) return;
+    counted.current = openKey;
+    if (openKey) setReads(markRead(openKey));
+  }, [openKey]);
 
   useEffect(() => {
     if (!selected) return;
@@ -64,6 +77,9 @@ export default function MindMapPage() {
             </span>{' '}
             Own mind map
           </li>
+          <li>
+            <span className="legend-mark">✓</span> Read
+          </li>
         </ul>
         <nav className="map-pager" aria-label="Other mind maps">
           {prev && (
@@ -87,6 +103,7 @@ export default function MindMapPage() {
               nodes={nodes}
               sectionHeader={map.layout === 'stacked'}
               selectedId={selected?.id}
+              timesRead={(id) => reads[keyOf(id)] ?? 0}
               onSelect={open}
             />
           ))}
@@ -97,6 +114,7 @@ export default function MindMapPage() {
         node={selected}
         context={path?.slice(0, -1).map((n) => n.title).join(' › ')}
         hue={selected && hues.get(selected.id)}
+        timesRead={openKey ? reads[openKey] ?? 0 : 0}
         onClose={close}
       />
     </Page>

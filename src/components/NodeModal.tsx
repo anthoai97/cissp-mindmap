@@ -14,10 +14,12 @@ interface Props {
   context?: string;
   /** Branch colour of the picked card; the pop-up takes the same colour. */
   hue?: string;
+  /** How many times the viewer has opened this topic, this time included. */
+  timesRead: number;
   onClose: () => void;
 }
 
-export default function NodeModal({ node, context, hue, onClose }: Props) {
+export default function NodeModal({ node, context, hue, timesRead, onClose }: Props) {
   const isOpen = node !== undefined;
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -64,6 +66,7 @@ export default function NodeModal({ node, context, hue, onClose }: Props) {
             {context && <p className="modal-context">{context}</p>}
             <h2 className="modal-title">{node.title}</h2>
             {node.highlight === 'exam-key' && <span className="tag">★ Exam key</span>}
+            {timesRead > 0 && <span className="tag read">✓ {timesRead === 1 ? 'Read once' : `Read ${timesRead} times`}</span>}
             <Description text={node.description} />
             {linkedMap && (
               <Link className="pill filled" to={`/map/${linkedMap.id}`}>
