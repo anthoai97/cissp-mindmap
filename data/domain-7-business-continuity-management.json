@@ -56,25 +56,25 @@
                 {
                   "id": "rpo",
                   "title": "RPO",
-                  "description": "How much data the organization is willing to lose in a disaster.\nThe maximum tolerable data loss, measured as time. If the server explodes, how much data can you lose? Examples: 5 seconds, 10 minutes, 3 hours or 2 days worth of data.\nIt sets how often you must back up: with an RPO of 1 hour, back up at least every hour.\nFull name: Recovery Point Objective.",
+                  "description": "How much data the organization is willing to lose in a disaster.\nThe maximum tolerable data loss, measured as time. If the server explodes, how much data can you lose? Examples: 5 seconds, 10 minutes, 3 hours or 2 days worth of data.\nExample: with an RPO of 1 hour, the organization is willing and able to lose up to 1 hour of data without major disruption to the business. So it must back up at least every hour.\nFull name: Recovery Point Objective.",
                   "children": []
                 },
                 {
                   "id": "rto",
                   "title": "RTO",
-                  "description": "The maximum tolerable time to recover systems to a defined service level, counted from the moment of the disaster.\nUsually, how long it takes to bring the backup systems online. A shorter RTO needs more expensive recovery options, such as a hot site (a fully equipped standby data center).\nFull name: Recovery Time Objective.",
+                  "description": "The maximum tolerable time to recover systems to a defined service level, counted from the moment of the disaster.\nUsually, how long it takes to bring the backup systems online. A shorter RTO needs more expensive recovery options, such as a hot site (a fully equipped standby data center).\nThe recovery plan is built to meet it, but it assumes a best case: the earliest the asset can be back to full functionality if everything goes as planned and nothing else goes wrong. Verifying the restored data (the WRT) comes after it, and RTO + WRT must fit within the MTD.\nFull name: Recovery Time Objective.",
                   "children": []
                 },
                 {
                   "id": "wrt",
                   "title": "WRT",
-                  "description": "The maximum tolerable time to verify system and/or data integrity, as part of returning systems to normal operations.\nIt starts when the RTO ends: the systems are back, but before users rely on them you check that the restored data is complete and correct, and catch up on lost work.\nRTO + WRT must fit within the MTD.\nFull name: Work Recovery Time.",
+                  "description": "The maximum tolerable time to verify system and/or data integrity, as part of returning systems to normal operations.\nIt starts when the RTO ends: the systems are back, but before users rely on them you check that the restored data is complete and correct, and catch up on lost work.\nRTO + WRT must fit within the MTD.\nOn the exam, if systems came back within the RTO but the business still could not rely on them because the restored data was not verified, the WRT is not adequate.\nFull name: Work Recovery Time.",
                   "children": []
                 },
                 {
                   "id": "mtd",
                   "title": "MTD",
-                  "description": "The maximum time a critical process or system can be disrupted before the consequences for the business become unacceptable.\nAlso called MAD (Maximum Allowable Downtime).\nThe MTD is always greater than or equal to RTO + WRT. Example: if payroll can be down for at most 3 days, recovery plus verification must take no more than 3 days.\nFull name: Maximum Tolerable Downtime.",
+                  "description": "The maximum time a critical process or system can be disrupted before the consequences for the business become unacceptable.\nAlso called MAD (Maximum Allowable Downtime).\nThe MTD is always greater than or equal to RTO + WRT. Example: if payroll can be down for at most 3 days, recovery plus verification must take no more than 3 days.\nIt also marks when an outage becomes a disaster: if the asset will be unavailable for longer than the MTD, declare a disaster and put the DRP (Disaster Recovery Plan) into effect.\nFull name: Maximum Tolerable Downtime.",
                   "children": []
                 }
               ]
