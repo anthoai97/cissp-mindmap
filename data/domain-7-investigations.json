@@ -15,7 +15,7 @@
     {
       "id": "collect-and-control-evidence",
       "title": "Collect & Control Evidence",
-      "description": "Gathering evidence and keeping it in your custody once the scene is protected.\nKey ideas: Locard's principle on where evidence can be found, MOM to assess suspects, the sources of evidence, and the chain of custody.",
+      "description": "Gathering evidence and keeping it in your custody once the scene is protected.\nKey ideas: Locard's principle on where evidence can be found, MOM to assess suspects, the sources of evidence, the chain of custody, and preservation (conservancy) of the evidence.",
       "children": [
         {
           "id": "locards-principle",
@@ -74,7 +74,7 @@
             {
               "id": "e-discovery",
               "title": "E-Discovery",
-              "description": "The process of identifying, collecting and producing electronically stored information (ESI) for legal proceedings.\nIt starts when a lawsuit is expected: the organization must preserve relevant data (a legal hold), review it, then hand it over to the other side.\nExample: producing every email about a disputed contract.",
+              "description": "The process of identifying, collecting and producing electronically stored information (ESI) for legal proceedings.\nIt starts when a lawsuit is expected: the organization must preserve relevant data (a legal hold), review it, then hand it over to the other side.\nExample: producing every email about a disputed contract.\nA common reference model, the EDRM, lays out the steps: information governance, identification, preservation, collection, processing, review, analysis, production and presentation.",
               "children": []
             }
           ]
@@ -83,6 +83,12 @@
           "id": "chain-of-custody",
           "title": "Chain of Custody",
           "description": "Associate it with one word: control.\nThe process of documenting the complete journey of evidence during the life of the case: who collected or handled it, when, where, why, and how it was stored and transferred.\nIt shows you had control of the evidence from the moment it was collected until it is presented in court, possibly years later, so the evidence has integrity.",
+          "children": []
+        },
+        {
+          "id": "preservation-conservancy",
+          "title": "Preservation (Conservancy)",
+          "description": "Protecting evidence from being changed, damaged or destroyed, from the moment it is identified until it is presented, so its integrity can be proven. Also called conservancy.\nWithout it the evidence has no integrity, and a court may refuse to admit it.\nCommon techniques:\n- Legal hold: suspend normal deletion and media rotation for anything relevant to the case.\n- Forensic imaging: make a bit-for-bit copy and analyze the copy, never the original.\n- Write blockers: hardware or software that stops anything being written to the original media while it is copied.\n- Hash values: hash the original and the copy at collection, then check them again later to show nothing changed.\n- Secure storage: keep originals in access-controlled, tamper-evident storage, such as sealed evidence bags.\n- Chain of custody: record everyone who handles the evidence.\nIn e-discovery (electronic discovery) it is the step after identifying the relevant information and before collecting it.\nNot the same as encryption, which protects confidentiality, or a backup, which adds redundancy: neither shows that the evidence is unchanged.",
           "children": []
         }
       ]

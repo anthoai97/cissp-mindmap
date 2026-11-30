@@ -171,7 +171,7 @@
             {
               "id": "tpm-hsm",
               "title": "TPM, HSM",
-              "description": "- TPM: a tiny chip built into end-point devices such as desktops, laptops and mobile phones, designed to store encryption keys very securely. Whole drive encryption typically relies on a TPM to protect its key.\n- HSM: typically an external, standalone device. It stores encryption keys securely and acts as a cryptographic accelerator, for example to encrypt, decrypt and verify digital signatures quickly and efficiently.\nFull names: Trusted Platform Module; Hardware Security Module.",
+              "description": "- TPM: a tiny chip built into end-point devices such as desktops, laptops and mobile phones, designed to store encryption keys very securely. Whole drive encryption typically relies on a TPM to protect its key.\n- HSM: typically an external, standalone device. It stores encryption keys securely and acts as a cryptographic accelerator, for example to encrypt, decrypt and verify digital signatures quickly and efficiently.\nThe TPM does not encrypt the drive itself: software such as BitLocker does, and the TPM releases the key only if the device starts up unchanged. It protects the data on a lost or stolen device, not the network against intruders.\nFull names: Trusted Platform Module; Hardware Security Module.",
               "children": []
             }
           ]

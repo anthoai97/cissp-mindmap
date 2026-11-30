@@ -321,19 +321,19 @@
         {
           "id": "casb",
           "title": "CASB",
-          "description": "A security policy enforcement point placed between the users (clients) and the cloud services they use.\nIt makes sure the organization's security policies, such as authentication, data loss prevention and encryption, are applied the same way on-premises and in the cloud.\nIt also shows which cloud services people use, including unapproved ones (shadow IT). It can sit in the traffic path as a proxy, or connect to the cloud services through their APIs.\nNot the same as a cloud broker (see Roles), which is a business middleman between a consumer and providers.\nOn the exam, enforcing the organization's policies on users' access to cloud services points to the CASB.\nFull name: Cloud Access Security Broker.",
+          "description": "A security policy enforcement point placed between the users (clients) and the cloud services they use.\nIt makes sure the organization's security policies, such as authentication, data loss prevention and encryption, are applied the same way on-premises and in the cloud.\nIt also shows which cloud services people use, including unapproved ones (shadow IT). It can sit in the traffic path as a proxy, or connect to the cloud services through their APIs.\nNot the same as a cloud broker (see Roles), which is a business middleman between a consumer and providers.\nFull name: Cloud Access Security Broker.",
           "children": []
         },
         {
           "id": "cspm",
           "title": "CSPM",
-          "description": "Continuously monitors the organization's cloud accounts and services for misconfigurations and compliance risks, such as a storage bucket left open to the public or logging turned off.\nIt compares the settings against security policies and benchmarks, alerts when they drift, and can fix issues automatically. This keeps configuration settings consistent across accounts, services and providers.\nMisconfiguration is one of the most common causes of cloud breaches.\nOn the exam, continuous monitoring of the cloud, or preventing inconsistent configuration settings, points to CSPM.\nFull name: Cloud Security Posture Management.",
+          "description": "Continuously monitors the organization's cloud accounts and services for misconfigurations and compliance risks, such as a storage bucket left open to the public or logging turned off.\nIt compares the settings against security policies and benchmarks, alerts when they drift, and can fix issues automatically. This keeps configuration settings consistent across accounts, services and providers.\nMisconfiguration is one of the most common causes of cloud breaches.\nFull name: Cloud Security Posture Management.",
           "children": []
         },
         {
           "id": "cwpp",
           "title": "CWPP",
-          "description": "Protects workloads: the virtual machines, containers and serverless functions that run the organization's code, wherever they run, in public clouds, private clouds or on-premises.\nTypical functions: vulnerability scanning, system hardening, anti-malware, application allowlisting and runtime threat detection.\nWhere CSPM checks how the cloud is configured, CWPP protects what runs inside it.\nOn the exam, security functions for workloads across multiple environments point to CWPP.\nFull name: Cloud Workload Protection Platform.",
+          "description": "Protects workloads: the virtual machines, containers and serverless functions that run the organization's code, wherever they run, in public clouds, private clouds or on-premises.\nTypical functions: vulnerability scanning, system hardening, anti-malware, application allowlisting and runtime threat detection.\nWhere CSPM checks how the cloud is configured, CWPP protects what runs inside it.\nFull name: Cloud Workload Protection Platform.",
           "children": []
         }
       ]

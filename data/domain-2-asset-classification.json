@@ -90,25 +90,25 @@
             {
               "id": "data-owner-controller",
               "title": "Data Owner / Controller",
-              "description": "The most important role. The data owner is also called the data controller.\nAccountable for protecting the data.\nDefines the data's classification, and is accountable for making sure the data is protected accordingly.",
+              "description": "The most important role. The data owner is also called the data controller.\nAccountable for protecting the data.\nDefines the data's classification, and is accountable for making sure the data is protected accordingly.\nUnder privacy laws such as the EU's GDPR, the controller decides why and how personal data is processed.\nThis role decides who may access the data; the custodian puts that decision into practice.",
               "children": []
             },
             {
               "id": "data-processor",
               "title": "Data Processor",
-              "description": "Responsible for handling data on behalf of the owner.\nTypical example: a cloud service provider, which stores and handles data for the owner.",
+              "description": "Responsible for handling data on behalf of the owner, and only on the owner's (controller's) instructions.\nUsually a separate organization, such as a cloud service provider or a payroll company, which stores and handles data for the owner.\nContrast: the data custodian usually works inside the organization and looks after the data it holds.",
               "children": []
             },
             {
               "id": "data-custodian",
               "title": "Data Custodian",
-              "description": "The technical role, usually IT staff, that looks after the data day to day, following the owner's requirements.\nResponsible for data security, availability and capacity, and making sure backups are done and data can be restored.\nContrast: the data steward handles the business side, such as data quality and governance.",
+              "description": "The technical role, usually IT staff, that looks after the data day to day, following the owner's requirements.\nResponsible for keeping the data safe in storage and in transport, data security, availability and capacity, and making sure backups are done and data can be restored.\nIt also makes sure access to the data is authorized: it grants and enforces only the access the owner has approved.\nContrast: the data steward handles the business side, such as data quality and governance.",
               "children": []
             },
             {
               "id": "data-steward",
               "title": "Data Steward",
-              "description": "Business responsibility for the data: data governance, data quality and compliance.\nThey are employees from the business who make sure the data is useful for business purposes.",
+              "description": "Business responsibility for the data: data governance, data quality and compliance.\nThey are employees from the business who make sure the data is useful for business purposes.\nContrast: the data custodian handles the technical side, such as storage, transport, backups and access.",
               "children": []
             },
             {

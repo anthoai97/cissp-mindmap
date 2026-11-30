@@ -68,7 +68,7 @@
                 {
                   "id": "wrt",
                   "title": "WRT",
-                  "description": "The maximum tolerable time to verify system and/or data integrity, as part of returning systems to normal operations.\nIt starts when the RTO ends: the systems are back, but before users rely on them you check that the restored data is complete and correct, and catch up on lost work.\nRTO + WRT must fit within the MTD.\nOn the exam, if systems came back within the RTO but the business still could not rely on them because the restored data was not verified, the WRT is not adequate.\nFull name: Work Recovery Time.",
+                  "description": "The maximum tolerable time to verify system and/or data integrity, as part of returning systems to normal operations.\nIt starts when the RTO ends: the systems are back, but before users rely on them you check that the restored data is complete and correct, and catch up on lost work.\nRTO + WRT must fit within the MTD.\nFull name: Work Recovery Time.",
                   "children": []
                 },
                 {

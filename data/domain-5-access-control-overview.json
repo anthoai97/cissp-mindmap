@@ -70,12 +70,12 @@
         {
           "id": "authentication",
           "title": "Authentication",
-          "description": "The system verifies the user's identity using one of the three factors of authentication: knowledge, ownership or characteristic.",
+          "description": "The system verifies the identity the user claimed, using one or more of the three factors of authentication: knowledge, ownership or characteristic.\nAlso called substantiation: the user substantiates (backs up) the claim made at identification.\nThe factors are also numbered by type:\n- Type 1: something you know (knowledge), such as a password or PIN.\n- Type 2: something you have (ownership), such as a token or smart card.\n- Type 3: something you are (characteristic), such as a fingerprint.\nNot the same as Type 1 and Type 2 biometric errors (false reject and false accept).\nThe secrets behind each factor, such as passwords, PINs, token seeds and biometric templates, must stay confidential. Threats such as copying a biometric or guessing a PIN target the confidentiality of these authentication (substantiation) devices: once a secret is disclosed, the attacker can pass as the user.",
           "children": [
             {
               "id": "knowledge",
               "title": "Knowledge",
-              "description": "Something you know: the user proves their identity with information they have memorized.",
+              "description": "Something you know: the user proves their identity with information they have memorized. Also called a Type 1 factor.\nExamples: a password, passphrase, PIN or answers to security questions.\nIt can be guessed, shared or written down. A short or predictable PIN, such as a generated 4-digit code or a birth date, is easy to guess.",
               "children": [
                 {
                   "id": "password",
@@ -100,7 +100,7 @@
             {
               "id": "ownership",
               "title": "Ownership",
-              "description": "Something you have: the user proves their identity with a physical object or device in their possession, such as a token, smart card or phone.\nIt can be lost or stolen, so it is usually combined with another factor.",
+              "description": "Something you have: the user proves their identity with a physical object or device in their possession, such as a token, smart card or phone. Also called a Type 2 factor.\nIt can be lost or stolen, so it is usually combined with another factor.",
               "children": [
                 {
                   "id": "one-time-passwords",
@@ -144,7 +144,7 @@
             {
               "id": "characteristic",
               "title": "Characteristic",
-              "description": "Something you are: the user proves their identity with a trait of their body or of how they behave.\nCalled characteristic, not just biometrics, because there are two kinds: physiological and behavioral.\nIt cannot be forgotten or easily shared, but unlike a password it cannot be changed if it is copied.",
+              "description": "Something you are: the user proves their identity with a trait of their body or of how they behave. Also called a Type 3 factor.\nCalled characteristic, not just biometrics, because there are two kinds: physiological and behavioral.\nIt cannot be forgotten or easily shared, but unlike a password it cannot be changed if it is copied. Some traits are easy to copy: fingerprints are left on surfaces, and faces appear in photos.",
               "children": [
                 {
                   "id": "physiological",
@@ -249,7 +249,7 @@
             {
               "id": "single-multifactor",
               "title": "Single / Multifactor",
-              "description": "How many authentication factors are combined:\n- Single factor: one factor alone, knowledge, ownership or characteristic, such as just a password.\n- Multifactor: two or more DIFFERENT factors, such as a password plus a token. A password and a PIN are both knowledge, so together they still count as one factor.",
+              "description": "How many authentication factors are combined:\n- Single factor: one factor alone, knowledge, ownership or characteristic, such as just a password.\n- Multifactor: two or more DIFFERENT factors, such as a password plus a token. A password and a PIN are both knowledge, so together they still count as one factor.\nMultifactor makes authentication stronger, but each factor must still stay confidential: a copied fingerprint or a guessed PIN still exposes that factor.",
               "children": []
             },
             {
@@ -269,7 +269,7 @@
         {
           "id": "authorization",
           "title": "Authorization",
-          "description": "Defines a user's specific access within a system: what they are allowed to access and do.\nThis is where principles such as least privilege and need to know are applied.\nThree access control philosophies: discretionary, non-discretionary and mandatory.",
+          "description": "Defines a user's specific access within a system: what they are allowed to access and do.\nThis is where principles such as least privilege and need to know are applied.\nThree access control philosophies: discretionary, non-discretionary and mandatory.\nIt comes after authentication and is a separate mechanism. Passwords, tokens and biometrics prove who the user is; authorization then decides what that user may do, through access control models such as RBAC (Role-Based Access Control).",
           "children": [
             {
               "id": "discretionary",

@@ -95,7 +95,7 @@
         {
           "id": "ids",
           "title": "IDS",
-          "description": "Inspects network traffic (packets) to detect potentially suspicious activity. If it detects something suspicious, it raises an alarm, but does not block anything on its own.\nIt can work with, for example, a firewall to block traffic.\nFull name: Intrusion Detection System.",
+          "description": "Inspects network traffic (packets) to detect potentially suspicious activity. If it detects something suspicious, it raises an alarm, but does not block anything on its own.\nIt can work with, for example, a firewall to block traffic.\nIt is a detective control, so it is not proactive: it tells you an attack is happening or has happened. Host-based and network-based versions are both detective.\nFull name: Intrusion Detection System.",
           "children": []
         },
         {
@@ -107,7 +107,7 @@
         {
           "id": "ids-ips-location",
           "title": "IDS/IPS Location",
-          "description": "Where an IDS or IPS is placed decides what it can see. Two major places:\n- On a single host, monitoring only that host: HIDS or HIPS.\n- On a network segment, monitoring all the traffic in that segment: NIDS or NIPS.",
+          "description": "Where an IDS or IPS is placed decides what it can see. Two major places:\n- On a single host, monitoring only that host: HIDS (Host-based Intrusion Detection System) or HIPS (Host-based Intrusion Prevention System).\n- On a network segment, monitoring all the traffic in that segment: NIDS (Network-based Intrusion Detection System) or NIPS (Network-based Intrusion Prevention System).",
           "children": [
             {
               "id": "host-based",

@@ -28,12 +28,12 @@
     {
       "id": "risk-analysis",
       "title": "2. Risk Analysis",
-      "description": "Step 2: identify the risks to each asset by looking at threats, vulnerabilities, likelihood and impact, then rank the risks.\nA risk exists where a threat can exploit a vulnerability; its size depends on likelihood and impact.",
+      "description": "Step 2: identify the risks to each asset by looking at threats, vulnerabilities, likelihood and impact, then rank the risks.\nA risk exists where a threat can exploit a vulnerability; its size depends on likelihood and impact.\nNIST SP 800-30 Rev. 1 (Guide for Conducting Risk Assessments) runs the assessment in this order:\n1. Identify threat sources (threat actors) and threat events.\n2. Identify vulnerabilities.\n3. Determine likelihood.\n4. Determine impact.\n5. Determine risk from likelihood and impact.\nThen communicate the results to management, and keep the assessment up to date.",
       "children": [
         {
           "id": "threats",
           "title": "Threats",
-          "description": "Any potential danger: events, situations or actions that can harm assets, operations or reputation.\nSources include natural disasters, cyber attacks, fraud, theft and human error.",
+          "description": "Any potential danger: events, situations or actions that can harm assets, operations or reputation.\nSources include natural disasters, cyber attacks, fraud, theft and human error.\nThe source, also called the actor, is who or what causes the harm, such as a hacker, an insider or a storm.\nIn a NIST SP 800-30 risk assessment, threats are identified first, before vulnerabilities.",
           "children": [
             {
               "id": "threat-modeling",
@@ -80,7 +80,7 @@
         {
           "id": "likelihood",
           "title": "Likelihood",
-          "description": "The probability that a risk event will happen.\nIt depends on how capable and motivated the threat is, and how exposed the vulnerability is.\nExample: an unpatched server on the internet is far more likely to be attacked than one on an isolated network.\nCombined with impact, it ranks the risks.",
+          "description": "The probability that a risk event will happen.\nIt depends on how capable and motivated the threat is, and how exposed the vulnerability is.\nExample: an unpatched server on the internet is far more likely to be attacked than one on an isolated network.\nIn quantitative analysis it is expressed as the ARO (Annualized Rate of Occurrence): how many times per year the event is expected to happen.\nIn a NIST SP 800-30 risk assessment it is determined right after threats and vulnerabilities are identified, and before impact.\nCombined with impact, it ranks the risks.",
           "children": []
         },
         {
@@ -97,7 +97,7 @@
             {
               "id": "ale-formula",
               "title": "ALE = SLE(Value x Exposure) x ARO",
-              "description": "Know this formula for the exam.\n- ALE (Annualized Loss Expectancy) = SLE x ARO: the expected loss per year.\n- SLE (Single Loss Expectancy) = Asset Value x Exposure Factor: the loss if the risk happens once.\n- Exposure Factor: the percentage of the asset expected to be lost. 10% means a tenth of the asset is lost; 100% means all of it.\n- ARO (Annualized Rate of Occurrence): how many times per year the risk is expected to happen. Once a year is 1; once every 10 years is 0.1.\nExample: a $100,000 asset, 25% lost per fire: SLE = $25,000. ARO = 0.1, so ALE = $2,500 per year.",
+              "description": "Know this formula for the exam.\n- ALE (Annualized Loss Expectancy) = SLE x ARO: the expected loss per year.\n- SLE (Single Loss Expectancy) = Asset Value x Exposure Factor: the loss if the risk happens once.\n- Exposure Factor: the percentage of the asset expected to be lost. 10% means a tenth of the asset is lost; 100% means all of it.\n- ARO (Annualized Rate of Occurrence): how many times per year the risk is expected to happen. Once a year is 1; once every 10 years is 0.1.\nExample: a $100,000 asset, 25% lost per fire: SLE = $25,000. ARO = 0.1, so ALE = $2,500 per year.\nThe ALE comes last: it needs the ARO (likelihood) and the SLE (impact) first.",
               "children": []
             }
           ]
@@ -130,18 +130,18 @@
         {
           "id": "mitigate",
           "title": "Mitigate",
-          "description": "Reduce the risk with controls. Security professionals spend most of their time here.\nNo set of controls removes a risk completely. The risk left after the controls are in place is the residual risk.",
+          "description": "Reduce the risk with controls. Security professionals spend most of their time here.\nNo set of controls removes a risk completely. The risk left after the controls are in place is the residual risk.\nEvery control can be described in two independent ways:\n- By type, what it is made of: administrative, technical (logical) or physical.\n- By function, what it does: directive, deterrent, preventative, detective, corrective, recovery or compensating.\nExamples: MFA (Multi-Factor Authentication) is technical and preventative; a security policy is administrative and directive; a camera is physical and detective.",
           "children": [
             {
               "id": "administrative",
               "title": "Administrative",
-              "description": "Controls made of policies, procedures and other organizational practices.\nExamples: security policies, employee training and awareness.",
+              "description": "Controls made of policies, procedures and other organizational practices. They work by directing what people do.\nExamples: security policies, procedures, employee training and awareness, background checks.",
               "children": []
             },
             {
               "id": "technical-logical",
               "title": "Technical / Logical",
-              "description": "Controls made of technology, also called logical controls.\nExamples: firewalls, intrusion detection systems, encryption, automated backups.",
+              "description": "Controls made of technology, also called logical controls.\nExamples: firewalls, intrusion detection systems, encryption, automated backups, MFA (Multi-Factor Authentication) when logging in to systems.\nA policy that requires MFA is administrative; the MFA mechanism that enforces it is technical.",
               "children": []
             },
             {
@@ -183,7 +183,7 @@
                 {
                   "id": "detective",
                   "title": "Detective",
-                  "description": "Controls that identify risks that have happened or are happening.\nExamples: SIEM (Security Information and Event Management) systems, intrusion detection systems, smoke detectors.",
+                  "description": "Controls that identify risks that have happened or are happening.\nExamples: SIEM (Security Information and Event Management) systems, intrusion detection systems, smoke detectors.\nThey are not proactive: they report a problem but do not stop it.\nDetective describes what a control does, not what it is made of. A detective control can be technical (an intrusion detection system), physical (a camera) or administrative (mandatory vacations, which can expose fraud).",
                   "children": []
                 },
                 {

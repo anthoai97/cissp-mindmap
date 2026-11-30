@@ -192,7 +192,7 @@
         {
           "id": "secure-defaults",
           "title": "Secure Defaults",
-          "description": "Out of the box, a system should come configured with the most secure settings possible.\nExample: a new firewall should block all traffic until someone configures it.",
+          "description": "Out of the box, a system should come configured with the most secure settings possible.\nExample: a new firewall should block all traffic until someone configures it.\nFactory-set usernames, passwords and settings are published in manuals and online, so an attacker can log in with them without any exploit. Secure defaults remove that weakness: the device ships without well-known credentials, or forces you to change them on first use.\nIt is a proactive control: it removes the vulnerability before anyone tries to use it.",
           "children": []
         },
         {
