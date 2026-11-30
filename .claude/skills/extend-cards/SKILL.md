@@ -24,7 +24,7 @@ Search both the acronym and the full name. `TITLE` hits are the cards that own t
 For each concept, pick one outcome:
 
 - **Covered.** The card already says everything in the input. Change nothing.
-- **Extend.** The card exists but is missing a fact, example, or exam angle. Add lines to its description.
+- **Extend.** The card exists but is missing a fact, example, or distinction. Add lines to its description.
 - **Add.** No card owns it. Add a card under the branch where it fits best. Start a new top-level branch only when nothing fits, and give the branch its own description, such as a short list of what each child covers.
 - **Generic term.** For a term that only names a group, like "cloud service models", add one line to the card that covers the group instead of a new card.
 
@@ -33,7 +33,7 @@ For each concept, pick one outcome:
 Follow the style of the existing cards:
 
 - Use plain English, and rewrite in your own words rather than copying the source. Each card must make sense on its own, so expand any other card's acronym on first use: "DRP (Disaster Recovery Plan)".
-- Turn what the question tests into one exam line: "On the exam, <situation> points to <concept>." For a wrong-answer cause, write "... the WRT is not adequate."
+- Write facts about the concept only: what it is, how it works, examples, and how it differs from nearby concepts. No exam tips, tricks, or answer hints ("On the exam…", "pick…", "know this for the exam"). Turn what the question tests into a plain fact instead. Example: write "Threats such as copying a biometric or guessing a PIN target the confidentiality of authentication devices", not "On the exam, copied biometrics point to…".
 - Point out lookalikes the reader could confuse, for example: "Not the same as a cloud broker (see Roles)".
 - A card titled with an acronym ends with `Full name: <expansion>.` as its last line.
 - Formatting: plain lines, `- ` bullets, and `1. ` items only. No blank lines, markdown, indentation, or `_____`. No two cards in one map can have the same description.
